@@ -1,0 +1,7 @@
+// open a deep link, go home, come back: is the right part really visible?
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let n=0,bad=0;const B=process.env.BASE,Q=process.env.Q;const R={origin:'coffee',torq:'',solvara:'rooms',aurel:'shop',estora:'saved',elorisse:'visit',revive:'',care:'requests',optimize:'summary',nexora:'report'};
+for(const l of ['bg','en']){const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();if(B&&Q)await p.goto(B+'/?'+Q);
+for(const d in R){const u=B?`${B}${l=='bg'?'/bg':''}/pages/demo-${d}`:`file:///home/user/neoncut-lab-shopify/dist/local/${d}.${l}.html`;let r=R[d];if(!r){await p.goto(u,{waitUntil:'load'});r=await p.evaluate(()=>[...document.querySelectorAll('a[href^="#/"]')].map(a=>a.getAttribute('href').slice(2)).find(h=>h.length))}
+await p.goto('about:blank');await p.goto(u+'#/'+r,{waitUntil:'load'});await p.waitForTimeout(700);const v=()=>p.evaluate(()=>{const f=s=>{const e=document.querySelector(s);return !!e&&!e.hidden&&getComputedStyle(e).visibility=='visible'&&e.offsetHeight>100};return [f('#nd-home'),f('#nd-view')]});
+const a=await v();await p.evaluate(()=>{location.hash='#/'});await p.waitForTimeout(500);const h=await v();await p.goBack();await p.waitForTimeout(500);const k=await v();n+=3;
+const ok=!a[0]&&a[1]&&h[0]&&!h[1]&&!k[0]&&k[1];if(!ok){bad++;console.log(l,d,r,a,h,k)}}await c.close()}console.log(n,'checks',bad,'problems');await b.close()})()

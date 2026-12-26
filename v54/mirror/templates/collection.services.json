@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nc-collection-grid",
+      "settings": {
+        "featured_product": "",
+        "badge": "Best value",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "guarantee": {
+      "type": "nc-guarantee",
+      "settings": {
+        "big": "",
+        "heading": "Our commitments",
+        "text": "<p>You approve the scope and a written quotation before any work starts. Revision rounds are agreed upfront, and defects found after launch are corrected for the period set in your project agreement.</p>",
+        "link_label": "Read our commitments",
+        "link": "/pages/guarantee",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "guarantee"
+  ]
+}

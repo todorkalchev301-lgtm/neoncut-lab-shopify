@@ -1,0 +1,26 @@
+{%- doc -%}
+  One line of the bundle breakdown.
+  @param {string} name - service name, or a translation key when tkey is true
+  @param {boolean} [tkey]
+  @param {string} [sub] - small second line, such as the variant
+  @param {number} [full] - price on its own
+  @param {number} [pay] - what it costs in the bundle
+  @param {boolean} [included] - included with no separate price
+{%- enddoc -%}
+{%- liquid
+  assign label = name
+  if tkey
+    assign label = name | t
+  endif
+-%}
+<li class="nc-bo__line{% if included != true and pay == 0 %} is-free{% endif %}">
+  <span class="nc-bo__name">{{ label | escape }}{% if sub != blank %}<small>{{ sub | escape }}</small>{% endif %}</span>
+  <span class="nc-bo__val">
+    {%- if included -%}
+      <strong>{{ 'nc.bo.included' | t }}</strong>
+    {%- else -%}
+      {%- if pay < full -%}<s><span class="nc-visually-hidden">{{ 'nc.bo.instead_of' | t }} </span>{% render 'nc-money', amount: full %}</s>{%- endif -%}
+      {%- if pay == 0 -%}<strong class="nc-bo__free">{{ 'nc.bo.free' | t }}</strong>{%- else -%}<strong>{% render 'nc-money', amount: pay %}</strong>{%- endif -%}
+    {%- endif -%}
+  </span>
+</li>

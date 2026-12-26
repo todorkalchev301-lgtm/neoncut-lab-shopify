@@ -1,0 +1,53 @@
+{%- assign featured = section.settings.featured_product -%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" aria-labelledby="NcCollTitle-{{ section.id }}">
+  <div class="nc-wrap nc-menu">
+    <div class="nc-menu__side">
+      <h1 class="nc-h2" id="NcCollTitle-{{ section.id }}">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="nc-lead">{{ collection.description }}</div>{%- endif -%}
+      {% render 'nc-currency-toggle', modifier: 'inline' %}
+      <p class="nc-label">{{ 'nc.prices_in' | t: currency: cart.currency.iso_code }}</p>
+    </div>
+    <div class="nc-menu__lists">
+      {%- paginate collection.products by 24 -%}
+        <ul class="nc-items nc-items--top" role="list">
+          {%- for p in collection.products -%}
+            {%- assign is_featured = false -%}
+            {%- if featured != blank and p.id == featured.id -%}{%- assign is_featured = true -%}{%- endif -%}
+            {% render 'nc-price-card', product: p, featured: is_featured, badge: section.settings.badge, level: 2, media: true %}
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}<div class="nc-note">{{ paginate | default_pagination }}</div>{%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var vids = document.querySelectorAll('[data-nc-thumb]');
+    if (!vids.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var p = e.target.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          e.target.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "NC · Services list",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "product", "id": "featured_product", "label": "Highlighted package" },
+    { "type": "text", "id": "badge", "label": "Highlight label", "default": "Best value" }
+  ]
+}
+{% endschema %}

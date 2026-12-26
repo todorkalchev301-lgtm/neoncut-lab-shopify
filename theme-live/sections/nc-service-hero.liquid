@@ -1,0 +1,77 @@
+{%- liquid
+  assign points = section.blocks | where: 'type', 'point'
+  assign from_p = section.settings.from_product
+  assign test = section.settings.test_product
+  assign has_video = false
+  if section.settings.art_video != blank
+    assign has_video = true
+  endif
+-%}
+<section class="nc nc-svc-hero color-{{ section.settings.color_scheme }}" aria-labelledby="NcSvcTitle-{{ section.id }}">
+  <div class="nc-wrap nc-svc-hero__grid">
+    <div class="nc-svc-hero__copy">
+      <ol class="nc-crumbs" role="list">
+        <li><a href="{{ routes.root_url }}">{{ 'nc.home' | t }}</a></li>
+        <li><a href="{% if collections['website-services'] != blank %}{{ collections['website-services'].url }}{% else %}{{ routes.root_url }}#services{% endif %}">{{ 'nc.services' | t }}</a></li>
+        <li aria-current="page">{{ section.settings.crumb | default: page.title | escape }}</li>
+      </ol>
+      <h1 class="nc-svc-hero__title" id="NcSvcTitle-{{ section.id }}">
+        <span>{{ section.settings.title_1 | escape }}</span>
+        {%- if section.settings.title_2 != blank %}<em>{{ section.settings.title_2 | escape }}</em>{% endif -%}
+      </h1>
+      <div class="nc-lead">{{ section.settings.text }}</div>
+      {%- if from_p != blank -%}
+        <p class="nc-svc-hero__price">{{ 'nc.from' | t }} <strong>{% render 'nc-sale', mode: 'price', h: from_p.handle, amount: from_p.price_min %}</strong>{% if from_p.tags contains 'monthly' %} {{ 'nc.per_month' | t }}{% endif %}</p>
+      {%- endif -%}
+      <div class="nc-actions">
+        {%- if section.settings.primary_label != blank -%}
+          <a class="nc-btn nc-btn--primary" href="{{ section.settings.primary_link | default: '#packages' }}">{{ section.settings.primary_label | escape }}</a>
+        {%- endif -%}
+        {%- if test != blank and section.settings.secondary_label != blank -%}
+          <a class="nc-btn nc-btn--ghost" href="{{ test.url }}">{% if test.price == 0 %}{{ 'nc.free_cta' | t }}{% else %}{{ section.settings.secondary_label | escape }} <span class="nc-btn__meta">{% render 'nc-money', amount: test.price %}</span>{% endif %}</a>
+        {%- endif -%}
+      </div>
+      {%- if points.size > 0 -%}
+        <ul class="nc-svc-hero__points" role="list">
+          {%- for b in points -%}<li {{ b.shopify_attributes }}>{{ b.settings.text | escape }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div class="nc-svc-hero__art{% if has_video %} nc-svc-hero__art--video{% if section.settings.art_video.aspect_ratio > 1.2 %} nc-svc-hero__art--wide{% endif %}{% endif %}" data-nc-tilt="10">
+      <div class="nc-svc-hero__art-inner{% unless has_video %} nc-float{% endunless %}">
+        {%- if has_video -%}
+          {% render 'nc-video', video: section.settings.art_video %}
+        {%- elsif section.settings.art_image != blank -%}
+          {{ section.settings.art_image | image_url: width: 1100 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 1100', sizes: '(min-width: 990px) 520px, 90vw', alt: section.settings.art_image.alt }}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% render 'nc-service-schema' %}
+
+{% schema %}
+{
+  "name": "NC · Service hero",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "crumb", "label": "Breadcrumb name", "info": "Defaults to the page title" },
+    { "type": "text", "id": "title_1", "label": "Heading", "default": "Video ads that sell." },
+    { "type": "text", "id": "title_2", "label": "Heading, second line (accent)", "default": "Without a film crew." },
+    { "type": "richtext", "id": "text", "label": "Intro", "default": "<p>Tell us what you sell. We write, produce and edit ready-to-post videos for TikTok, Reels and Meta ads.</p>" },
+    { "type": "product", "id": "from_product", "label": "Show “from” price of" },
+    { "type": "text", "id": "primary_label", "label": "Primary button", "default": "See packages" },
+    { "type": "text", "id": "primary_link", "label": "Primary button link", "default": "#packages" },
+    { "type": "product", "id": "test_product", "label": "Test video product (second button)" },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "Order a test video" },
+    { "type": "header", "content": "3D artwork" },
+    { "type": "image_picker", "id": "art_image", "label": "3D image" },
+    { "type": "video", "id": "art_video", "label": "3D loop (replaces the image)" }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Highlight", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "First draft within 72 hours" } ] }
+  ],
+  "presets": [ { "name": "NC · Service hero", "blocks": [ { "type": "point" } ] } ]
+}
+{% endschema %}

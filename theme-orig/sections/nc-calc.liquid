@@ -1,0 +1,184 @@
+{%- doc -%}
+  Order calculator: pick services, combine one-off work with monthly plans,
+  see the total in the visitor's currency and add everything to the cart at once.
+{%- enddoc -%}
+{{ 'nc-calc.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nc-calc.js' | asset_url }}" defer></script>
+{%- liquid
+  assign anchor = section.settings.anchor | default: 'calculator' | handleize
+  assign sum_id = 'NcCalcSum-' | append: section.id
+-%}
+<section
+  class="nc nc-section nc-calc color-{{ section.settings.color_scheme }}"
+  id="{{ anchor }}"
+  aria-labelledby="NcCalcTitle-{{ section.id }}"
+  data-nc-calc
+  data-cart-url="{{ routes.cart_url }}"
+  data-cart-add="{{ routes.cart_add_url }}"
+  data-money="{{ 123456789 | money | strip_html | escape }}" data-free="{{ 'nc.free' | t | escape }}"
+>
+  <script type="application/json" data-i18n>
+    {
+      "per_month": {{ 'nc.per_month' | t | json }},
+      "for_months": {{ 'nc.calc.for_months' | t | json }},
+      "avg": {{ 'nc.calc.avg' | t | json }},
+      "save": {{ 'nc.calc.save' | t | json }},
+      "adding": {{ 'nc.calc.adding' | t | json }},
+      "added": {{ 'nc.calc.added' | t | json }},
+      "error": {{ 'nc.calc.error' | t | json }},
+      "qty_n": {{ 'nc.calc.qty_n' | t | json }},
+      "remove": {{ 'nc.calc.remove' | t | json }},
+      "items_one": {{ 'nc.calc.items_one' | t | json }},
+      "items_other": {{ 'nc.calc.items_other' | t | json }},
+      "total": {{ 'nc.calc.total' | t | json }}
+    }
+  </script>
+  <div class="nc-wrap">
+    <div class="nc-head nc-calc__head">
+      <div>
+        {%- if section.settings.label != blank -%}<p class="nc-label nc-work__label">{{ section.settings.label | escape }}</p>{%- endif -%}
+        <h2 class="nc-h2" id="NcCalcTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {%- if section.settings.text != blank -%}<div class="nc-lead">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="nc-calc__grid">
+      <div class="nc-calc__list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.products == blank -%}{%- continue -%}{%- endif -%}
+          <fieldset class="nc-calc__group" {{ block.shopify_attributes }}>
+            <legend class="nc-calc__group-title">{{ block.settings.title | escape }}</legend>
+            <ul class="nc-calc__rows" role="list">
+              {%- for p in block.settings.products -%}
+                {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+                {%- liquid
+                  assign is_monthly = false
+                  if p.tags contains 'monthly'
+                    assign is_monthly = true
+                  endif
+                  assign spec = p.description | split: '<li>'
+                  assign spec = spec[1] | split: '</li>' | first | strip_html | strip
+                  assign uid = section.id | append: '-' | append: p.id
+                  assign v0 = p.selected_or_first_available_variant
+                -%}
+                <li class="nc-calc__row" data-row data-handle="{{ p.handle }}" data-monthly="{{ is_monthly }}" data-title="{{ p.title | escape }}">
+                  <input class="nc-calc__check" type="checkbox" id="NcCalc-{{ uid }}" data-check>
+                  <label class="nc-calc__pick" for="NcCalc-{{ uid }}">
+                    <span class="nc-calc__box" aria-hidden="true"></span>
+                    <span class="nc-calc__title">{{ p.title | escape }}</span>
+                    {%- if spec != blank -%}<span class="nc-calc__spec">{{ spec }}</span>{%- endif -%}
+                    <span class="nc-calc__price" data-row-price>
+                      {%- render 'nc-sale', mode: 'price', h: p.handle, amount: v0.price -%}
+                      {%- if is_monthly %} <small>{{ 'nc.per_month' | t }}</small>{% endif -%}
+                    </span>
+                  </label>
+                  <div class="nc-calc__opts" data-opts hidden>
+                    {%- if p.has_only_default_variant -%}
+                      <input type="hidden" value="{{ v0.id }}" data-variant data-price="{% render 'nc-sale', mode: 'amt', h: p.handle, amount: v0.price %}" data-months="1">
+                    {%- else -%}
+                      <fieldset class="nc-calc__vars">
+                        <legend class="nc-visually-hidden">{{ 'nc.calc.options_for' | t: title: p.title }}</legend>
+                        <div class="nc-fd__opts">
+                          {%- assign picked = false -%}
+                          {%- for v in p.variants -%}
+                            {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+                            {%- liquid
+                              assign months = 1
+                              if is_monthly
+                                assign months = v.title | split: ' ' | first | plus: 0
+                                if months < 1
+                                  assign months = 1
+                                endif
+                              endif
+                            -%}
+                            <label class="nc-fd__opt">
+                              <input type="radio" name="NcCalcV-{{ uid }}" value="{{ v.id }}" data-variant data-price="{% render 'nc-sale', mode: 'amt', h: p.handle, amount: v.price %}" data-months="{{ months }}" data-vtitle="{{ v.title | escape }}"{% unless picked %} checked{% endunless %}>
+                              <span>{{ v.title | escape }}</span>
+                            </label>
+                            {%- assign picked = true -%}
+                          {%- endfor -%}
+                        </div>
+                      </fieldset>
+                    {%- endif -%}
+                    {%- unless is_monthly or p.tags contains 'free-first' -%}
+                      <div class="nc-calc__qty" role="group" aria-label="{{ 'nc.calc.qty' | t }}: {{ p.title | escape }}">
+                        <button type="button" class="nc-calc__step" data-step="-1" aria-label="{{ 'nc.calc.fewer' | t }}">
+                          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </button>
+                        <input class="nc-calc__num" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="{{ 'nc.calc.qty' | t }}" data-qty>
+                        <button type="button" class="nc-calc__step" data-step="1" aria-label="{{ 'nc.calc.more' | t }}">
+                          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </button>
+                      </div>
+                    {%- endunless -%}
+                    <a class="nc-calc__more" href="{{ p.url }}">{{ 'nc.calc.details' | t }}<span class="nc-visually-hidden">: {{ p.title | escape }}</span></a>
+                  </div>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </fieldset>
+        {%- endfor -%}
+      </div>
+
+      <aside class="nc-calc__sum" id="{{ sum_id }}" aria-labelledby="{{ sum_id }}-title">
+        <div class="nc-calc__board">
+          <div class="nc-calc__board-top">
+            <h3 class="nc-calc__board-title" id="{{ sum_id }}-title" tabindex="-1">{{ 'nc.calc.your_order' | t }}</h3>
+            <span class="nc-calc__count" data-count></span>
+          </div>
+          <p class="nc-calc__empty" data-empty>{{ 'nc.calc.empty' | t }}</p>
+          <ul class="nc-calc__lines" role="list" data-lines hidden></ul>
+          <dl class="nc-calc__totals" data-totals hidden>
+            <div class="nc-calc__sub" data-sub-once><dt>{{ 'nc.calc.one_off' | t }}</dt><dd data-once></dd></div>
+            <div class="nc-calc__sub" data-sub-plans><dt>{{ 'nc.calc.plans' | t }}</dt><dd data-plans></dd></div>
+            <div class="nc-calc__total"><dt>{{ 'nc.calc.total' | t }}</dt><dd data-total></dd></div>
+          </dl>
+          <p class="nc-calc__hint" data-avg hidden></p>
+          <p class="nc-calc__hint nc-calc__hint--save" data-save hidden>
+            <span data-save-text></span>
+            <button type="button" class="nc-calc__link" data-save-btn>{{ 'nc.calc.save_btn' | t }}</button>
+          </p>
+          <button type="button" class="nc-btn nc-btn--primary nc-btn--block nc-calc__add" data-add disabled>{{ 'nc.calc.add' | t }} <span aria-hidden="true">→</span></button>
+          <p class="nc-calc__status" role="status" aria-live="polite" data-status></p>
+          {%- if section.settings.note != blank -%}<p class="nc-calc__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+          {%- if section.settings.alt_label != blank -%}
+            <a class="nc-calc__alt" href="{% render 'nc-url', url: section.settings.alt_link, fallback: '/pages/start' %}">{{ section.settings.alt_label | escape }} <span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="nc-visually-hidden" aria-live="polite" data-live></p>
+  <div class="nc-calc__bar" data-bar hidden>
+    <p class="nc-calc__bar-sum"><span data-bar-count></span> <strong data-bar-total></strong></p>
+    <a class="nc-btn nc-btn--primary nc-btn--sm" href="#{{ sum_id }}" data-bar-go>{{ 'nc.calc.review' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Calculator",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "calculator", "info": "Link to this block with #calculator" },
+    { "type": "text", "id": "label", "label": "Label", "default": "Calculator" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your order" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tick what you need and combine one-off work with monthly plans. You see the total in your currency, and everything goes into one cart and one payment.</p>" },
+    { "type": "text", "id": "note", "label": "Note under the button", "default": "Monthly plans are one payment for the period you pick and do not renew automatically. Every order is covered by the money-back guarantee." },
+    { "type": "text", "id": "alt_label", "label": "Second link label", "default": "Need something custom? Send us a brief" },
+    { "type": "url", "id": "alt_link", "label": "Second link" }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Monthly plans" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 8 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "NC · Calculator" } ]
+}
+{% endschema %}

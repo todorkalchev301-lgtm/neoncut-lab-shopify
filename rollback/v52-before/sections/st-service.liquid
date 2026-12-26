@@ -1,0 +1,438 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign k = page.handle | remove: '-website' | remove: '-3d'
+  assign fr = false
+  if k == 'ecommerce' or k == 'signature'
+    assign fr = true
+  endif
+-%}
+{%- liquid
+  case k
+  when 'launch'
+    if bg
+      assign nm = "Стартов сайт"
+      assign eb = "Стартов сайт"
+      assign h1 = "Ясен първи сайт, който ви носи запитвания."
+      assign ld = "За нов бизнес с проста оферта. До 3 страници, съобразени с марката ви и проектирани първо за телефон, за да разберат хората какво правите и да се свържат с вас с едно докосване."
+      assign pn = "349 €"
+      assign pr = "349 €"
+      assign prob = "Още нямате сайт~Хората ви търсят и не намират нищо или намират само профил в социалните мрежи, който не представя добре услугите ви.|Запитванията се губят~Съобщенията идват в различни приложения и отговаряте на едни и същи въпроси отново и отново.|Трудно се намирате в Google~Без основно SEO и Search Console Google няма какво да покаже за името и услугите ви.|Твърде много дребни решения~Домейн, дизайн, текстове, бисквитки и анализи трябва да се уредят, преди да стартирате."
+      assign ben = "Изглеждате утвърдени от първия ден~Оригиналният дизайн, създаден за марката ви, печели доверие още преди първото обаждане.|Лесно се свързват с вас~Форма за контакт, бутон за обаждане и карта правят следващата стъпка на едно докосване.|Намират ви по име и услуга~Заглавия, описания и Search Console помагат на Google да покаже правилната страница.|Място за растеж~Сайтът е на платформа, към която по-късно можете да добавите страници или онлайн магазин."
+      assign auto = "Всички запитвания на едно място~Формата изпраща всяко запитване на имейла ви с данните, които искате.|Отговори, преди да питат~Услуги, район и работно време са на страницата и до вас стигат по-малко основни въпроси.|Редактирате сами~Сменяте текстове и снимки в администраторския панел, без да чакате програмист."
+      assign inc = "До 3 стандартни страници|Визуален дизайн по мярка|Оформление за телефон, таблет и компютър|Форма за контакт|Основно SEO: заглавия, описания и карта на сайта|1 кръг корекции"
+      assign bn = "Какво включва Стартов сайт"
+      assign bi = "До 3 стандартни страници, съобразени с марката ви|Оформление за телефон, таблет и компютър|Форма за контакт, която изпраща запитванията на имейла ви|Основно SEO: заглавия, описания и карта на сайта|Свързване на домейна ви|Проверка на скоростта преди старта"
+      assign opt = "Настройка на Google Analytics и Search Console (47 €)|Настройка на Google Business Profile (59 €)|Допълнителни стандартни страници (по 45 €)|Писане на текстове (от 149 € за до 3 страници)|Месечна поддръжка след старта|Корекции след включения кръг"
+      assign ext = "Домейн: плаща се веднъж годишно на регистратора и е на ваше име|Абонамент за Shopify: плаща се месечно директно на Shopify, без надценка от нас|Платени приложения, шрифтове или снимки, само ако ги изберете"
+      assign fx = ""
+      assign q1 = "Достатъчна ли е една страница?"
+      assign a1 = "За нов бизнес с една ясна оферта често е достатъчна. Сайт визитка дава една страница с до пет секции за 299 €. Ако ви трябват повече, Стартов сайт включва до 3 страници, а Фирмен сайт до 8."
+      assign q2 = "Мога ли да надградя по-късно?"
+      assign a2 = "Да. Правим сайта така, че по-късно да добавите страници, блог или магазин. За допълнителната работа получавате оферта, преди да започне."
+      assign ask = "Попитайте за стартов сайт"
+    else
+      assign nm = "Launch"
+      assign eb = "Launch website"
+      assign h1 = "A clear first website that brings you enquiries."
+      assign ld = "For new businesses and simple offers. Up to 3 pages designed around your brand and built for phones first, so people understand what you do and can contact you in one tap."
+      assign pn = "€349"
+      assign pr = "€349"
+      assign prob = "No website yet~People search for you and find nothing, or only a social profile that does not explain your offer.|Enquiries get lost~Messages arrive in different apps, and you answer the same questions again and again.|Hard to find on Google~Without basic SEO and Search Console, Google has little to show for your name and services.|Too many small decisions~Domain, design, texts, cookies and analytics all need sorting out before you can launch."
+      assign ben = "Look established from day one~An original design built around your brand earns trust before the first call.|Easy to contact~A contact form, click-to-call and a map put the next step one tap away on a phone.|Found by name and service~Page titles, descriptions and Search Console help Google show the right page.|Room to grow~Built on a platform you can extend later with more pages or an online store."
+      assign auto = "One inbox for enquiries~The form sends every enquiry to your email with the details you ask for.|Answers before they ask~Services, area and opening hours are on the page, so fewer basic questions reach you.|Edit it yourself~You change texts and images in the admin, without waiting for a developer."
+      assign inc = "Up to 3 standard pages|Custom visual design|Layout for phones, tablets and computers|Contact form|Basic SEO: titles, descriptions and a sitemap|1 round of changes"
+      assign bn = "What the Launch package includes"
+      assign bi = "Up to 3 standard pages designed around your brand|Layout that works on phones, tablets and computers|Contact form that sends enquiries to your email|Basic SEO: page titles, descriptions and a sitemap|Connecting your domain|A speed check before launch"
+      assign opt = "Analytics and Search Console setup (€47)|Google Business Profile setup (€59)|Extra standard pages (€45 each)|Copywriting (from €149 for up to 3 pages)|Monthly website care after launch|Changes after the included round"
+      assign ext = "Domain, paid yearly to the registrar and kept in your name|Shopify plan, paid monthly directly to Shopify, with no markup from us|Paid apps, fonts or stock images, only if you choose them"
+      assign fx = ""
+      assign q1 = "Is one page enough?"
+      assign a1 = "For a new business with one clear offer, it often is. Essentials gives you one page with up to five sections for €299. If you need more, Launch goes up to 3 pages, and Business up to 8."
+      assign q2 = "Can I upgrade later?"
+      assign a2 = "Yes. We build Launch so pages, a blog or a store can be added later. Any extra work is quoted before it starts."
+      assign ask = "Ask about Launch"
+    endif
+  when 'business'
+    if bg
+      assign nm = "Фирмен сайт"
+      assign eb = "Фирмен сайт"
+      assign h1 = "Фирмен сайт, който превръща посещенията в запитвания."
+      assign ld = "За утвърден бизнес. До 8 стандартни страници, съобразени с марката ви, с галерия, блог, техническо SEO и анализи, за да виждате откъде идват клиентите ви."
+      assign pn = "649 €"
+      assign pr = "649 €"
+      assign prob = "Остарял сайт~Изглежда по-стар от бизнеса ви и трудно се използва на телефон.|Посещения без запитвания~Хората влизат в сайта, но не знаят какво да направят после.|Едни и същи въпроси всеки ден~Обяснявате услуги, цени и процес по телефона отново и отново.|Липсват ясни данни~Не знаете кои страници и канали ви носят клиенти."
+      assign ben = "Направен за запитвания~Всяка страница води към една ясна следваща стъпка: форма, обаждане или заявка.|Марка, на която се вярва~Дизайн система, изградена върху логото, цветовете и тона на марката ви, поддържа всички страници в единен стил.|Намират ви в Google и Google Maps~Техническо SEO, структурирани данни и Google Business Profile помагат да ви намерят.|Решения, основани на данни~Анализите показват откъде идват посетителите и кои страници носят запитвания."
+      assign auto = "Форми с правилните въпроси~Формите събират нужните данни от първия път и кореспонденцията намалява.|Отговорите са на сайта~Отговорите на честите въпроси са на сайта, преди клиентите да се обадят.|Промени без програмист~Сменяте текстове, снимки и новини сами, а ние ви показваме как."
+      assign inc = "До 8 стандартни страници|Дизайн, съобразен с марката ви|Галерия и блог|Съдържание, което редактирате сами, където платформата позволява|Техническо SEO и структурирани данни|Настройка на Google Analytics и Search Console|2 кръга корекции|Предаване и обучение"
+      assign bn = "Какво включва Фирмен сайт"
+      assign bi = "Фирмен сайт по мярка с до 8 стандартни страници|Оформление за всеки екран|Форми за запитвания|Галерия и блог|Анализи и Search Console с банер за бисквитки|Техническо SEO и структурирани данни|Предаване с кратко обучение"
+      assign opt = "Настройка на Google Business Profile (59 €)|Писане на текстове (от 149 € за до 3 страници)|Интеграция за резервации (от 149 €)|Втори език (от 99 €)|Месечна поддръжка след старта|Корекции след включените кръгове"
+      assign ext = "Домейн: плаща се веднъж годишно на регистратора и е на ваше име|Абонамент за Shopify: плаща се месечно директно на Shopify, без надценка от нас|Абонаменти за инструменти, които изберете, например за резервации или бюлетин"
+      assign fx = ""
+      assign q1 = "Какво става, ако ми трябват повече от 8 страници?"
+      assign a1 = "Всяка допълнителна стандартна страница е 45 € и се записва в писмената оферта. Ако ви трябват много повече, Премиум сайт с до 15 страници може да е по-подходящ."
+      assign q2 = "Вие ли пишете текстовете?"
+      assign a2 = "Поставяме и оформяме текстовете, които ни дадете, и ви казваме, ако нещо е неясно. Писането на нови текстове е отделна услуга, от 149 € за до три стандартни страници."
+      assign ask = "Попитайте за фирмен сайт"
+    else
+      assign nm = "Business"
+      assign eb = "Business website"
+      assign h1 = "A business website that turns visits into enquiries."
+      assign ld = "For established businesses. Up to 8 standard pages built around your brand, with a gallery, a blog, technical SEO and analytics, so you can see what brings in customers."
+      assign pn = "€649"
+      assign pr = "€649"
+      assign prob = "An outdated site~It looks older than your business and is hard to use on a phone.|Visits without enquiries~People land on the site but are not sure what to do next.|The same questions every day~You explain services, prices and process by phone again and again.|No clear numbers~You cannot tell which pages or channels bring customers."
+      assign ben = "Built for enquiries~Every page leads to one clear next step: a form, a call or a booking request.|A brand people trust~A design system around your logo, colours and tone keeps every page consistent.|Seen in search and Maps~Technical SEO, structured data and Google Business Profile help people find you.|Decisions from data~Analytics shows where visitors come from and which pages lead to enquiries."
+      assign auto = "Forms that ask the right questions~Lead forms collect the details you need, so fewer emails go back and forth.|An FAQ that answers for you~Common questions are answered on the site before people pick up the phone.|Updates without a developer~You change texts, images and news yourself, and we show you how."
+      assign inc = "Up to 8 standard pages|Design built around your brand|Gallery and blog|Content you can edit yourself, where the platform allows|Technical SEO and structured data|Analytics and Search Console setup|2 rounds of changes|Handover and training"
+      assign bn = "What the Business package includes"
+      assign bi = "Custom business website with up to 8 standard pages|Layout that works on every screen|Enquiry forms|Gallery and blog|Analytics and Search Console with cookie consent|Technical SEO and structured data|Handover with a short training session"
+      assign opt = "Google Business Profile setup (€59)|Copywriting (from €149 for up to 3 pages)|Booking integration (from €149)|A second language (from €99)|Monthly website care after launch|Changes after the included rounds"
+      assign ext = "Domain, paid yearly to the registrar and kept in your name|Shopify plan, paid monthly directly to Shopify, with no markup from us|Subscriptions for tools you choose, such as booking or newsletter software"
+      assign fx = ""
+      assign q1 = "What if I need more than 8 pages?"
+      assign a1 = "Each extra standard page is €45, fixed in your written quote. If you need many more, Premium with up to 15 pages may fit better."
+      assign q2 = "Do you write the texts?"
+      assign a2 = "We place and format the texts you supply and point out anything unclear. Writing new texts is a separate add-on, from €149 for up to three standard pages."
+      assign ask = "Ask about Business"
+    endif
+  when 'premium'
+    if bg
+      assign nm = "Премиум сайт"
+      assign eb = "Премиум сайт"
+      assign h1 = "Премиум сайт, който прави марката ви очевидния избор."
+      assign ld = "За марки, които искат да се откроят и имат повече за разказване. До 15 стандартни страници с по-сложен дизайн и анимации, два езика и разширено техническо SEO."
+      assign pn = "1 199 €"
+      assign pr = "1 199 €"
+      assign prob = "Изглежда като всички останали~Сайт по шаблон кара премиум офертата да изглежда обикновена.|Сложна оферта, малко внимание~Посетителите си тръгват, преди да разберат с какво се отличавате.|Неподходящи запитвания~Губите време със заявки, които не отговарят на услугите или бюджета ви.|Два пазара, един сайт~Клиентите в България и чужбина очакват същото качество на своя език."
+      assign ben = "Отличавате се ясно~Анимации и интерактивни секции по мярка показват работата ви, вместо да я описват.|Текстове, които продават~Можете да добавите писане на текстове от 149 € за до 3 страници, за да е посланието ясно и последователно.|По-добри запитвания~Форма за резервация или оферта с условна логика задава правилните въпроси за всяка услуга.|Знаете какво работи~Проследяването на конверсии показва кои страници и кампании носят запитвания."
+      assign auto = "Подбрани заявки~Логиката във формата подрежда запитванията по услуга и бюджет, преди да стигнат до вас.|Два езика, един панел~Управлявате двете езикови версии от едно място.|Ясно предаване~Документацията обяснява как е направен сайтът и как да го обновявате."
+      assign inc = "До 15 стандартни страници|Всичко от Фирмен сайт|По-сложен дизайн и анимации|Два езика с ваши преводи|Разширено техническо SEO|3 кръга корекции"
+      assign bn = "Какво включва Премиум сайт"
+      assign bi = "Сайт по мярка с до 15 стандартни страници|Всичко от Фирмен сайт|Сложни анимации и интерактивни секции|Два езика, изградени с преводите, които ни дадете|Разширено техническо SEO и структурирани данни|Оптимизация на скоростта и проверка по Core Web Vitals|Техническа документация при предаването"
+      assign opt = "Писане на текстове (от 149 € за до 3 страници)|Интеграция за резервации (от 149 €)|Професионален превод|Интерактивни 3D сцени, като в Интерактивен 3D сайт|Страници над включените 15 (по 45 €)|Месечна поддръжка след старта"
+      assign ext = "Домейн: плаща се веднъж годишно на регистратора и е на ваше име|Абонамент за Shopify: плаща се месечно директно на Shopify, без надценка от нас|Абонаменти за инструменти за резервации, CRM или бюлетин|Лицензирани шрифтове, снимки от фотобанки или професионална фотография, ако са нужни"
+      assign fx = ""
+      assign q1 = "Какви езици може да има сайтът?"
+      assign a1 = "Включени са два езика, например български и английски, с преводи, които ни дадете. Всеки допълнителен език е от 99 € за до пет стандартни страници."
+      assign q2 = "Можете ли да интегрирате инструмента ми за резервации или CRM?"
+      assign a2 = "Обикновено да, ако инструментът има приложение за Shopify или код за вграждане. Стандартната интеграция за резервации е от 149 €. Проверяваме преди офертата, а абонаментът остава на ваше име."
+      assign ask = "Попитайте за премиум сайт"
+    else
+      assign nm = "Premium"
+      assign eb = "Premium website"
+      assign h1 = "A premium website that makes your brand the obvious choice."
+      assign ld = "For brands that need to stand out and explain more. Up to 15 standard pages with advanced design and animation, two languages and advanced technical SEO."
+      assign pn = "€1,199"
+      assign pr = "€1,199"
+      assign prob = "Looks like everyone else~A template site makes a premium offer look ordinary.|A complex offer, little attention~Visitors leave before they understand what makes you different.|Enquiries that do not fit~You spend time on requests that do not match your services or budget.|Two markets, one site~Customers in Bulgaria and abroad expect the same quality in their own language."
+      assign ben = "Stand out on purpose~Custom animation and interactive sections show your work instead of describing it.|Words that sell~Add copywriting from €149 for up to 3 pages, so the message is clear and consistent.|Better leads~A booking or quote form with logic asks the right questions for each service.|Know what works~Conversion tracking shows which pages and campaigns bring enquiries."
+      assign auto = "Qualified requests~Form logic sorts enquiries by service and budget before they reach you.|Two languages, one admin~You manage both language versions from the same place.|A clear handover~Documentation explains how the site is built and how to update it."
+      assign inc = "Up to 15 standard pages|Everything in Business|Advanced design and animation|Two languages, with translations you supply|Advanced technical SEO|3 rounds of changes"
+      assign bn = "What the Premium package includes"
+      assign bi = "Custom website with up to 15 standard pages|Everything in Business|Advanced motion and interactive sections|Two languages, built with the translations you supply|Advanced technical SEO and structured data|Speed optimisation and a Core Web Vitals check|Technical handover documentation"
+      assign opt = "Copywriting (from €149 for up to 3 pages)|Booking integration (from €149)|Professional translation|Interactive 3D scenes, as in Signature 3D|Pages above the 15 included (€45 each)|Monthly website care after launch"
+      assign ext = "Domain, paid yearly to the registrar and kept in your name|Shopify plan, paid monthly directly to Shopify, with no markup from us|Subscriptions for booking, CRM or newsletter tools|Licensed fonts, stock images or professional photography, if needed"
+      assign fx = ""
+      assign q1 = "Which languages can the site have?"
+      assign a1 = "Two languages are included, for example Bulgarian and English, using translations you supply. Each extra language starts at €99 for up to five standard pages."
+      assign q2 = "Can you connect my booking or CRM tool?"
+      assign a2 = "Usually yes, if the tool offers a Shopify app or an embed. Standard booking integration starts at €149. We check before the quote, and the subscription stays in your name."
+      assign ask = "Ask about Premium"
+    endif
+  when 'ecommerce'
+    if bg
+      assign nm = "Онлайн магазин"
+      assign eb = "Онлайн магазин"
+      assign h1 = "Онлайн магазин, в който се пазарува лесно и който управлявате без усилие."
+      assign ld = "За продажба на продукти онлайн с Shopify. Магазин по мярка с до 20 продукта, настроени плащания и доставка, който управлявате сами."
+      assign pn = "1 399 €"
+      assign pr = "1 399 €"
+      assign prob = "Продавате през съобщения~Поръчките идват по телефона или в социалните мрежи и всяка изисква ръчна обработка.|Изоставени колички~Купувачите добавят продукти и си тръгват без напомняне.|Продуктите трудно се намират~Без филтри и търсене хората се отказват, преди да намерят правилния продукт.|Липсвате в Google Shopping~Продуктите ви не се появяват там, където хората сравняват и купуват."
+      assign ben = "Продавате по всяко време~Клиентите поръчват и плащат онлайн, когато им е удобно.|Продуктови страници, които отговарят~Снимки, размери, доставка и връщане са обяснени на страницата.|Връщате изоставени колички~Автоматични имейли напомнят на купувачите, които са си тръгнали преди плащане.|Достигате до повече купувачи~Фийд за Google Merchant Center, когато е подходящ за продуктите ви."
+      assign auto = "Изчисленията са автоматични~Доставката и данъците се изчисляват автоматично при плащане.|Автоматични напомняния~Имейлите за изоставена количка тръгват автоматично.|Поръчките на едно място~Поръчки, наличности и клиенти са в администраторския панел на Shopify, а ние ви обучаваме да го използвате."
+      assign inc = "Дизайн на Shopify магазин|До 20 стандартни продукта и 5 информационни страници|Категории, филтри и количка|Настройка на плащания и доставка|Анализи и Google Merchant Center|Обучение и предаване"
+      assign bn = "Какво включва Онлайн магазин"
+      assign bi = "Shopify магазин по мярка|Шаблони за продукти и колекции|До 20 стандартни продукта, въведени по ваши данни|До 5 стандартни информационни страници|Категории, търсене и филтри|Настройка на плащания и доставка|SEO за продуктите|Анализи с банер за бисквитки и настройка на Google Merchant Center|Включен имейл на Shopify за изоставена количка|Обучение за управление на магазина"
+      assign opt = "Още продукти (49 € за всеки 10)|Импортиране на голям брой продукти или продуктова фотография|Приложения или интеграции по поръчка, например със счетоводен софтуер или онлайн пазари|Още езици или валути|Месечна поддръжка на магазина след старта|Корекции след включените кръгове"
+      assign ext = "Абонамент за Shopify: плаща се месечно директно на Shopify, без надценка от нас|Такси за обработка на плащания към доставчика ви на плащания|Домейн: плаща се веднъж годишно и е на ваше име|Платени приложения за Shopify, които изберете, например за отзиви или абонаменти"
+      assign fx = "Крайната цена зависи от броя продукти и варианти, връзките с други системи и езиците. Сложните интеграции се оценяват отделно."
+      assign q1 = "Защо цената е „от“?"
+      assign a1 = "Магазините се различават по продукти, варианти, интеграции и езици. Точната цена записваме в писмената оферта, преди да започне каквато и да е работа."
+      assign q2 = "Кой плаща Shopify?"
+      assign a2 = "Вие, директно на Shopify, без надценка от нас. Магазинът, домейнът и профилите са на ваше име."
+      assign ask = "Попитайте за онлайн магазин"
+    else
+      assign nm = "E-commerce"
+      assign eb = "Online store"
+      assign h1 = "An online store that is easy to buy from and easy to run."
+      assign ld = "For selling products online with Shopify. A custom storefront with up to 20 products, payments, shipping and the setup behind it, so you can run the store yourself."
+      assign pn = "€1,399"
+      assign pr = "€1,399"
+      assign prob = "Selling through messages~Orders come in by phone or social media, and each one takes manual work.|Carts left behind~Shoppers add products and leave without any reminder.|Products hard to find~Without filters and search, people give up before they find the right item.|Missing from Google Shopping~Your products do not appear where people compare and buy."
+      assign ben = "Sell at any hour~Customers order and pay online whenever it suits them.|Product pages that answer~Photos, sizes, delivery and returns explained on the page.|Win back carts~Automatic reminder emails bring back shoppers who left before paying.|Reach more buyers~A product feed for Google Merchant Center, where it suits your products."
+      assign auto = "Checkout does the sums~Payments, shipping and tax are calculated automatically at checkout.|Reminders on autopilot~Abandoned checkout emails are sent automatically.|One place for orders~Orders, stock and customers live in Shopify admin, and we train you to use it."
+      assign inc = "Shopify store design|Up to 20 standard products and 5 content pages|Categories, filters and cart|Payment and shipping setup|Analytics and Google Merchant Center setup|Training and handover"
+      assign bn = "What the E-commerce package includes"
+      assign bi = "Custom Shopify storefront|Product and collection templates|Up to 20 standard products entered from your data|Up to 5 standard content pages|Categories, search and filters|Payment and shipping setup|Product SEO|Analytics with cookie consent and Google Merchant Center setup|Shopify's abandoned checkout email switched on|Store management training"
+      assign opt = "More products (€49 per 10)|Large imports or product photography|Custom apps or integrations, for example with accounting software or marketplaces|Extra languages or currencies|Monthly store care after launch|Changes after the included rounds"
+      assign ext = "Shopify plan, paid monthly directly to Shopify, with no markup from us|Payment processing fees charged by your payment provider|Domain, paid yearly and kept in your name|Paid Shopify apps you choose, such as reviews or subscriptions"
+      assign fx = "The final price depends on the number of products and variants, integrations and languages. Complex integrations are quoted separately."
+      assign q1 = "Why is the price “from”?"
+      assign a1 = "Stores differ in products, variants, integrations and languages. We fix the exact price in your written quote before any work starts."
+      assign q2 = "Who pays for Shopify?"
+      assign a2 = "You do, directly to Shopify, with no markup from us. The store, the domain and the accounts are in your name."
+      assign ask = "Ask about E-commerce"
+    endif
+  when 'signature'
+    if bg
+      assign nm = "Интерактивен 3D сайт"
+      assign eb = "Интерактивен 3D сайт"
+      assign h1 = "Интерактивен 3D сайт, който хората запомнят и споделят."
+      assign ld = "За марки, които искат да покажат, а не само да разкажат. Интерактивен сайт по мярка с 3D елементите и анимациите, които уговорим, оптимизиран за всеки екран и бърз и на телефон."
+      assign pn = "2 199 €"
+      assign pr = "2 199 €"
+      assign prob = "Трудно се представя~Продукти, пространства или проекти трудно се разбират от плоски снимки.|Забравя се след посещението~Обикновеният сайт се слива с другите, които хората са видели същия ден.|Тежко 3D, бавни страници~Неоптимизираното 3D забавя страниците и натоварва телефоните.|Премиера, която си струва да се сподели~Нов продукт или проект заслужава страница, която хората споделят."
+      assign ben = "Показвате продукта такъв, какъвто е~Посетителите въртят, увеличават и разглеждат продукта или пространството ви в браузъра.|История, която се разгръща~Историята при превъртане води хората през офертата ви стъпка по стъпка.|Достатъчно бърз~Бюджетът за скорост и адаптивното изобразяване поддържат сайта бърз.|Работи на всеки телефон~По-старите телефони получават опростен вариант и никой не остава без достъп."
+      assign auto = "Презентации, които обясняват~Интерактивните презентации показват как изглежда и как работи, преди хората да попитат.|Всичко от Премиум сайт~Логиката във формите, двата езика и проследяването намаляват ръчната работа след запитване.|Управлява се като обикновен сайт~Редактирате текстове и снимки в администраторския панел, а 3D сцените остават на място."
+      assign inc = "Интерактивен сайт по мярка|До 5 стандартни страници|Уговорени 3D елементи и анимации|Оптимизация за всеки екран|Опростен вариант за по-стари телефони|Сложните функции се оценяват отделно"
+      assign bn = "Какво включва Интерактивен 3D сайт"
+      assign bi = "Интерактивен сайт по мярка с до 5 стандартни страници|3D сцените и анимациите, уговорени в офертата|История при превъртане|Адаптивно изобразяване за всяко устройство|Опростен вариант за по-стари телефони|Оптимизация на скоростта"
+      assign opt = "Още 3D сцени или модели|3D моделиране от сложни CAD файлове|Допълнителни стандартни страници (по 45 €)|Писане на текстове (от 149 € за до 3 страници)|Месечна поддръжка след старта"
+      assign ext = "Домейн: плаща се веднъж годишно на регистратора и е на ваше име|Абонамент за Shopify: плаща се месечно директно на Shopify, без надценка от нас|Лицензирани 3D модели, шрифтове или медия от фотобанки, ако проектът ги изисква|Абонаменти за инструменти, които свържете, например за резервации или CRM"
+      assign fx = "Крайната цена зависи от 3D сцените и моделите, сложните функции и броя страници, след технически преглед."
+      assign q1 = "Ще забави ли 3D сайта ми?"
+      assign a1 = "Задаваме бюджет за скорост, настройваме изобразяването за всяко устройство и показваме опростен вариант на по-старите телефони. Пробвайте демото Vertex на телефона си."
+      assign q2 = "Какво ви трябва за 3D моделите?"
+      assign a2 = "Снимки, чертежи или готови 3D файлове. Потвърждаваме какво е възможно преди офертата."
+      assign ask = "Попитайте за интерактивен 3D сайт"
+    else
+      assign nm = "Signature 3D"
+      assign eb = "Signature 3D website"
+      assign h1 = "An interactive 3D website people remember and share."
+      assign ld = "For brands that want to show, not just tell. A custom interactive website with the 3D elements and animation we agree, optimised for every screen and built to load fast on phones."
+      assign pn = "€2,199"
+      assign pr = "€2,199"
+      assign prob = "Hard to picture~Products, spaces or projects are hard to understand from flat photos.|Forgotten after the visit~A standard site blends in with the others people saw that day.|Heavy 3D, slow pages~3D added without care makes pages slow and drains phones.|A launch worth sharing~A new product or project deserves a page people pass on."
+      assign ben = "Show the real thing~Visitors turn, zoom and explore your product or space in the browser.|A story that unfolds~Scroll storytelling guides people through your offer step by step.|Fast enough to enjoy~A performance budget and adaptive rendering keep the site quick.|Works on every phone~Older phones get a simple version, so nobody is left out."
+      assign auto = "Presentations that explain~Interactive presentations show how it looks and works before people ask.|Everything from Premium~Form logic, two languages and tracking cut manual follow up.|Managed like a normal site~You edit texts and images in the admin, and the 3D scenes stay in place."
+      assign inc = "Custom interactive website|Up to 5 standard pages|Agreed 3D elements and animation|Optimised for every screen|Simple fallback for older phones|Advanced features quoted by complexity"
+      assign bn = "What the Signature 3D package includes"
+      assign bi = "Custom interactive website with up to 5 standard pages|The 3D scenes and animation agreed in your quote|Scroll storytelling|Adaptive rendering for each device|Simple version for older phones|Performance optimisation"
+      assign opt = "Extra 3D scenes or models|3D modelling from complex CAD files|Extra standard pages (€45 each)|Copywriting (from €149 for up to 3 pages)|Monthly website care after launch"
+      assign ext = "Domain, paid yearly to the registrar and kept in your name|Shopify plan, paid monthly directly to Shopify, with no markup from us|Licensed 3D models, fonts or stock media, if your project needs them|Subscriptions for tools you connect, such as booking or CRM"
+      assign fx = "The final price depends on the 3D scenes and models, the advanced features and the number of pages, after a technical review."
+      assign q1 = "Will 3D make my site slow?"
+      assign a1 = "We set a performance budget, adapt the rendering to each device and give older phones a simple version. Try our Vertex demo on your phone."
+      assign q2 = "What do you need for the 3D models?"
+      assign a2 = "Photos, drawings or existing 3D files. We confirm what is possible before the quote."
+      assign ask = "Ask about Signature 3D"
+    endif
+  endcase
+  if bg
+    assign s_prev = "Заявете безплатна концепция"
+    assign s_cmp = "Сравнете всички пакети"
+    assign s_from_ = "от"
+    assign s_xtag = "Коледна цена"
+    assign s_xline = "Коледна цена"
+    assign s_reg = "От 1 януари"
+    assign s_price = "Цена"
+    assign s_xnote = "За проекти, потвърдени до 31 декември 2026 г., 23:59 ч. българско време. От 1 януари: "
+    assign s_e2 = "Проблемът"
+    assign s_h2 = "Какво ви пречи днес."
+    assign s_e3 = "Защо NEONCUT"
+    assign s_h3 = "Какво можете да проверите, преди да изберете."
+    assign s_why = "Безплатна персонална концепция~Вижте концепция на началната си страница, направена за вашия бизнес, преди да платите каквото и да е.|Прозрачни цени и ясен обхват~Цените на пакетите са публични, а писмената оферта с фиксирана цена описва какво е включено, какво не е и разходите към трети страни.|Оригинален дизайн~Създаваме го специално за марката ви. Не поставяме логото ви върху готов шаблон.|Бърз, адаптивен и тестван~Проектиран първо за телефон, проверен по Core Web Vitals и тестван на всеки екран и език преди старта.|Ваш, с пълно предаване~Домейнът, съдържанието и профилите остават на ваше име. Получавате достъпите, файловете и кратко ръководство.|Български, английски и AI асистент~Работим с вас и на двата езика. Чатът в сайта ни е AI асистент, който отговаря на въпроси 24/7, а хората от екипа отговарят по имейл."
+    assign s_whyf = "Сравнявате варианти? Конструктор с шаблони струва по-малко в началото, но дизайнът, текстовете, настройките и тестовете остават за вас. При всяко студио проверете три неща: фиксирана ли е цената писмено, виждате ли дизайн, преди да платите, и на чие име са домейнът и профилите."
+    assign s_e4 = "Какво печелите"
+    assign s_h4 = "Ползи за продажбите и за ежедневната работа."
+    assign s_e5 = "По-малко ръчна работа"
+    assign s_h5 = "Как ви спестява време."
+    assign s_e6 = "Включено"
+    assign s_h6a = "Какво включва „"
+    assign s_h6b = "“."
+    assign s_every = "Във всеки пакет: първо за телефон, проверка на скоростта по Core Web Vitals, основно SEO, достъпност, форми, съобразени с поверителността, и пълна собственост."
+    assign s_e7 = "Включено в цената"
+    assign s_in7a = "Включено в цената на „"
+    assign s_in7b = "“. Нищо от списъка не се плаща допълнително."
+    assign s_opth = "Платени надграждания по избор"
+    assign s_optp = "Само ако ги искате, с цена в писмената оферта."
+    assign s_exth = "Разходи към трети страни, които плащате директно"
+    assign s_extp = "Не са в нашата цена. Плащате ги на свое име, без надценка от нас."
+    assign s_e8 = "Цена"
+    assign s_h8 = "Прозрачна цена без изненади."
+    assign s_notes = "Цените са в евро. Не сме регистрирани по ДДС, затова не се добавя ДДС.|Писмената оферта с фиксирана цена описва обхвата, кръговете корекции и разходите към трети страни, преди да започне работа.|Плащате наведнъж или 50% в началото и 50% преди старта, през защитен линк за плащане в Shopify.|Поддръжката след старта не е задължителна и има отделна цена."
+    assign s_e9 = "Процес"
+    assign s_h9 = "Четири стъпки от идея до старт."
+    assign s_full = "Вижте целия процес"
+    assign s_steps = "Безплатна концепция~Разкажете ни за бизнеса си за няколко минути. Ако проектът е подходящ, получавате личен линк към концепция на началната страница.|Обхват и писмена оферта~Уточняваме страници, функции и съдържание. Получавате писмена оферта с фиксирана цена, кръгове корекции и разходи към трети страни.|Изработка и преглед~Работим по уговорен график. Преглеждате работеща версия и изпращате корекциите в общ списък за всеки кръг.|Тестове, старт и предаване~Тестваме всеки екран и език, вие одобрявате, пускаме сайта и ви предаваме достъпите, файловете и кратко ръководство."
+    assign s_e10 = "Въпроси"
+    assign s_h10 = "Добре е да знаете."
+    assign s_faq = "Наистина ли концепцията е безплатна?~Да. Без плащане и без данни за карта. Изготвяме концепция, когато проектът е подходящ за нас, по една за бизнес.|Включени ли са хостингът и поддръжката?~Изработката е включена. Хостингът идва с абонамента ви за Shopify, който плащате директно на Shopify. Поддръжката след старта не е задължителна и се договаря отделно писмено.|Колко време отнема?~Зависи от размера на сайта и колко бързо е готово съдържанието. Графика уговаряме с вас в писмената оферта."
+    assign s_e11 = "Следващата ви стъпка"
+    assign s_h11 = "Вижте бъдещия си сайт, преди да решите."
+    assign s_l11a = "Заявката отнема няколко минути и „"
+    assign s_l11b = "“ вече е избран. Ако проектът е подходящ, личният линк идва по имейл от info@neoncutlab.com."
+  else
+    assign s_prev = "Get My Free Website Preview"
+    assign s_cmp = "Compare all packages"
+    assign s_from_ = "from"
+    assign s_xtag = "Christmas price"
+    assign s_xline = "Christmas price"
+    assign s_reg = "From 1 January"
+    assign s_price = "Price"
+    assign s_xnote = "For projects confirmed by 31 December 2026, 23:59 Sofia time. From 1 January: "
+    assign s_e2 = "The problem"
+    assign s_h2 = "What gets in the way today."
+    assign s_e3 = "Why NEONCUT"
+    assign s_h3 = "What you can check before you choose."
+    assign s_why = "Free personalised preview~See a concept of your homepage made for your business before you pay anything.|Transparent pricing and clear scope~Package prices are public, and your fixed written quote lists what is included, what is not and any third-party costs.|Original design~Built around your brand, never a stock template with your logo dropped in.|Fast, responsive and tested~Designed for phones first, checked against Core Web Vitals and tested on every screen and language before launch.|Yours, with a full handover~The domain, the content and the accounts stay in your name. You get the logins, the files and a short guide.|Bulgarian and English, plus an AI assistant~We work with you in both languages. The chat on our site is an AI assistant that answers questions 24/7, and people from the team reply by email."
+    assign s_whyf = "Comparing options? A template builder costs less upfront, but the design, texts, setup and testing are then on you. With any studio, check three things: is the price fixed in writing, can you see a design before you pay, and who owns the domain and accounts."
+    assign s_e4 = "What you gain"
+    assign s_h4 = "Benefits for sales and for everyday work."
+    assign s_e5 = "Less manual work"
+    assign s_h5 = "How it takes work off your plate."
+    assign s_e6 = "Included"
+    assign s_h6a = "What "
+    assign s_h6b = " includes."
+    assign s_every = "In every package: built for phones first, speed checks against Core Web Vitals, SEO basics, accessibility, privacy-ready forms and full ownership."
+    assign s_e7 = "Included in the price"
+    assign s_in7a = "Included in the "
+    assign s_in7b = " price. Nothing in this list is charged extra."
+    assign s_opth = "Optional paid upgrades"
+    assign s_optp = "Only if you want them, priced in your written quote."
+    assign s_exth = "Third-party costs you pay directly"
+    assign s_extp = "Not in our price. Paid in your name, with no markup from us."
+    assign s_e8 = "Pricing"
+    assign s_h8 = "A transparent price with no surprises."
+    assign s_notes = "Prices in euro. We are not registered for VAT, so no VAT is added.|Your fixed written quote lists the scope, the revision rounds and any third-party costs before work starts.|Pay in full, or 50% to start and 50% before launch, through a secure Shopify payment link.|Website care after launch is optional and priced separately."
+    assign s_e9 = "Process"
+    assign s_h9 = "Four steps from idea to launch."
+    assign s_full = "See the full process"
+    assign s_steps = "Free preview~Tell us about your business in a few minutes. If we are a fit, you get a private link to a homepage concept.|Scope and written quote~We agree pages, features and content. You get a fixed price, revision rounds and third-party costs in writing.|Build and review~We build on an agreed schedule. You review a working version and send changes in one list per round.|Testing, launch and handover~We test every screen and language, you approve, we launch and hand over the logins, files and a short guide."
+    assign s_e10 = "Questions"
+    assign s_h10 = "Good to know."
+    assign s_faq = "Is the preview really free?~Yes. No payment and no card. We make a preview when a project looks like a good fit, one preview per business.|Are hosting and care included?~The build is included. Hosting comes with your Shopify plan, which you pay directly to Shopify. Website care after launch is optional and agreed separately in writing.|How long does it take?~It depends on the size of the site and how quickly the content is ready. We agree the schedule with you in the written quote."
+    assign s_e11 = "Your next step"
+    assign s_h11 = "See your future website before you commit."
+    assign s_l11a = "Apply in a few minutes with "
+    assign s_l11b = " already selected. If we are a fit, your private preview link comes by email from info@neoncutlab.com."
+  endif
+-%}
+{%- capture ok -%}<svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture arr -%}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- liquid
+  assign pfx = ''
+  if fr
+    assign pfx = s_from_ | append: ' '
+  endif
+  assign pv = R | append: '/pages/website-preview?package=' | append: k
+  assign ct = R | append: '/pages/contact?topic=' | append: k
+  assign cmpu = R | append: '/pages/pricing#' | append: k
+-%}
+{%- capture prn -%}<span class="st-pr__n">{% if fr %}<span class="st-pr__from">{{ s_from_ }}</span> {% endif %}{{ pr }}</span>{%- endcapture -%}
+<div class="st st-svcp" data-nc-pkg="{{ k }}">
+  <div class="st-wrap">
+    <header class="st-pagehead">
+      <h1 class="st-eyebrow">{% render "nc-seo-h1", bg: bg, fb: eb %}</h1>
+      <p class="st-h1 st-h1--page">{{ h1 }}</p>{% render "nc-service-schema" %}
+      <p class="st-lead">{{ ld }}</p>
+      <div class="st-actions"><a class="st-btn st-btn--red" href="{{ pv }}">{{ s_prev }}{{ arr }}</a><a class="st-btn st-btn--line" href="{{ ct }}">{{ ask }}</a></div>
+      <p class="st-fine st-svcp__hp">{{ s_price }}: {{ pfx }}{{ pr }}. <a href="{{ cmpu }}">{{ s_cmp }}</a></p>
+      {% render "nc-proof", bg: bg %}
+    </header>
+    {%- render 'nc-bundle-offer', h: page.handle -%}
+    {%- assign demo_key = page.handle | remove: '-website' | remove: '-3d' -%}
+    {%- render 'nc-svc-demos', s: demo_key -%}
+
+    <section class="st-svcp__b" aria-labelledby="SvProb">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e2 }}</p><h2 class="st-h2" id="SvProb">{{ s_h2 }}</h2></div>
+      <ul class="st-feat st-svcp__4" role="list">{%- assign L = prob | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<li data-st-reveal style="--i:{{ forloop.index0 | modulo: 4 }}"><h3 class="st-h4">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>{%- endfor -%}</ul>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvWhy">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e3 }}</p><h2 class="st-h2" id="SvWhy">{{ s_h3 }}</h2></div>
+      <ul class="st-feat" role="list">{%- assign L = s_why | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<li data-st-reveal style="--i:{{ forloop.index0 | modulo: 3 }}"><h3 class="st-h4">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>{%- endfor -%}</ul>
+      <p class="st-fine">{{ s_whyf }}</p>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvBen">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e4 }}</p><h2 class="st-h2" id="SvBen">{{ s_h4 }}</h2></div>
+      <ul class="st-feat st-svcp__4" role="list">{%- assign L = ben | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<li data-st-reveal style="--i:{{ forloop.index0 | modulo: 4 }}"><h3 class="st-h4">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>{%- endfor -%}</ul>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvAuto">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e5 }}</p><h2 class="st-h2" id="SvAuto">{{ s_h5 }}</h2></div>
+      <ul class="st-feat" role="list">{%- assign L = auto | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<li data-st-reveal style="--i:{{ forloop.index0 | modulo: 3 }}"><h3 class="st-h4">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>{%- endfor -%}</ul>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvInc">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e6 }}</p><h2 class="st-h2" id="SvInc">{{ s_h6a }}{{ nm }}{{ s_h6b }}</h2></div>
+      <ul class="st-list st-svcp__inc" role="list">{%- assign L = inc | split: '|' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul>
+      <p class="st-fine">{{ s_every }}</p>
+    </section>
+
+    <section class="st-svcp__b st-rec" aria-labelledby="SvBun" data-st-reveal>
+      <div class="st-rec__main">
+        <p class="st-eyebrow">{{ s_e7 }}</p>
+        <h2 class="st-h3" id="SvBun">{{ bn }}</h2>
+        <p class="st-rec__who">{{ s_in7a }}{{ nm }}{{ s_in7b }}</p>
+        <ul class="st-list" role="list">{%- assign L = bi | split: '|' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul>
+      </div>
+      <div class="st-rec__side">
+        <div class="st-svcp__sub"><h3>{{ s_opth }}</h3><p>{{ s_optp }}</p><ul class="st-svcp__l" role="list">{%- assign L = opt | split: '|' -%}{%- for x in L -%}<li>{{ x }}</li>{%- endfor -%}</ul></div>
+        <div class="st-svcp__sub"><h3>{{ s_exth }}</h3><p>{{ s_extp }}</p><ul class="st-svcp__l st-svcp__l--ext" role="list">{%- assign L = ext | split: '|' -%}{%- for x in L -%}<li>{{ x }}</li>{%- endfor -%}</ul></div>
+      </div>
+    </section>
+
+    <section class="st-svcp__b st-rec" aria-labelledby="SvPrice" data-st-reveal>
+      <div class="st-rec__main">
+        <p class="st-eyebrow">{{ s_e8 }}</p>
+        <h2 class="st-h3" id="SvPrice">{{ s_h8 }}</h2>
+        <p class="st-rec__who">{{ nm }}</p><p class="st-pr st-pr--big">{{ prn }}</p></div>
+      <div class="st-rec__side">
+        <ul class="st-list" role="list">{%- if fx != blank -%}<li>{{ ok }}<span>{{ fx }}</span></li>{%- endif -%}{%- assign L = s_notes | split: '|' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul>
+        <p class="st-fine"><a class="st-link" href="{{ cmpu }}">{{ s_cmp }}{{ arr }}</a></p>
+      </div>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvProc">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e9 }}</p><h2 class="st-h2" id="SvProc">{{ s_h9 }}</h2></div>
+      <ol class="st-grid6" role="list">{%- assign L = s_steps | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<li data-st-reveal style="--i:{{ forloop.index0 }}"><span class="st-num">0{{ forloop.index }}</span><h3 class="st-h4">{{ p[0] }}</h3><p>{{ p[1] }}</p></li>{%- endfor -%}</ol>
+      <p class="st-fine"><a class="st-link" href="{{ R }}/pages/how-it-works">{{ s_full }}{{ arr }}</a></p>
+    </section>
+
+    <section class="st-svcp__b" aria-labelledby="SvFaq">
+      <div class="st-head" data-st-reveal><p class="st-eyebrow">{{ s_e10 }}</p><h2 class="st-h2" id="SvFaq">{{ s_h10 }}</h2></div>
+      <div class="st-svcp__faq">{%- assign qa = q1 | append: '~' | append: a1 | append: '|' | append: q2 | append: '~' | append: a2 | append: '|' | append: s_faq -%}{%- assign L = qa | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<details class="st-qa"><summary><span>{{ p[0] }}</span><i aria-hidden="true"></i></summary><div class="st-qa__a"><p>{{ p[1] }}</p></div></details>{%- endfor -%}</div>
+    </section>
+  </div>
+</div>
+<div class="st st-cta st-svcp__cta">
+  <div class="st-wrap">
+    <div class="st-cta__box" data-st-reveal>
+      <p class="st-eyebrow">{{ s_e11 }}</p>
+      <h2 class="st-h2">{{ s_h11 }}</h2>
+      <p class="st-lead">{{ s_l11a }}{{ nm }}{{ s_l11b }}</p>
+      <div class="st-actions"><a class="st-btn st-btn--red" href="{{ pv }}">{{ s_prev }}{{ arr }}</a><a class="st-btn st-btn--line" href="{{ ct }}">{{ ask }}</a></div>
+      <p class="st-fine"><a href="{{ cmpu }}">{{ s_cmp }}</a></p>
+    </div>
+  </div>
+</div>
+<script>try{sessionStorage.setItem('nc-pkg','{{ k }}')}catch(e){}</script>
+
+{% schema %}
+{
+  "name": "ST · Service page",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

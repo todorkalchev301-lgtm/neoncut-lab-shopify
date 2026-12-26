@@ -1,0 +1,112 @@
+{%- doc -%}
+  Website promises: the first version date, the promise list and the date script.
+  @param {string} mode - due (date line), pdp (promise list), cart_days (most working days among the web lines in the cart) or js (date script)
+  @param {object} [product] - the product, for due and pdp
+{%- enddoc -%}
+{%- liquid
+  assign pr_days = 0
+  assign pr_3d = 0
+  if product != blank
+    case product.handle
+      when 'landing-page', 'bundle-online-start'
+        assign pr_days = 5
+      when 'business-website', 'website-redesign', 'bundle-business-launch', 'bundle-redesign'
+        assign pr_days = 10
+      when 'online-store', 'bundle-store-launch'
+        assign pr_days = 15
+      when '3d-website'
+        assign pr_days = 7
+    endcase
+    if pr_days > 0 and product.handle contains 'bundle-'
+      assign pr_3d = 7
+    endif
+  endif
+-%}
+{%- case mode -%}
+  {%- when 'cart_days' -%}
+    {%- liquid
+      assign pr_max = 0
+      for it in cart.items
+        assign pr_d = 0
+        case it.product.handle
+          when 'landing-page', 'bundle-online-start'
+            assign pr_d = 5
+          when 'business-website', 'website-redesign', 'bundle-business-launch', 'bundle-redesign'
+            assign pr_d = 10
+          when 'online-store', 'bundle-store-launch'
+            assign pr_d = 15
+          when '3d-website'
+            assign pr_d = 7
+        endcase
+        if pr_d > 0 and it.product.handle contains 'bundle-' and it.variant.title contains '3D'
+          assign pr_d = pr_d | plus: 7
+        endif
+        if pr_d > pr_max
+          assign pr_max = pr_d
+        endif
+      endfor
+      echo pr_max
+    -%}
+  {%- when 'has' -%}{%- if pr_days > 0 -%}1{%- endif -%}
+  {%- when 'due' -%}
+    {%- if pr_days > 0 -%}
+      <p class="nc-due" data-nc-due="{{ pr_days }}" data-nc-due-3d="{{ pr_3d }}" data-nc-tpl="{{ 'nc.pr.due_tpl' | t | escape }}"><span data-nc-due-text>{{ 'nc.pr.due_n' | t: n: pr_days }}</span><small>{{ 'nc.pr.due_note' | t }}</small></p>
+    {%- endif -%}
+  {%- when 'pdp' -%}
+    {%- if pr_days > 0 -%}
+      <div class="nc-box nc-prom">
+        <div>
+          <strong>{{ 'nc.pr.pdp_h' | t }}</strong>
+          <ul class="nc-prom__list" role="list">
+            <li>{{ 'nc.pr.pdp_late' | t }}</li>
+            <li>{{ 'nc.pr.pdp_upd' | t }}</li>
+            <li>{{ 'nc.pr.pdp_fix' | t }}</li>
+            <li>{{ 'nc.pr.pdp_own' | t }}</li>
+          </ul>
+          <a class="nc-prom__more" href="{% render 'nc-url', url: '/pages/guarantee' %}">{{ 'nc.pr.terms_link' | t }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- when 'js' -%}
+    <script>
+      (function () {
+        if (window.ncDue) return;
+        var H = ',2026-12-24,2026-12-25,2026-12-28,2027-01-01,2027-03-03,2027-04-30,2027-05-03,2027-05-04,2027-05-06,2027-05-24,2027-09-06,2027-09-22,2027-12-24,2027-12-27,2027-12-28,';
+        function today() {
+          var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+          return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+        }
+        function due(n) {
+          var d = today(), c = 0;
+          while (c < n) {
+            d.setUTCDate(d.getUTCDate() + 1);
+            var w = d.getUTCDay();
+            if (w > 0 && w < 6 && H.indexOf(',' + d.toISOString().slice(0, 10) + ',') < 0) c++;
+          }
+          return d;
+        }
+        var lang = document.documentElement.lang || 'en';
+        if (/^en/i.test(lang)) lang = 'en-GB';
+        var fmt = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+        function run() {
+          var v = document.querySelector('input[name="nc-variant"]:checked');
+          var is3d = !!(v && /3D/i.test(v.getAttribute('data-title') || ''));
+          document.querySelectorAll('[data-nc-due]').forEach(function (el) {
+            var n = +el.getAttribute('data-nc-due') || 0;
+            if (is3d) n += +el.getAttribute('data-nc-due-3d') || 0;
+            var t = el.querySelector('[data-nc-due-text]'), tpl = el.getAttribute('data-nc-tpl');
+            if (!t || !tpl || !n) return;
+            var s = tpl.replace('__DATE__', fmt.format(due(n)));
+            if (t.textContent !== s) t.textContent = s;
+          });
+        }
+        window.ncDue = run;
+        document.addEventListener('change', function (e) { if (e.target && e.target.name === 'nc-variant') run(); });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+        if (/\/cart\/?$/.test(location.pathname)) {
+          var q;
+          new MutationObserver(function () { clearTimeout(q); q = setTimeout(run, 80); }).observe(document.body, { childList: true, subtree: true });
+        }
+      })();
+    </script>
+{%- endcase -%}

@@ -1,0 +1,70 @@
+{%- liquid
+  assign hx = 'h2'
+  assign hy = 'h3'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+    assign hy = 'h2'
+  endif
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="audience" aria-labelledby="NcAudTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <{{ hx }} class="nc-h2" id="NcAudTitle-{{ section.id }}">{{ section.settings.heading | escape }}</{{ hx }}>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <ul class="nc-aud" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.page
+          assign icon = blank
+          if p != blank
+            assign icon = p.metafields.custom.menu_icon.value
+          endif
+        -%}
+        <li class="nc-aud__item" {{ block.shopify_attributes }}>
+          <div class="nc-aud__head">
+            {%- if icon != blank -%}
+              <span class="nc-aud__art" aria-hidden="true">{{ icon | image_url: width: 192 | image_tag: width: 96, height: 96, loading: 'lazy', alt: '' }}</span>
+            {%- endif -%}
+            <{{ hy }} class="nc-aud__who">{{ block.settings.who | escape }}</{{ hy }}>
+          </div>
+          <div class="nc-aud__cell">
+            <span class="nc-aud__k">{{ section.settings.problem_label | escape }}</span>
+            <p>{{ block.settings.problem | escape }}</p>
+          </div>
+          <div class="nc-aud__cell nc-aud__cell--fix">
+            <span class="nc-aud__k">{{ section.settings.fix_label | escape }}</span>
+            <p>{{ block.settings.fix | escape }}</p>
+            {%- if p != blank -%}
+              <a class="nc-aud__link" href="{{ p.url }}">{{ block.settings.link_label | default: p.title | escape }} <span aria-hidden="true">→</span></a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Who it's for",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Who we make videos for" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "problem_label", "label": "Problem label", "default": "The problem" },
+    { "type": "text", "id": "fix_label", "label": "Solution label", "default": "What we do" }
+  ],
+  "blocks": [
+    { "type": "persona", "name": "Customer type", "settings": [
+      { "type": "text", "id": "who", "label": "Who", "default": "Online shops" },
+      { "type": "textarea", "id": "problem", "label": "Their problem" },
+      { "type": "textarea", "id": "fix", "label": "What we do about it" },
+      { "type": "page", "id": "page", "label": "Service page", "info": "The icon comes from the page's menu icon" },
+      { "type": "text", "id": "link_label", "label": "Link label", "info": "Defaults to the page title" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Who it's for", "blocks": [ { "type": "persona" } ] } ]
+}
+{% endschema %}

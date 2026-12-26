@@ -1,0 +1,129 @@
+{%- doc -%}
+  Step-by-step service finder: one question at a time, big cards to tap. The questions, the answers and the service
+  data (links, prices, bundle lines) are written into a JSON block that assets/nc-quiz.js reads. Nothing is sent or stored.
+  @param {string} uid
+  @param {boolean} [in_dialog]
+{%- enddoc -%}
+{%- liquid
+  assign hs = 'landing-page,business-website,online-store,website-redesign,website-care,website-changes,free-first-video,video-starter,content-engine,cinematic-commercial,social-essentials,social-growth,social-full-service' | split: ','
+  assign bmap = 'landing-page:bundle-online-start,business-website:bundle-business-launch,online-store:bundle-store-launch,website-redesign:bundle-redesign' | split: ','
+-%}
+<div class="nc-qz" data-nc-quiz{% if in_dialog %} data-in-dialog{% endif %} id="NcQuiz-{{ uid }}">
+  <div class="nc-qz__top">
+    <p class="nc-qz__step" data-qz-step aria-live="polite"></p>
+    <span class="nc-qz__bar" aria-hidden="true"><i data-qz-bar></i></span>
+  </div>
+  <div class="nc-qz__stage" data-qz-stage>
+    <ul class="nc-qz__fallback" role="list">
+      {%- for h in hs limit: 6 -%}
+        {%- assign p = all_products[h] -%}
+        <li><a href="{% render 'nc-url', url: p.url %}">{{ p.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="nc-qz__foot">
+    <button type="button" class="nc-qz__link" data-qz-back hidden><span aria-hidden="true">←</span> {{ 'nc.quiz.back' | t }}</button>
+    <button type="button" class="nc-qz__link" data-qz-restart hidden>{{ 'nc.quiz.restart' | t }}</button>
+  </div>
+  <script type="application/json" data-qz-data>
+  {
+    "t": {
+      "step": {{ 'nc.quiz.step' | t | json }},
+      "result": {{ 'nc.quiz.result_step' | t | json }},
+      "res_kicker": {{ 'nc.quiz.res_kicker' | t | json }},
+      "go": {{ 'nc.quiz.go' | t | json }},
+      "stay": {{ 'nc.quiz.stay' | t | json }},
+      "opening": {{ 'nc.quiz.opening' | t | json }},
+      "stopped": {{ 'nc.quiz.stopped' | t | json }},
+      "per_month": {{ 'nc.quiz.per_month' | t | json }},
+      "deal_title": {{ 'nc.quiz.deal_title' | t | json }},
+      "deal_price": {{ 'nc.quiz.deal_price' | t | json }},
+      "deal_go": {{ 'nc.quiz.deal_go' | t | json }},
+      "hook_cheap": {{ 'nc.bo.hook_cheap' | t | json }},
+      "hook_free": {{ 'nc.bo.hook_free' | t | json }},
+      "hook_scene": {{ 'nc.bo.hook_scene' | t | json }},
+      "hook_google": {{ 'nc.bo.hook_google' | t | json }},
+      "bonus_video": {{ 'nc.quiz.bonus_video' | t | json }},
+      "bonus_go": {{ 'nc.quiz.bonus_go' | t | json }}
+    },
+    "q": {
+      "start": {"title": {{ 'nc.quiz.q_start' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_new' | t | json }}, "h": {{ 'nc.quiz.h_new' | t | json }}, "i": "site", "next": "new", "n": 3},
+        {"l": {{ 'nc.quiz.a_store' | t | json }}, "h": {{ 'nc.quiz.h_store' | t | json }}, "i": "store", "next": "store", "n": 3},
+        {"l": {{ 'nc.quiz.a_redesign' | t | json }}, "h": {{ 'nc.quiz.h_redesign' | t | json }}, "i": "refresh", "next": "redesign", "n": 3},
+        {"l": {{ 'nc.quiz.a_care' | t | json }}, "h": {{ 'nc.quiz.h_care' | t | json }}, "i": "shield", "next": "care", "n": 2},
+        {"l": {{ 'nc.quiz.a_video' | t | json }}, "h": {{ 'nc.quiz.h_video' | t | json }}, "i": "play", "next": "video", "n": 2},
+        {"l": {{ 'nc.quiz.a_social' | t | json }}, "h": {{ 'nc.quiz.h_social' | t | json }}, "i": "chat", "next": "social", "n": 2}
+      ]},
+      "new": {"title": {{ 'nc.quiz.q_new' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_new_1' | t | json }}, "to": "landing-page", "v": 0, "next": "look"},
+        {"l": {{ 'nc.quiz.a_new_2' | t | json }}, "to": "business-website", "v": 0, "next": "look"},
+        {"l": {{ 'nc.quiz.a_new_3' | t | json }}, "to": "business-website", "v": 1, "next": "look"}
+      ]},
+      "store": {"title": {{ 'nc.quiz.q_store' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_store_1' | t | json }}, "to": "online-store", "v": 0, "next": "look"},
+        {"l": {{ 'nc.quiz.a_store_2' | t | json }}, "to": "online-store", "v": 1, "next": "look"},
+        {"l": {{ 'nc.quiz.a_store_3' | t | json }}, "to": "online-store", "v": 0, "next": "look", "np": true}
+      ]},
+      "redesign": {"title": {{ 'nc.quiz.q_redesign' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_re_1' | t | json }}, "to": "website-redesign", "v": 0, "next": "look"},
+        {"l": {{ 'nc.quiz.a_re_2' | t | json }}, "to": "website-redesign", "v": 1, "next": "look"}
+      ]},
+      "look": {"title": {{ 'nc.quiz.q_look' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_look_1' | t | json }}, "h": {{ 'nc.quiz.h_look_1' | t | json }}, "i": "clean", "d": 0},
+        {"l": {{ 'nc.quiz.a_look_2' | t | json }}, "h": {{ 'nc.quiz.h_look_2' | t | json }}, "i": "cube", "d": 1}
+      ]},
+      "care": {"title": {{ 'nc.quiz.q_care' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_care_1' | t | json }}, "h": {{ 'nc.quiz.h_care_1' | t | json }}, "to": "website-care", "v": 0},
+        {"l": {{ 'nc.quiz.a_care_2' | t | json }}, "h": {{ 'nc.quiz.h_care_2' | t | json }}, "to": "website-changes", "v": 0}
+      ]},
+      "video": {"title": {{ 'nc.quiz.q_video' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_vid_1' | t | json }}, "to": "free-first-video", "v": 0},
+        {"l": {{ 'nc.quiz.a_vid_2' | t | json }}, "to": "video-starter", "v": 0},
+        {"l": {{ 'nc.quiz.a_vid_3' | t | json }}, "to": "content-engine", "v": 0},
+        {"l": {{ 'nc.quiz.a_vid_4' | t | json }}, "to": "cinematic-commercial", "v": 0}
+      ]},
+      "social": {"title": {{ 'nc.quiz.q_social' | t | json }}, "opts": [
+        {"l": {{ 'nc.quiz.a_soc_1' | t | json }}, "to": "social-essentials", "v": 0},
+        {"l": {{ 'nc.quiz.a_soc_2' | t | json }}, "to": "social-growth", "v": 0},
+        {"l": {{ 'nc.quiz.a_soc_3' | t | json }}, "to": "social-full-service", "v": 0}
+      ]}
+    },
+    "why": {
+      {%- for h in hs -%}
+        {%- assign k = 'nc.quiz.why_' | append: h | replace: '-', '_' -%}
+        {{ h | json }}: {{ k | t | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    },
+    "p": {
+      {%- for h in hs -%}
+        {%- liquid
+          assign p = all_products[h]
+          assign bh = ''
+          for m in bmap
+            assign mm = m | split: ':'
+            if mm[0] == h
+              assign bh = mm[1]
+            endif
+          endfor
+        -%}
+        {%- capture u -%}{% render 'nc-url', url: p.url %}{%- endcapture -%}
+        {{ h | json }}: {"url": {{ u | strip | replace: '&amp;', '&' | json }}, "title": {{ p.title | json }}, "monthly": {% if p.tags contains 'monthly' %}true{% else %}false{% endif %}, "b": {{ bh | json }}, "v": [
+          {%- for v in p.variants -%}
+            {%- capture m -%}{% render 'nc-sale', mode: 'money', h: h, amount: v.price %}{%- endcapture -%}
+            {"id": {{ v.id }}, "t": {{ v.title | json }}, "price": {{ m | strip_html | strip | json }}, "zero": {% if v.price == 0 %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    },
+    "b": {
+      {%- for m in bmap -%}
+        {%- assign mm = m | split: ':' -%}
+        {%- assign b = all_products[mm[1]] -%}
+        {%- capture u -%}{% render 'nc-url', url: b.url %}{%- endcapture -%}
+        {{ mm[1] | json }}: {"title": {{ b.title | json }}, "url": {{ u | strip | replace: '&amp;', '&' | json }}, "sets": {% render 'nc-bundle-offer', bundle: b, mode: 'json' %}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  }
+  </script>
+</div>

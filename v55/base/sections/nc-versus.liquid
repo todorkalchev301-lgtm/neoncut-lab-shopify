@@ -1,0 +1,63 @@
+{%- comment -%}
+  Old way (red) against working with us (green): six rows, then one closing line and the next step.
+  Texts come from the language files (nc.vs). No numbers and no named competitors: every line on the green
+  side is something we promise and can be checked.
+{%- endcomment -%}
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+  assign cta_link = section.settings.cta_link | default: '#advisor'
+  assign bundles_url = routes.root_url | append: '/pages/pricing' | replace: '//', '/'
+-%}
+{{ 'nc-convert.css' | asset_url | stylesheet_tag }}
+<section class="nc nc-section nc-vs color-{{ section.settings.color_scheme }}" aria-labelledby="NcVsTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-vs__head">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.vs.kicker' | t }}</p>
+      <{{ hx }} class="nc-h2" id="NcVsTitle-{{ section.id }}">{{ 'nc.vs.heading_html' | t }}</{{ hx }}>
+      <p class="nc-vs__intro">{{ 'nc.vs.intro' | t }}</p>
+    </div>
+    <div class="nc-vs__cols" aria-hidden="true">
+      <span></span>
+      <span class="nc-vs__col nc-vs__col--old"><i class="nc-vs__ico nc-vs__ico--old"></i>{{ 'nc.vs.col_old' | t }}</span>
+      <span class="nc-vs__col nc-vs__col--new"><i class="nc-vs__ico nc-vs__ico--new"></i>{{ 'nc.vs.col_new' | t }}</span>
+    </div>
+    <ol class="nc-vs__rows" role="list">
+      {%- for n in (1..6) -%}
+        {%- liquid
+          assign tk = 'nc.vs.r' | append: n | append: '_topic'
+          assign ok = 'nc.vs.r' | append: n | append: '_old'
+          assign nk = 'nc.vs.r' | append: n | append: '_new'
+        -%}
+        <li class="nc-vs__row">
+          <p class="nc-vs__topic">{{ tk | t }}</p>
+          <p class="nc-vs__cell nc-vs__cell--old"><i class="nc-vs__ico nc-vs__ico--old" aria-hidden="true"></i><span class="visually-hidden">{{ 'nc.vs.col_old' | t }}: </span><span>{{ ok | t }}</span></p>
+          <p class="nc-vs__cell nc-vs__cell--new"><i class="nc-vs__ico nc-vs__ico--new" aria-hidden="true"></i><span class="visually-hidden">{{ 'nc.vs.col_new' | t }}: </span><span>{{ nk | t }}</span></p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    <div class="nc-vs__end">
+      <p class="nc-vs__close">{{ 'nc.vs.close' | t }}</p>
+      <p class="nc-vs__ahead">{{ 'nc.vs.ahead' | t }}</p>
+      <div class="nc-vs__btns">
+        <a class="nc-btn nc-btn--primary" href="{{ cta_link }}">{{ 'nc.vs.cta' | t }}</a>
+        <a class="nc-btn nc-btn--ghost" href="{{ bundles_url }}">{{ 'nc.vs.cta2' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Old way vs us",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "url", "id": "cta_link", "label": "Main button link", "info": "Empty: goes to the business check on the same page (#advisor)." },
+    { "type": "paragraph", "content": "Texts come from the language files (nc.vs)." }
+  ],
+  "presets": [ { "name": "NC · Old way vs us" } ]
+}
+{% endschema %}

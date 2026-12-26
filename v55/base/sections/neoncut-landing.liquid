@@ -1,0 +1,537 @@
+{% comment %}
+  NEONCUT LAB immersive home. Merchant-editable copy and product picks.
+  Lightweight 3D object is original CSS artwork with reduced-motion fallback.
+{% endcomment %}
+<section class="nc-home" id="nc-home-{{ section.id }}">
+  <div class="nc-hero">
+    <div class="nc-atmosphere" aria-hidden="true"></div>
+    <div class="nc-hero-inner">
+      <div class="nc-hero-copy">
+        <p class="nc-kicker">{{ section.settings.kicker | escape }}</p>
+        <h1>{{ section.settings.headline | escape }} <span>{{ section.settings.accent | escape }}</span></h1>
+        <div class="nc-intro">{{ section.settings.description }}</div>
+        <div class="nc-actions">
+          <a class="nc-primary" href="#nc-shop">{{ section.settings.primary_cta | escape }} <span aria-hidden="true">↗</span></a>
+          <a class="nc-secondary" href="#nc-workflow">{{ section.settings.secondary_cta | escape }} <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="nc-mini">{{ section.settings.hero_note | escape }}</p>
+      </div>
+      {% render 'nc-hero-scene', video: section.settings.hero_video, frame_1: section.settings.step_2_image, frame_2: section.settings.step_3_image, frame_3: section.settings.step_4_image, back_image: section.settings.hero_back_image, mid_image: section.settings.step_1_image, float_a: section.settings.hero_float_a, float_b: section.settings.hero_float_b, label: 'Example Short made with the NEONCUT Creator Pack' %}
+    </div>
+    <div class="nc-hero-footer" aria-label="Supported creator outputs"><span>SHORTS</span><span>REELS</span><span>TIKTOK</span><span>CREATOR KITS</span><span>ORIGINAL MOTION</span></div>
+  </div>
+
+  <div class="nc-line" aria-hidden="true"></div>
+
+  {% render 'nc-story', uid: section.id, heading: section.settings.story_heading, accent: section.settings.story_accent, text: section.settings.story_text, note: section.settings.story_note, t1: section.settings.step_1_title, d1: section.settings.step_1_text, i1: section.settings.step_1_image, t2: section.settings.step_2_title, d2: section.settings.step_2_text, i2: section.settings.step_2_image, t3: section.settings.step_3_title, d3: section.settings.step_3_text, i3: section.settings.step_3_image, t4: section.settings.step_4_title, d4: section.settings.step_4_text, i4: section.settings.step_4_image %}
+
+  {% render 'nc-thumb-marquee', heading: section.settings.marquee_heading, text: section.settings.marquee_text, image_a: section.settings.marquee_image_a, image_b: section.settings.marquee_image_b %}
+
+  {% render 'nc-why', kicker: section.settings.why_kicker, heading: section.settings.why_heading, accent: section.settings.why_accent, intro: section.settings.why_intro, t1: section.settings.why_1_title, d1: section.settings.why_1_text, t2: section.settings.why_2_title, d2: section.settings.why_2_text, t3: section.settings.why_3_title, d3: section.settings.why_3_text, t4: section.settings.why_4_title, d4: section.settings.why_4_text %}
+
+  <div class="nc-showcase" id="nc-shop">
+    <div class="nc-section-head">
+      <p class="nc-kicker">THE TOOLBOX</p>
+      <h2>{{ section.settings.shop_headline | escape }}</h2>
+      <p>{{ section.settings.shop_subtitle | escape }}</p>
+    </div>
+    <div class="nc-products">
+      {% assign free_product = section.settings.free_product %}
+      {% assign paid_product = section.settings.paid_product %}
+      <article class="nc-product nc-product-free">
+        <div class="nc-product-art">
+        {% if free_product != blank and free_product.featured_image != blank %}<div class="nc-real-product-image">{{ free_product.featured_image | image_url: width: 1100 | image_tag: loading: "lazy", widths: "360, 540, 800, 1100", sizes: "(min-width: 651px) 44vw, 100vw" }}</div>{% endif %}
+          <div class="nc-art-nav">STARTER / 001 <span>9:16</span></div>
+          <div class="nc-art-copy">THE HOOK<br><span>GOES IN</span><br>HERE.</div>
+          <div class="nc-art-line"></div><div class="nc-art-foot">EDITABLE LAYOUT · SVG</div>
+        </div>
+        <div class="nc-product-body"><div class="nc-product-title"><h3>{{ section.settings.free_title | escape }}</h3><strong>FREE</strong></div><p>{{ section.settings.free_description | escape }}</p>
+        {% if free_product != blank and free_product.available %}
+          <a class="nc-card-link" href="{{ free_product.url }}">{{ section.settings.free_cta | escape }} <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <span class="nc-card-status">Download launching soon</span>
+        {% endif %}
+        </div>
+      </article>
+      {% render 'nc-creator-cards', paid_product: paid_product, std_title: section.settings.pro_title, std_description: section.settings.pro_description, std_cta: section.settings.std_cta, pro_title: section.settings.pro_ed_title, pro_description: section.settings.pro_ed_description, pro_cta: section.settings.pro_ed_cta %}
+    </div>
+    {% render 'nc-edition-compare', p: paid_product, heading: 'Pick your edition.', show_links: true %}
+  </div>
+
+  <div class="nc-manifesto"><p>LESS SCROLL-PAST. MORE <span>STANDOUT.</span></p><div class="nc-manifesto-sub">Designed for creators who care how every frame feels.</div></div>
+
+  <div class="nc-faq">
+    <div><p class="nc-kicker">GOOD TO KNOW</p><h2>Built for real<br>editing workflows.</h2></div>
+    <div class="nc-faq-items">
+      {% render 'nc-home-faq' %}
+    </div>
+  </div>
+  <footer class="nc-home-end"><strong>NEONCUT LAB</strong><span>Original tools. Sharper edits.</span></footer>
+</section>
+<style>
+.nc-home{--nc-bg:#07060d;--nc-surface:#141223;--nc-cyan:#00e5ff;--nc-pink:#ff2e97;--nc-purple:#9b5cff;--nc-light:#f5f4fa;--nc-muted:#b6b1c5;background:var(--nc-bg);color:var(--nc-light);overflow:hidden;font-family:var(--font-body--family,Arial,sans-serif)}
+.nc-home *{box-sizing:border-box}
+.nc-home a{text-decoration:none}
+.nc-hero{min-height:740px;position:relative;isolation:isolate;background:radial-gradient(ellipse 52% 45% at 72% 46%,#36174d 0%,#17102b 39%,transparent 80%),linear-gradient(125deg,#07060d 14%,#100d21 100%)}
+.nc-atmosphere{position:absolute;inset:0;z-index:-1;opacity:.35;background:linear-gradient(90deg,transparent 97%,#7d719b18 100%) 0 0 / 65px 65px,linear-gradient(transparent 97%,#7d719b18 100%) 0 0 / 65px 65px;mask-image:linear-gradient(to bottom,transparent 0%,black 22%,transparent 94%)}
+.nc-hero-inner{max-width:1330px;margin:0 auto;min-height:675px;padding:100px 6% 60px;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:0}
+.nc-hero-copy{position:relative;z-index:3}
+.nc-kicker{font-size:12px!important;letter-spacing:.19em;font-weight:750;color:var(--nc-cyan);text-transform:uppercase;margin:0 0 23px}
+.nc-hero h1{font-family:var(--font-heading--family,Arial,sans-serif);font-size:clamp(54px,6.7vw,112px);font-weight:800;letter-spacing:-.068em;line-height:.95;margin:0 0 32px;max-width:750px;text-wrap:balance}
+.nc-hero h1 span{display:block;background:linear-gradient(100deg,var(--nc-cyan),#91a8ff 48%,var(--nc-pink));background-clip:text;-webkit-background-clip:text;color:transparent}
+.nc-intro{max-width:520px;font-size:clamp(16px,1.45vw,19px);color:#cdc7d8;line-height:1.6}
+.nc-intro p{margin:0}
+.nc-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.nc-primary,.nc-secondary{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:13px 23px;font-size:13px;font-weight:800;letter-spacing:.025em;border-radius:9px;transition:transform .18s cubic-bezier(.16,1,.3,1),background-color .18s cubic-bezier(.16,1,.3,1)}
+.nc-primary{background:var(--nc-cyan);color:#060810!important;box-shadow:0 0 38px #00e5ff22}
+.nc-primary:hover{background:#8df5ff}
+.nc-secondary{border:1px solid #797189;color:var(--nc-light)!important}
+.nc-secondary:hover{border-color:var(--nc-cyan)}
+.nc-home a:focus-visible,.nc-faq summary:focus-visible{outline:3px solid var(--nc-cyan);outline-offset:4px}
+.nc-home a:active{transform:scale(.97)}
+.nc-mini{color:#9690ad;font-size:12px;margin-top:25px}
+.nc-scene{height:550px;min-width:0;display:grid;place-items:center;perspective:1100px;position:relative}
+.nc-stage{width:370px;height:480px;position:relative;transform-style:preserve-3d;transform:rotateY(-15deg) rotateX(8deg);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nc-orbit{position:absolute;border:1px solid #7b48c56e;border-radius:50%;width:460px;height:460px;left:-47px;top:14px;transform:rotateX(74deg) translateZ(24px);box-shadow:0 0 35px #9b5cff17}
+.nc-orbit-b{width:360px;height:360px;left:2px;top:59px;border-color:#00e5ff55}
+.nc-stack,.nc-device{position:absolute;width:294px;height:445px;border:1px solid #6f5a9e88;border-radius:26px;overflow:hidden;box-shadow:0 26px 85px #000000bb}
+.nc-stack{background:linear-gradient(140deg,#160c2d,#090914)}
+.nc-stack span{font-size:10px;letter-spacing:2px;color:#eec6ff;padding:17px;display:block}
+.nc-stack-back{left:62px;top:2px;transform:translateZ(-78px) rotateZ(14deg)}
+.nc-stack-mid{left:50px;top:11px;transform:translateZ(-38px) rotateZ(6deg);border-color:#ff2e9766}
+.nc-device{left:34px;top:16px;transform:translateZ(42px);background:#0e0c18;border-color:#ab89edaa;box-shadow:0 35px 100px #000b,0 0 45px #7c36ff33}
+.nc-device-top{height:49px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#161326;font-size:10px;letter-spacing:.13em}
+.nc-device-top i{width:8px;height:8px;border-radius:50%;background:var(--nc-cyan);box-shadow:0 0 9px var(--nc-cyan)}
+.nc-device-top span{color:var(--nc-pink)}
+.nc-device-art{height:300px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 65%,#70265e 0%,transparent 45%),linear-gradient(145deg,#20133f,#0c0917)}
+.nc-device-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 23px,#df91ff13 24px 25px)}
+.nc-edit-caption{font-family:var(--font-heading--family,Arial,sans-serif);font-weight:800;text-align:center;line-height:1.05;letter-spacing:-.035em;font-size:38px;position:relative;z-index:2;text-shadow:0 4px 16px #000}
+.nc-edit-caption strong{color:var(--nc-cyan)}
+.nc-laser{position:absolute;width:400px;height:3px;background:linear-gradient(90deg,transparent,var(--nc-cyan),var(--nc-pink),transparent);top:225px;z-index:3;box-shadow:0 0 20px #00e5ff88;transform:rotate(-7deg)}
+.nc-shape{position:absolute;width:150px;height:150px;border:2px solid #00e5ff44;transform:rotate(25deg)}
+.nc-shape-a{left:-80px;top:30px}.nc-shape-b{right:-90px;bottom:-50px;border-color:#ff2e9766}
+.nc-play{position:absolute;bottom:18px;right:20px;width:28px;height:28px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;font-size:10px}
+.nc-timeline{padding:15px;display:flex;gap:5px;height:52px;align-items:center}
+.nc-timeline span{height:24px;flex:1;background:linear-gradient(90deg,#02b5d5,#6937b9);border-radius:4px}
+.nc-timeline span:nth-child(2n){background:linear-gradient(90deg,#a23aa2,#ff2e97)}
+.nc-device-bottom{display:flex;justify-content:space-between;padding:14px 17px;color:#bfb2d2;font-size:10px;letter-spacing:1px}
+.nc-floating{position:absolute;z-index:5;display:flex;flex-direction:column;gap:5px;padding:15px 20px;border:1px solid #b0a0e55e;border-radius:10px;background:#171128e8;box-shadow:0 12px 35px #0008;color:white;font-weight:800;font-size:16px}
+.nc-floating small{font-size:8px;letter-spacing:1.5px;color:#aae8ff}
+.nc-floating-top{top:78px;right:-40px;transform:translateZ(90px)}.nc-floating-bottom{left:-37px;bottom:28px;transform:translateZ(110px)}
+.nc-hero-footer{max-width:1330px;padding:19px 6% 25px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid #ffffff22;color:#b1aaba;letter-spacing:.16em;font-size:10px;font-weight:700}
+.nc-line{height:1px;background:linear-gradient(90deg,transparent,var(--nc-cyan),var(--nc-pink),transparent);opacity:.5}
+.nc-split,.nc-showcase,.nc-faq{max-width:1300px;margin:auto;padding:116px 6%}
+.nc-split{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.nc-split h2,.nc-section-head h2,.nc-faq h2{font-family:var(--font-heading--family,Arial,sans-serif);letter-spacing:-.058em;font-size:clamp(41px,5vw,76px);line-height:1.05;margin:0;font-weight:760}
+.nc-split h2 em{font-style:normal;color:var(--nc-pink)}
+.nc-split-right>p{font-size:19px;line-height:1.65;color:#c6c0d0;margin:6px 0 38px}
+.nc-process>div{border-top:1px solid #393247;display:flex;gap:32px;padding:19px 0;color:#f4f0f8;font-weight:600;font-size:16px}
+.nc-process b{color:var(--nc-cyan);font-size:12px;letter-spacing:.1em}
+.nc-showcase{padding-top:20px}
+.nc-section-head{text-align:center;max-width:760px;margin:0 auto 56px}
+.nc-section-head p:last-child{color:#b6b1c5;font-size:17px}
+.nc-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.nc-product{overflow:hidden;border-radius:22px;background:#151221;border:1px solid #3e354e}
+.nc-real-product-image{position:absolute;inset:0;z-index:1}.nc-product-pro .nc-real-product-image img{object-fit:contain!important}.nc-product-pro .nc-product-art:has(.nc-real-product-image)>.nc-art-nav{display:none}.nc-real-product-image img{display:block;width:100%;height:100%;object-fit:cover}.nc-product-art:has(.nc-real-product-image)>.nc-art-copy,.nc-product-art:has(.nc-real-product-image)>.nc-art-line,.nc-product-art:has(.nc-real-product-image)>.nc-art-foot{display:none}.nc-product-art:has(.nc-real-product-image)>.nc-art-nav{position:relative;z-index:3;background:#090713bd;padding:10px;border-radius:8px}
+.nc-product-art{min-height:360px;padding:35px 39px;position:relative;overflow:hidden;background:linear-gradient(135deg,#25153c,#070713 85%)}
+.nc-product-art:before{content:"";position:absolute;inset:-100px;background:repeating-linear-gradient(120deg,transparent 0 20px,#ffffff05 21px 22px);transform:perspective(400px) rotateX(16deg)}
+.nc-product-pro .nc-product-art{background:linear-gradient(130deg,#3d1245,#100e2d 50%,#060917)}
+.nc-art-nav,.nc-art-foot{position:relative;z-index:2;display:flex;justify-content:space-between;letter-spacing:.15em;font-size:11px;color:#c9bcdc}
+.nc-art-nav span{color:var(--nc-cyan)}
+.nc-art-copy{font-family:var(--font-heading--family,Arial,sans-serif);position:relative;z-index:1;font-size:clamp(44px,5vw,76px);line-height:1.02;letter-spacing:-.055em;font-weight:800;margin:43px 0 26px;transform:perspective(800px) rotateY(-7deg);text-shadow:0 12px 25px #0005}
+.nc-art-copy span{color:var(--nc-cyan);text-shadow:0 0 22px #00e5ff44}
+.nc-product-pro .nc-art-copy span{color:var(--nc-pink)}
+.nc-art-line{height:2px;width:75%;background:linear-gradient(90deg,var(--nc-cyan),var(--nc-pink));box-shadow:0 0 20px #9b5cff88;position:relative;z-index:1}
+.nc-art-foot{margin-top:22px}
+.nc-product-body{padding:28px 32px 30px}
+.nc-product-title{display:flex;gap:12px;justify-content:space-between;align-items:start}
+.nc-product-title h3{margin:0;font-size:22px;letter-spacing:-.025em;line-height:1.2;max-width:320px;font-weight:750}
+.nc-product-title strong{font-size:13px;color:var(--nc-cyan);white-space:nowrap;margin-top:5px}
+.nc-product-body>p{color:#bab5c9;font-size:15px;line-height:1.6;margin:15px 0 25px}
+.nc-card-link,.nc-card-status{font-weight:750;font-size:14px;color:var(--nc-cyan)!important;display:inline-flex;gap:16px;align-items:center}
+.nc-card-status{color:#aaa4b8!important}
+.nc-manifesto{padding:116px 6%;text-align:center;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;background:radial-gradient(ellipse at center,#281133,#080711 72%)}
+.nc-manifesto>p{font-family:var(--font-heading--family,Arial,sans-serif);font-weight:800;line-height:1;letter-spacing:-.065em;margin:0 auto 23px;max-width:1200px;font-size:clamp(48px,7.5vw,112px)}
+.nc-manifesto>p span{color:var(--nc-pink)}
+.nc-manifesto-sub{color:#c4bcd1;font-size:17px}
+.nc-faq{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.nc-faq-items details{border-bottom:1px solid #40374e}
+.nc-faq-items summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:23px 0;list-style:none;font-size:17px;font-weight:650}
+.nc-faq-items summary::-webkit-details-marker{display:none}
+.nc-faq-items summary span{color:var(--nc-cyan)}
+.nc-faq-items details[open] summary span{transform:rotate(45deg)}
+.nc-faq-items p{color:#c2bacc;line-height:1.65;font-size:15px;margin:0 0 23px}
+.nc-home-end{padding:24px 6%;border-top:1px solid #292638;display:flex;justify-content:space-between;gap:15px;color:#a9a1ba;font-size:13px}
+.nc-home-end strong{color:#f5f4fa;letter-spacing:.1em}
+@media(max-width:950px){.nc-hero-inner{grid-template-columns:1fr;padding-top:72px}.nc-hero-copy{max-width:710px}.nc-scene{height:470px}.nc-stage{transform:scale(.85) rotateY(-15deg) rotateX(8deg)}.nc-split,.nc-faq{grid-template-columns:1fr;gap:35px}.nc-split,.nc-showcase,.nc-faq{padding:80px 6%}}
+@media(max-width:650px){.nc-hero-inner{padding:58px 20px 0;min-height:unset}.nc-hero h1{font-size:clamp(52px,14vw,75px)}.nc-scene{height:415px;margin-top:12px;overflow:visible}.nc-stage{transform:scale(.72) rotateY(-15deg) rotateX(8deg);transform-origin:center}.nc-floating-top{right:-22px}.nc-floating-bottom{left:-15px}.nc-hero-footer{padding:15px 20px 20px;justify-content:start;gap:18px}.nc-hero-footer span{font-size:9px}.nc-split,.nc-showcase,.nc-faq{padding:75px 20px}.nc-products{grid-template-columns:1fr}.nc-product-art{min-height:310px;padding:26px}.nc-product-art:has(.nc-real-product-image){min-height:0;aspect-ratio:4/3}.nc-real-product-image img{object-fit:contain}.nc-art-copy{font-size:58px}.nc-product-body{padding:24px}.nc-manifesto{padding:80px 20px}.nc-home-end{padding:20px;flex-direction:column}.nc-actions{gap:10px}.nc-primary,.nc-secondary{font-size:12px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.nc-home *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('nc-home-{{ section.id }}');
+  if(!root||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var scene=root.querySelector('.nc-scene'), stage=root.querySelector('.nc-stage');
+  if(!scene||!stage||!window.matchMedia('(pointer:fine)').matches)return;
+  scene.addEventListener('pointermove',function(e){
+    var b=scene.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+    stage.style.transform='rotateY('+(-15+x*15)+'deg) rotateX('+(8-y*12)+'deg)';
+  });
+  scene.addEventListener('pointerleave',function(){stage.style.transform='';});
+})();
+</script>
+{% schema %}
+{
+  "name": "NEONCUT immersive home",
+  "tag": "section",
+  "class": "section-neoncut",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Small intro line",
+      "default": "ORIGINAL TOOLS FOR GAMING CREATORS"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Main headline",
+      "default": "MAKE EVERY CLIP"
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Highlighted headline line",
+      "default": "HIT HARDER."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Intro paragraph",
+      "default": "<p>Original editing graphics, thumbnails and motion-ready templates for creators who want their next gaming video to stand out.</p>"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta",
+      "label": "Primary CTA",
+      "default": "Explore creator kits"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta",
+      "label": "Secondary CTA",
+      "default": "See how it works"
+    },
+    {
+      "type": "text",
+      "id": "hero_note",
+      "label": "Small note below buttons",
+      "default": "Original graphics • Editable assets • Instant digital delivery after launch"
+    },
+    {
+      "type": "text",
+      "id": "shop_headline",
+      "label": "Product area headline",
+      "default": "Tools for your next upload."
+    },
+    {
+      "type": "text",
+      "id": "shop_subtitle",
+      "label": "Product area caption",
+      "default": "Start simple. Build a visual style worth recognizing."
+    },
+    {
+      "type": "product",
+      "id": "free_product",
+      "label": "Free template product"
+    },
+    {
+      "type": "product",
+      "id": "paid_product",
+      "label": "Premium bundle product"
+    },
+    {
+      "type": "text",
+      "id": "free_title",
+      "label": "Free product display title",
+      "default": "Gaming Shorts Starter"
+    },
+    {
+      "type": "text",
+      "id": "free_description",
+      "label": "Free product description",
+      "default": "An original vertical title and caption layout to get your next edit moving."
+    },
+    {
+      "type": "text",
+      "id": "free_cta",
+      "label": "t:neoncut_launch.free_starter_cta",
+      "default": "Get the free Starter"
+    },
+    {
+      "type": "text",
+      "id": "pro_title",
+      "label": "Premium display title",
+      "default": "Gaming Shorts Creator Kit"
+    },
+    {
+      "type": "text",
+      "id": "pro_description",
+      "label": "Premium description",
+      "default": "Editable layouts, thumbnails, transparent overlays, caption styling and 30 creative hooks."
+    },
+    {
+      "type": "text",
+      "id": "std_cta",
+      "label": "Standard edition button",
+      "default": "Get Standard"
+    },
+    {
+      "type": "text",
+      "id": "pro_ed_title",
+      "label": "Pro edition display title",
+      "default": "Creator Pack — Pro"
+    },
+    {
+      "type": "text",
+      "id": "pro_ed_description",
+      "label": "Pro edition description",
+      "default": "Everything in Standard, plus 10 more animated effects, 5 vertical OBS scenes (1080×1920), 50 more video ideas and a team & agency licence for up to 5 editors."
+    },
+    {
+      "type": "text",
+      "id": "pro_ed_cta",
+      "label": "Pro edition button",
+      "default": "Get Pro"
+    },
+    {
+      "type": "header",
+      "content": "Hero phone"
+    },
+    {
+      "type": "video",
+      "id": "hero_video",
+      "label": "Phone video (example Short)",
+      "info": "Optional. Upload nc_example_short_540x960.mp4 in Content > Files and pick it here. Without a video the phone cycles the story frames."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_back_image",
+      "label": "Card behind the phone"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_float_a",
+      "label": "Floating thumbnail, top"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_float_b",
+      "label": "Floating thumbnail, bottom"
+    },
+    {
+      "type": "header",
+      "content": "Clip to Short story"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Heading",
+      "default": "From raw clip"
+    },
+    {
+      "type": "text",
+      "id": "story_accent",
+      "label": "Heading, highlighted line",
+      "default": "to finished Short."
+    },
+    {
+      "type": "textarea",
+      "id": "story_text",
+      "label": "Intro",
+      "default": "Every CapCut project is a finished edit waiting for your footage. Here is the example Short from the pack, step by step."
+    },
+    {
+      "type": "text",
+      "id": "story_note",
+      "label": "Caption under the phone",
+      "default": "Frames from the example Short included in the pack. Placeholder footage shown; you add your own gameplay."
+    },
+    {
+      "type": "text",
+      "id": "step_1_title",
+      "label": "Step 1 title",
+      "default": "Drop in your clip"
+    },
+    {
+      "type": "textarea",
+      "id": "step_1_text",
+      "label": "Step 1 text",
+      "default": "Open a project in CapCut desktop and replace the placeholder with your own gameplay. The hook, effects and button are already on the timeline."
+    },
+    {
+      "type": "image_picker",
+      "id": "step_1_image",
+      "label": "Step 1 frame"
+    },
+    {
+      "type": "text",
+      "id": "step_2_title",
+      "label": "Step 2 title",
+      "default": "Hook them in two seconds"
+    },
+    {
+      "type": "textarea",
+      "id": "step_2_text",
+      "label": "Step 2 text",
+      "default": "The headline is live text you can rewrite, and the 3-2-1 countdown is already timed to the start."
+    },
+    {
+      "type": "image_picker",
+      "id": "step_2_image",
+      "label": "Step 2 frame"
+    },
+    {
+      "type": "text",
+      "id": "step_3_title",
+      "label": "Step 3 title",
+      "default": "Effects that react"
+    },
+    {
+      "type": "textarea",
+      "id": "step_3_text",
+      "label": "Step 3 text",
+      "default": "Win ticks, reaction pops and counters sit on their own tracks with the blend mode already set, so they glow over any footage."
+    },
+    {
+      "type": "image_picker",
+      "id": "step_3_image",
+      "label": "Step 3 frame"
+    },
+    {
+      "type": "text",
+      "id": "step_4_title",
+      "label": "Step 4 title",
+      "default": "End on a follow"
+    },
+    {
+      "type": "textarea",
+      "id": "step_4_text",
+      "label": "Step 4 text",
+      "default": "An animated follow button closes the Short. Export it and post."
+    },
+    {
+      "type": "image_picker",
+      "id": "step_4_image",
+      "label": "Step 4 frame"
+    },
+    {
+      "type": "header",
+      "content": "Thumbnail marquee"
+    },
+    {
+      "type": "text",
+      "id": "marquee_heading",
+      "label": "Heading",
+      "default": "Thumbnails that stop the scroll."
+    },
+    {
+      "type": "textarea",
+      "id": "marquee_text",
+      "label": "Text",
+      "default": "20 YouTube thumbnails and 10 Shorts covers, made as Canva templates. Swap the image, change the words, publish."
+    },
+    {
+      "type": "image_picker",
+      "id": "marquee_image_a",
+      "label": "Row 1 strip"
+    },
+    {
+      "type": "image_picker",
+      "id": "marquee_image_b",
+      "label": "Row 2 strip"
+    },
+    {
+      "type": "header",
+      "content": "Why NEONCUT"
+    },
+    {
+      "type": "text",
+      "id": "why_kicker",
+      "label": "Why NEONCUT kicker",
+      "default": "WHY NEONCUT"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Why NEONCUT heading",
+      "default": "Finished edits,"
+    },
+    {
+      "type": "text",
+      "id": "why_accent",
+      "label": "Why NEONCUT heading accent",
+      "default": "not a folder of loose files."
+    },
+    {
+      "type": "textarea",
+      "id": "why_intro",
+      "label": "Why NEONCUT intro",
+      "default": "Many packs hand you a folder of overlays and leave the editing to you. NEONCUT gives you the edit itself."
+    },
+    {
+      "type": "text",
+      "id": "why_1_title",
+      "label": "Point 1 title",
+      "default": "Drop in your clip. Done."
+    },
+    {
+      "type": "textarea",
+      "id": "why_1_text",
+      "label": "Point 1 text",
+      "default": "20 CapCut desktop projects with the hook, effects and blend modes already in place. One double-click installs them all with every file linked. Swap your clip, change the words, export 1080×1920."
+    },
+    {
+      "type": "text",
+      "id": "why_2_title",
+      "label": "Point 2 title",
+      "default": "One look across your channel"
+    },
+    {
+      "type": "textarea",
+      "id": "why_2_text",
+      "label": "Point 2 text",
+      "default": "Shorts, YouTube thumbnails, Shorts covers and OBS stream scenes share one neon style. Thumbnails edit in a free Canva account, no Photoshop needed."
+    },
+    {
+      "type": "text",
+      "id": "why_3_title",
+      "label": "Point 3 title",
+      "default": "Original, so safe to monetize"
+    },
+    {
+      "type": "textarea",
+      "id": "why_3_text",
+      "label": "Point 3 text",
+      "default": "No game footage, logos, characters or music. Every asset is made by NEONCUT LAB, so you can use it in monetized videos and client work."
+    },
+    {
+      "type": "text",
+      "id": "why_4_title",
+      "label": "Point 4 title",
+      "default": "Tested in the real apps"
+    },
+    {
+      "type": "textarea",
+      "id": "why_4_text",
+      "label": "Point 4 text",
+      "default": "We test in the real apps and list exactly what passed, on which setup. If something does not work for you, we fix it or refund you."
+    }
+  ],
+  "presets": [
+    {
+      "name": "NEONCUT immersive home"
+    }
+  ]
+}
+{% endschema %}

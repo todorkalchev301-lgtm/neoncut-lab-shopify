@@ -1,0 +1,72 @@
+{%- comment -%}NEONCUT: Standard + Pro edition cards for the Creator Pack (variants titled "Standard" and "Pro").{%- endcomment -%}
+{%- liquid
+  assign std_v = blank
+  assign pro_v = blank
+  if paid_product != blank
+    for v in paid_product.variants
+      if v.title == 'Pro'
+        assign pro_v = v
+      elsif v.title == 'Standard'
+        assign std_v = v
+      endif
+    endfor
+    if std_v == blank
+      assign std_v = paid_product.selected_or_first_available_variant
+    endif
+  endif
+  assign img_sizes = '(min-width: 951px) 31vw, (min-width: 651px) 46vw, 100vw'
+-%}
+<article class="nc-product nc-product-pro nc-product-std">
+  <div class="nc-product-art">
+    {%- if paid_product != blank and paid_product.featured_image != blank -%}
+      <div class="nc-real-product-image">{{ paid_product.featured_image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 540, 800, 1100', sizes: img_sizes }}</div>
+    {%- endif -%}
+    <div class="nc-art-nav">CREATOR / 002 <span>STANDARD</span></div>
+    <div class="nc-art-copy">CREATE.<br><span>EDIT.</span><br>REPEAT.</div>
+    <div class="nc-art-line"></div><div class="nc-art-foot">CAPCUT · CANVA · OBS · FX</div>
+  </div>
+  <div class="nc-product-body">
+    <div class="nc-product-title"><h3>{{ std_title | escape }}</h3><strong>{% if std_v != blank %}{{ std_v.price | money }}{% else %}COMING SOON{% endif %}</strong></div>
+    <p>{{ std_description | escape }}</p>
+    {%- if std_v != blank and std_v.available -%}
+      <a class="nc-card-link" href="{{ std_v.url }}">{{ std_cta | escape }} <span aria-hidden="true">↗</span></a>
+    {%- else -%}
+      <span class="nc-card-status">Digital kit launching soon</span>
+    {%- endif -%}
+  </div>
+</article>
+{%- if pro_v != blank -%}
+  {%- assign pro_img = pro_v.featured_media.preview_image | default: paid_product.featured_image -%}
+<article class="nc-product nc-product-pro nc-product-pro-ed">
+  <div class="nc-product-art">
+    {%- if pro_img != blank -%}
+      <div class="nc-real-product-image">{{ pro_img | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 540, 800, 1100', sizes: img_sizes }}</div>
+    {%- endif -%}
+    <div class="nc-art-nav">CREATOR / 003 <span>PRO</span></div>
+    <div class="nc-art-copy">STREAM.<br><span>SCALE.</span><br>REPEAT.</div>
+    <div class="nc-art-line"></div><div class="nc-art-foot">+10 FX · +5 VERTICAL OBS · TEAM</div>
+  </div>
+  <div class="nc-product-body">
+    <div class="nc-product-title"><h3>{{ pro_title | escape }}</h3><strong>{{ pro_v.price | money }}</strong></div>
+    <p>{{ pro_description | escape }}</p>
+    {%- if pro_v.available -%}
+      <a class="nc-card-link" href="{{ pro_v.url }}">{{ pro_cta | escape }} <span aria-hidden="true">↗</span></a>
+    {%- else -%}
+      <span class="nc-card-status">Pro edition launching soon</span>
+    {%- endif -%}
+  </div>
+</article>
+{%- endif -%}
+<style>
+.nc-home .nc-products{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nc-home .nc-product{display:flex;flex-direction:column}
+.nc-home .nc-product-body{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.nc-home .nc-product-body>p{flex:1}
+.nc-home .nc-product-title{width:100%}
+.nc-home .nc-product-art:has(.nc-real-product-image){min-height:0;aspect-ratio:1/1;padding:0}
+.nc-home .nc-product-free .nc-real-product-image img{object-fit:contain}
+.nc-home .nc-product-pro-ed{border-color:#ff2e9775;box-shadow:0 0 46px #ff2e9716}
+.nc-home .nc-product-pro-ed .nc-product-title strong{color:var(--nc-pink)}
+@media(max-width:950px){.nc-home .nc-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.nc-home .nc-products{grid-template-columns:1fr}}
+</style>

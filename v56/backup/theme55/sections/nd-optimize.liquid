@@ -1,0 +1,28 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="op-top">
+  <a class="op-lg" href="#/">Optimize<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M2 8C30 2 78 2 118 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></a>
+  <nav class="op-nav" aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/" data-home>{% if bg %}Страница{% else %}Page{% endif %}</a>
+    <a href="#/technical" data-nav="technical">{% if bg %}Технически{% else %}Technical{% endif %}</a>
+    <a href="#/compare" data-nav="compare">{% if bg %}Сравнение{% else %}Compare{% endif %}</a>
+    <a href="#/summary" data-nav="summary">{% if bg %}Обобщение{% else %}Summary{% endif %} <b data-n hidden></b></a>
+  </nav>
+  <div class="op-do"><button type="button" data-act="undo" data-undo>{% if bg %}Отмяна{% else %}Undo{% endif %}</button><button type="button" data-act="reset">{% if bg %}Отначало{% else %}Start over{% endif %}</button></div>
+</header>
+<main id="nd-main">
+<div id="nd-home"><div data-ed-view></div></div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="op-ft"><p>{% if bg %}Примерна страница на измислен велосервиз. Променяте копие, което съществува само в този браузър. Никой истински сайт не се променя.{% else %}A sample page of a fictional bike workshop. You change a copy that lives only in this browser. No real website is touched.{% endif %}</p></footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=editing&amp;industry=services&amp;demo=optimize">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo OPTIMIZE"}
+{% endschema %}

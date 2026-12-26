@@ -1,0 +1,5 @@
+{%- doc -%}
+  A price without trailing zeros, or the word "Free" when it is zero.
+  @param {number} amount - Price in cents
+{%- enddoc -%}
+{%- if amount == 0 -%}{{ 'nc.free' | t }}{%- else -%}{{ amount | money_without_trailing_zeros }}{%- endif -%}

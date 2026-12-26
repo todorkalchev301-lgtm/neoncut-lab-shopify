@@ -1,0 +1,29 @@
+{%- doc -%}
+  Quiz invite: a small card that slides in once on the first visit, then stays as a "Find my service" pill.
+  It scrolls to the quiz on the home page, and opens it in a dialog on every other page.
+{%- enddoc -%}
+{%- unless template.name == 'cart' or template.name == 'password' or template.name == 'gift_card' or template.suffix == 'website-preview' or template.suffix == 'website-blueprint' or template.suffix == 'start' or template.suffix == 'contact' -%}
+  {%- unless template.name == 'index' -%}
+    <dialog class="nc nc-qz-dlg color-scheme-1" id="NcQuizDialog" aria-labelledby="NcQzDlgTitle">
+      <div class="nc-qz-dlg__in">
+        <div class="nc-qz-dlg__top">
+          <h2 class="nc-qz-dlg__title" id="NcQzDlgTitle">{{ 'nc.qzi.dlg_title' | t }}</h2>
+          <button type="button" class="nc-qz-dlg__x" data-qz-close aria-label="{{ 'nc.qzi.close' | t | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        {% render 'nc-quiz', uid: 'dlg', in_dialog: true %}
+      </div>
+    </dialog>
+  {%- endunless -%}
+  <div class="nc-qzi" data-nc-qzi>
+    <div class="nc-qzi__card" data-qzi-card role="region" aria-labelledby="NcQziTitle" hidden>
+      <button type="button" class="nc-qzi__x" data-qzi-x aria-label="{{ 'nc.qzi.close' | t | escape }}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <p class="nc-qzi__title" id="NcQziTitle">{{ 'nc.qzi.title' | t }}</p>
+      <p class="nc-qzi__text">{{ 'nc.qzi.text' | t }}</p>
+      <div class="nc-qzi__acts">
+        <button type="button" class="nc-btn nc-btn--primary nc-btn--sm" data-qzi-start>{{ 'nc.qzi.start' | t }} <span aria-hidden="true">→</span></button>
+        <button type="button" class="nc-qzi__later" data-qzi-x>{{ 'nc.qzi.later' | t }}</button>
+      </div>
+    </div>
+    <button type="button" class="nc-qzi__pill" data-qzi-pill hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>{{ 'nc.qzi.pill' | t }}</span></button>
+  </div>
+{%- endunless -%}

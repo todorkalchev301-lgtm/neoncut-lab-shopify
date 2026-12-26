@@ -1,0 +1,75 @@
+{%- comment -%} NEONCUT LAB footer (18.12.2026): CTA, brand, newsletter, four link groups (accordion under 750px), legal bar. Old footer sections stay in footer-group.json as disabled for rollback. {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign r = routes.root_url
+  if r == '/'
+    assign r = ''
+  endif
+  assign cols = 'Services~Услуги~business-website^Website development^Изработка на сайтове|ecommerce-website^E-commerce development^Изработка на онлайн магазини|signature-3d-website^Interactive 3D websites^Интерактивни 3D сайтове|custom-website-development^Custom development^Персонализирана изработка|website-redesign^Website redesign^Редизайн на сайтове|website-maintenance^Monthly maintenance^Месечна поддръжка|website-editing^Website editing and optimisation^Редакция и оптимизация|bundles^Bundles^Пакетни решения#Industries~Решения за бизнеса~construction-demo^Construction^Строителство|for-online-stores^E-commerce^Онлайн търговия|for-hotels^Hotels^Хотели|for-real-estate^Real estate^Недвижими имоти|for-beauty-salons^Beauty salons^Салони за красота#Company~Компания~about^About us^За нас|work^Portfolio^Портфолио|how-it-works^Our process^Как работим|pricing^Pricing^Цени|guarantee^Our commitments^Нашите ангажименти|faq^FAQ^Често задавани въпроси|contact^Contact^Контакти#Legal~Правна информация~contact-information^Company information^Данни за фирмата|terms-of-service^Terms of service^Общи условия|refund-policy^Refunds and cancellations^Отказ и възстановяване на суми|privacy-policy^Privacy policy^Политика за поверителност|cookie-policy^Cookie policy^Политика за бисквитките' | split: '#'
+-%}
+{{ 'nc-footer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'accordion-custom.js' | asset_url }}" type="module" fetchpriority="low"></script>
+<div class="nc-ft" id="NcFooter">
+  <div class="nc-ft__in">
+    <div class="nc-ft__cta">
+      <p class="nc-ft__eb">{% if bg %}Безплатна концепция за сайт{% else %}Free website concept{% endif %}</p>
+      <p class="nc-ft__t">{% if bg %}Вижте бъдещия си сайт, преди да го поръчате.{% else %}See your future website before you order it.{% endif %}</p>
+      <p class="nc-ft__lead">{% if bg %}<strong>Студио за уеб дизайн и разработка.</strong> Безплатна е само персонализираната концепция на личен линк, без предплащане. Изработката на самия сайт е платена услуга с фиксирана писмена оферта.{% else %}<strong>Web Design &amp; Development Studio.</strong> Only the personalised concept on a private link is free, with no upfront payment. Building the website itself is a paid service with a fixed written quote.{% endif %}</p>
+      <a class="nc-ft__btn" href="{{ r }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get Your Free Website Concept{% endif %}<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="nc-ft__main">
+      <div class="nc-ft__brand">
+        <a class="nc-ft__logo" href="{{ routes.root_url }}">{%- render 'nc-logo' -%}</a>
+        <p class="nc-ft__desc">{% if bg %}Независимо студио за уеб дизайн и разработка. Проектираме, изработваме и поддържаме сайтове и онлайн магазини за бизнеси в България и чужбина.{% else %}An independent web design and development studio. We design, build and look after websites and online stores for businesses in Bulgaria and abroad.{% endif %}</p>
+        <p class="nc-ft__mail">{% if bg %}Пишете ни:{% else %}Email us:{% endif %} <a href="mailto:info@neoncutlab.com" translate="no">info@neoncutlab.com</a></p><p class="nc-ft__mail">{% if bg %}Обадете се на Тодор Калчев, основател:{% else %}Call Todor Kalchev, founder:{% endif %} <a href="tel:+359894200838" translate="no">+359 89 420 0838</a></p>
+      </div>
+      <div class="nc-ft__news">
+        <h2 class="nc-ft__nh">{% if bg %}Съвети за сайтове и оферти по имейл{% else %}Website tips and offers by email{% endif %}</h2>
+        {%- form 'customer', id: 'NcFtNews', class: 'nc-ft__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="nc-ft__msg nc-ft__msg--ok" role="status">{% if bg %}Благодарим ви, абонирахте се успешно.{% else %}Thank you, you are subscribed.{% endif %}</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="nc-ft__msg nc-ft__msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <div class="nc-ft__field">
+              <label for="NcFtEmail" class="nc-ft__sr">{% if bg %}Имейл{% else %}Email{% endif %}</label>
+              <input id="NcFtEmail" class="nc-ft__email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="{% if bg %}Имейл адрес{% else %}Email address{% endif %}" required aria-describedby="NcFtConsent">
+              <button type="submit" class="nc-ft__go">{% if bg %}Абониране{% else %}Subscribe{% endif %}</button>
+            </div>
+            <p class="nc-ft__consent" id="NcFtConsent">{% if bg %}С абонирането се съгласявате да получавате имейли от NEONCUT LAB. Можете да се отпишете по всяко време.{% else %}By subscribing, you agree to receive emails from NEONCUT LAB. You can unsubscribe at any time.{% endif %} <a href="{{ r }}/pages/privacy-policy">{% if bg %}Политика за поверителност{% else %}Privacy policy{% endif %}</a></p>
+        {%- endif -%}
+        {%- endform -%}
+      </div>
+      <nav class="nc-ft__nav" aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}">
+        {%- for col in cols -%}
+          {%- assign p = col | split: '~' -%}
+          {%- assign items = p[2] | split: '|' %}
+        <accordion-custom class="nc-ft__col" data-disable-on-desktop="true" open-by-default-on-desktop>
+          <details class="nc-ft__det">
+            <summary class="nc-ft__sum"><h2 class="nc-ft__h">{% if bg %}{{ p[1] }}{% else %}{{ p[0] }}{% endif %}</h2><span class="nc-ft__ic" aria-hidden="true"></span></summary>
+            <ul class="nc-ft__list" role="list">
+              {%- for it in items -%}
+                {%- assign q = it | split: '^' -%}
+                {%- assign u = r | append: '/pages/' | append: q[0] %}
+              <li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{% if bg %}{{ q[2] }}{% else %}{{ q[1] }}{% endif %}</a></li>
+              {%- endfor %}
+            </ul>
+          </details>
+        </accordion-custom>
+        {%- endfor -%}
+      </nav>
+    </div>
+    <div class="nc-ft__bar">
+      <p>&copy; {{ 'now' | date: '%Y' }} NEONCUT LAB</p>
+      <p>{% if bg %}NEONCUT LAB се управлява от ЛУВЕОРИЯ ЕООД.{% else %}NEONCUT LAB is run by LUVEORIA EOOD.{% endif %}</p>
+      <a class="nc-ft__wd" href="{{ r }}/pages/contact?topic=withdraw#StContact">{% if bg %}Отказ от договор{% else %}Withdraw from a contract{% endif %}</a>
+    </div>
+  </div>
+</div>
+<script>(function(){var f=document.getElementById('NcFooter');if(!f||!('IntersectionObserver' in window))return;var d=document.documentElement;new IntersectionObserver(function(e){d.classList.toggle('nc-ft-in',e[0].isIntersecting)}).observe(f)})();</script>
+<style>.st p:not([class])>.st-link:not(:has(.st-ico)){display:inline;margin:0;text-decoration:underline;text-underline-offset:3px}</style>
+{% schema %}
+{ "name": "NEONCUT footer", "tag": "footer", "class": "nc-ft-sec", "settings": [] }
+{% endschema %}

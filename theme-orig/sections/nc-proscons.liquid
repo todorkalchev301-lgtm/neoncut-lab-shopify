@@ -1,0 +1,67 @@
+{%- liquid
+  assign pros = section.blocks | where: 'type', 'pro'
+  assign cons = section.blocks | where: 'type', 'con'
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="fit" aria-labelledby="NcPcTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <h2 class="nc-h2" id="NcPcTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="nc-pc">
+      <div class="nc-pc__col nc-pc__col--pro">
+        <h3 class="nc-pc__title">
+          <span class="nc-pc__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.2 3L13 4.6"/></svg></span>
+          {{ section.settings.pros_title | escape }}
+        </h3>
+        <ul class="nc-pc__list" role="list">
+          {%- for block in pros -%}
+            <li class="nc-pc__item" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.title | escape }}</strong>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="nc-pc__col nc-pc__col--con">
+        <h3 class="nc-pc__title">
+          <span class="nc-pc__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+          {{ section.settings.cons_title | escape }}
+        </h3>
+        <ul class="nc-pc__list" role="list">
+          {%- for block in cons -%}
+            <li class="nc-pc__item" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.title | escape }}</strong>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Good fit or not",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "When we're a good fit, and when we're not" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "pros_title", "label": "Left column title", "default": "We're a good fit if" },
+    { "type": "text", "id": "cons_title", "label": "Right column title", "default": "Look elsewhere if" }
+  ],
+  "blocks": [
+    { "type": "pro", "name": "Good fit", "settings": [
+      { "type": "text", "id": "title", "label": "Point", "default": "You need videos this week" },
+      { "type": "textarea", "id": "text", "label": "Explanation" }
+    ] },
+    { "type": "con", "name": "Not a fit", "settings": [
+      { "type": "text", "id": "title", "label": "Point", "default": "You need a crew filming on location" },
+      { "type": "textarea", "id": "text", "label": "Explanation" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Good fit or not", "blocks": [ { "type": "pro" }, { "type": "con" } ] } ]
+}
+{% endschema %}

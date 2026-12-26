@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nc-brief",
+      "blocks": {
+        "need_ads": {
+          "type": "need",
+          "settings": {
+            "label": "Video ads for social media",
+            "product": "video-starter",
+            "product_large": "video-growth"
+          }
+        },
+        "need_commercial": {
+          "type": "need",
+          "settings": {
+            "label": "A commercial",
+            "product": "cinematic-commercial",
+            "product_large": ""
+          }
+        },
+        "need_presenter": {
+          "type": "need",
+          "settings": {
+            "label": "Presenter video",
+            "product": "digital-presenter",
+            "product_large": ""
+          }
+        },
+        "need_editing": {
+          "type": "need",
+          "settings": {
+            "label": "Editing my footage",
+            "product": "video-editing",
+            "product_large": ""
+          }
+        },
+        "need_dubbing": {
+          "type": "need",
+          "settings": {
+            "label": "Dubbing or translation",
+            "product": "dubbing-translation",
+            "product_large": ""
+          }
+        },
+        "need_monthly": {
+          "type": "need",
+          "settings": {
+            "label": "Videos every month",
+            "product": "content-engine",
+            "product_large": "scale-plan"
+          }
+        },
+        "need_social": {
+          "type": "need",
+          "settings": {
+            "label": "Social media management",
+            "product": "social-essentials",
+            "product_large": "social-growth"
+          }
+        },
+        "need_unsure": {
+          "type": "need",
+          "settings": {
+            "label": "Not sure yet",
+            "product": "free-first-video",
+            "product_large": ""
+          }
+        },
+        "need_web": {
+          "type": "need",
+          "settings": {
+            "label": "A new website",
+            "product": "landing-page",
+            "product_large": "business-website"
+          }
+        },
+        "need_store": {
+          "type": "need",
+          "settings": {
+            "label": "An online store",
+            "product": "online-store"
+          }
+        },
+        "need_redesign": {
+          "type": "need",
+          "settings": {
+            "label": "A new design for my site",
+            "product": "website-redesign"
+          }
+        },
+        "need_care": {
+          "type": "need",
+          "settings": {
+            "label": "Care or changes for my site",
+            "product": "website-care"
+          }
+        }
+      },
+      "block_order": [
+        "need_web",
+        "need_store",
+        "need_redesign",
+        "need_care",
+        "need_ads",
+        "need_commercial",
+        "need_presenter",
+        "need_editing",
+        "need_dubbing",
+        "need_monthly",
+        "need_social",
+        "need_unsure"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Tell us about your project",
+        "intro": "<p>Five quick questions, then choose how we talk: by email or on a Microsoft Teams call.</p>",
+        "q_need": "What do you need?",
+        "q_where": "Where should people find you?",
+        "where_options": "Google\nInstagram\nTikTok\nFacebook\nYouTube\nLinkedIn\nMy website\nTV or screens",
+        "q_niche": "What is your business?",
+        "niche_options": "Beauty and cosmetics\nFood and drinks\nFashion\nHealth and fitness\nReal estate\nTravel and hotels\nOnline shop\nLocal services\nTech and apps",
+        "q_goal": "What should it do for your business?",
+        "goal_options": "Sell a product\nBring in enquiries\nGrow followers\nLaunch something new\nExplain how it works",
+        "q_budget": "What is your budget?",
+        "budget_options": "Up to €150\n€150 to €500\n€500 to €1,500\nOver €1,500\nNot sure yet",
+        "budget_large": "3,4",
+        "q_when": "When do you need it?",
+        "when_options": "This week\nWithin two weeks\nThis month\nNo rush",
+        "q_contact": "Where should we reply?",
+        "call_slots": "09:00, 10:00, 11:00, 13:00, 14:00, 15:00, 16:00, 17:00"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

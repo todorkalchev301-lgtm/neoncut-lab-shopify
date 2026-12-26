@@ -1,0 +1,35 @@
+{%- comment -%} BreadcrumbList structured data for products, collections and pages. Service pages and products sit under the services collection. {%- endcomment -%}
+{%- if request.page_type == 'product' or request.page_type == 'page' or request.page_type == 'collection' -%}
+  {%- liquid
+    assign svc = collections['website-services']
+    assign mid_url = blank
+    if svc != blank
+      if request.page_type == 'product' or template.suffix contains 'svc-'
+        assign mid_url = request.origin | append: svc.url
+      endif
+    endif
+    case request.page_type
+      when 'product'
+        assign last_name = product.title
+      when 'page'
+        assign last_name = page.title
+      else
+        assign last_name = collection.title
+    endcase
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ 'nc.home' | t | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+        {%- if mid_url != blank %}
+        { "@type": "ListItem", "position": 2, "name": {{ 'nc.services' | t | json }}, "item": {{ mid_url | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ last_name | json }}, "item": {{ canonical_url | json }} }
+        {%- else %}
+        { "@type": "ListItem", "position": 2, "name": {{ last_name | json }}, "item": {{ canonical_url | json }} }
+        {%- endif %}
+      ]
+    }
+  </script>
+{%- endif -%}

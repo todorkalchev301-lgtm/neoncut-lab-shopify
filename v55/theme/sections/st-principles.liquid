@@ -1,0 +1,31 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-pri">
+  <div class="st-wrap">
+    <div class="st-head st-head--split" data-st-reveal>
+      <div><p class="st-eyebrow">{% if bg %}Защо NEONCUT LAB{% else %}Why NEONCUT LAB{% endif %}</p><h2 class="st-h2">{% if bg %}Как работим с вас.{% else %}How we work with you.{% endif %}</h2>{% render "nc-proof", bg: bg %}</div>
+      <p class="st-lead">{% if bg %}Независимо студио, което съзнателно остава малко. Това са обещанията, които спазваме във всеки проект.{% else %}An independent studio, small on purpose. These are the promises we keep on every project.{% endif %}</p>
+    </div>
+    <ul class="st-grid8" role="list"><li data-st-reveal style="--i:0"><h3 class="st-h4">{% if bg %}План преди решението.{% else %}A blueprint before you decide.{% endif %}</h3><p>{% if bg %}Без заплащане. Показва какво трябва да съдържа сайтът ви и защо.{% else %}Free of charge. It shows what your website should contain and why.{% endif %}</p></li><li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Фиксирана писмена оферта.{% else %}A fixed written quote.{% endif %}</h3><p>{% if bg %}Цената е ясна, преди да започне работа.{% else %}You know the price before work starts.{% endif %}</p></li><li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Уговорен обхват и график.{% else %}Agreed scope and timeline.{% endif %}</h3><p>{% if bg %}Страниците, корекциите и сроковете са записани.{% else %}Pages, revisions and dates are in writing.{% endif %}</p></li><li data-st-reveal style="--i:3"><h3 class="st-h4">{% if bg %}Проверка преди старта.{% else %}Checked before launch.{% endif %}</h3><p>{% if bg %}Проверяваме работата на телефон и компютър, формите и скоростта.{% else %}We check phone, desktop, forms and speed.{% endif %}</p></li><li data-st-reveal style="--i:0"><h3 class="st-h4">{% if bg %}Разговор с човек.{% else %}A person to talk to.{% endif %}</h3><p>{% if bg %}Говорите с хората, които проектират и изграждат сайта.{% else %}You speak with the people who design and build your site.{% endif %}</p></li><li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Всичко уговорено е ваше.{% else %}The work is yours.{% endif %}</h3><p>{% if bg %}Сайт, домейн, съдържание и акаунти на ваше име.{% else %}Site, domain, content and accounts in your name.{% endif %}</p></li><li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Обучение при предаването.{% else %}A walkthrough at handover.{% endif %}</h3><p>{% if bg %}Показваме ви как сами да сменяте текстовете и снимките.{% else %}We show you how to change texts and images yourself.{% endif %}</p></li><li data-st-reveal style="--i:3"><h3 class="st-h4">{% if bg %}Поддръжка по желание.{% else %}Care if you want it.{% endif %}</h3><p>{% if bg %}Без дълъг договор и без автоматично подновяване.{% else %}No long contract and no automatic renewal.{% endif %}</p></li></ul>
+  </div>
+</div>
+
+<style>.st-grid8{display:grid;gap:28px 24px;margin:0;padding:0;list-style:none}@media(min-width:600px){.st-grid8{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:990px){.st-grid8{grid-template-columns:repeat(4,minmax(0,1fr))}}.st-grid8 li{border-top:1px solid rgb(22 21 19 / .18);padding-top:16px}.st-grid8 h3{margin:0 0 8px}.st-grid8 p{margin:0;font-size:16px;line-height:1.5}</style>
+
+{% schema %}
+{
+  "name": "ST · Principles",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

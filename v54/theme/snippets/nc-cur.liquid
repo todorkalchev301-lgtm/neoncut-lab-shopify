@@ -1,0 +1,72 @@
+{%- comment -%}
+  Dollar view of page text (V5.4). Runs only for visitors who shop in dollars: replaces the euro package prices written inside sentences
+  with the figure from nc-fx, longest first, and explains which dollar amounts are approximate. Demo pages use their own layouts and never pass here.
+  @param html content_for_layout, @param bg boolean
+{%- endcomment -%}
+{%- liquid
+  assign out = html
+  assign nb = '&nbsp;' | replace: '&nbsp;', ' '
+  assign ctx = '€99 for up to|(from €99)|language: €99|(€49 for|10 more: €49|services from €49|от 99 € за до|(от 99 €)|език: 99 €|(49 € за|10: 49 €|оптимизация от 49 €' | split: '|'
+  for c in ctx
+    assign v = 49
+    if c contains '99'
+      assign v = 99
+    endif
+    capture to
+      render 'nc-eur', n: v, bg: bg, conv: true
+    endcapture
+    assign to = to | strip
+    assign e1 = v | prepend: '€'
+    assign e2 = v | append: ' €'
+    assign c2 = c | replace: e1, to | replace: e2, to
+    assign out = out | replace: c, c2
+  endfor
+  assign list = '2199,1399,1199,649,449,349,299,249,199,149,129,119,99,79,59,54,49,47,45,18' | split: ','
+  for a in list
+    assign n = a | plus: 0
+    if bg
+      capture to
+        render 'nc-eur', n: n, bg: true
+      endcapture
+      assign to = to | strip
+      if n > 999
+        assign k3 = a | slice: 1, 3
+        assign k = a | slice: 0, 1 | append: ' ' | append: k3
+        assign f1 = k | append: ' €'
+        assign f2 = k | append: '&nbsp;€'
+        assign out = out | replace: f1, to | replace: f2, to
+      endif
+      assign f1 = a | append: ' €'
+      assign f2 = a | append: '&nbsp;€'
+      assign f3 = a | append: nb | append: '€'
+      assign out = out | replace: f1, to | replace: f2, to | replace: f3, to
+    else
+      capture to
+        render 'nc-eur', n: n, bg: false
+      endcapture
+      assign to = to | strip
+      if n > 999
+        assign k3 = a | slice: 1, 3
+        assign f1 = a | slice: 0, 1 | prepend: '€' | append: ',' | append: k3
+        assign out = out | replace: f1, to
+      endif
+      assign f1 = a | prepend: '€'
+      assign out = out | replace: f1, to
+    endif
+  endfor
+  capture dt
+    render 'nc-fx', mode: 'date'
+  endcapture
+  assign dt = dt | strip
+  if bg
+    assign dd = dt | date: '%d.%m.%Y'
+    assign note = 'Цените на сайтовете се определят в евро. Сумите в долари със знак ≈ са ориентировъчни, по курса на ЕЦБ от ' | append: dd | append: ' г. Точната сума и валутата са записани в офертата. Поддръжката, редакциите и настройките имат фиксирани цени в долари.'
+    assign out = out | replace: 'Цените са в евро.', note
+  else
+    assign dd = dt | date: '%-d %B %Y'
+    assign note = 'Website prices are set in euro. Dollar amounts marked ≈ are approximate, at the European Central Bank rate of ' | append: dd | append: '. Your written quote states the exact amount and currency. Care plans, edits and setups have fixed dollar prices.'
+    assign note2 = note | append: ' No VAT is added because we are not VAT registered.'
+    assign out = out | replace: 'Prices in euro.', note | replace: 'Prices in euro, with no VAT added because we are not VAT registered.', note2
+  endif
+  echo out
+-%}

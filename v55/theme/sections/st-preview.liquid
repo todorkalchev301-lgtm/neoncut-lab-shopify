@@ -1,0 +1,23 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-prev" id="website-blueprint">
+  <div class="st-wrap">
+    <div class="st-head" data-st-reveal><p class="st-eyebrow">{% if bg %}Безплатен индивидуален план и структура{% else %}Free Personalised Website Blueprint{% endif %}</p><h2 class="st-h2">{% if bg %}Всеки успешен сайт започва с правилната стратегия.{% else %}A successful website starts with the right strategy.{% endif %}</h2><p class="st-lead">{% if bg %}Преди да инвестирате в разработката, ще ви помогнем да определите какво трябва да съдържа вашият сайт, как да бъде организиран и какви функционалности са необходими за постигането на бизнес целите ви.{% else %}Before you invest in development, we help you define what your website should contain, how it should be organised and which features it needs to reach your business goals.{% endif %}</p></div>
+    <ul class="st-steps" role="list"><li data-st-reveal style="--i:0"><h3 class="st-h4">{% if bg %}Цели и клиенти{% else %}Goals and clients{% endif %}</h3><p>{% if bg %}Какво трябва да постигне сайтът, за кого е и какви проблеми решава.{% else %}What the website has to achieve, for whom, and which problems it solves.{% endif %}</p></li><li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Карта на сайта и начална страница{% else %}Sitemap and homepage{% endif %}</h3><p>{% if bg %}Всички страници, навигацията и подредбата на секциите, показани като схеми.{% else %}Every page, the navigation and the order of the sections, shown as diagrams.{% endif %}</p></li><li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Съдържание и функционалности{% else %}Content and functionality{% endif %}</h3><p>{% if bg %}Какво да казва всяка важна страница и какво да може да прави.{% else %}What each important page should say and what it should be able to do.{% endif %}</p></li><li data-st-reveal style="--i:3"><h3 class="st-h4">{% if bg %}Решение и цена{% else %}Solution and price{% endif %}</h3><p>{% if bg %}Препоръчан пакет или индивидуално решение с ориентировъчна цена.{% else %}A recommended package or individual solution with an estimated price.{% endif %}</p></li></ul>
+    <div class="st-actions st-actions--center" data-st-reveal><a class="st-btn st-btn--red" href="{{ R }}/pages/website-blueprint">{% if bg %}Получете безплатен план за вашия сайт{% else %}Get Your Free Website Blueprint{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="st-fine st-fine--center">{% if bg %}Планът е безплатен, по един на бизнес. Дизайнът и разработката са платени услуги с фиксирана писмена оферта.{% else %}The blueprint is free, one per business. Design and development are paid services with a fixed written quote.{% endif %}</p>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "ST · Website blueprint", "tag": "section", "class": "st-sec", "settings": [], "presets": [{ "name": "ST · Website blueprint" }] }
+{% endschema %}

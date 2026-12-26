@@ -1,0 +1,37 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-wrap">
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}Говорете с хората,{% else %}Talk to the people{% endif %}</span></span><span class="l"><span>{% if bg %}които строят.{% else %}who build.{% endif %}</span></span></h1>
+<p class="vx-lead">{% if bg %}Без кол център. Съобщението ви отива директно при ръководител проект.{% else %}No call centre. Your message goes straight to a project lead.{% endif %}</p>
+</div>
+</section>
+<section class="vx-sec"><div class="vx-wrap">
+<div class="vx-cards">
+<div data-reveal><h2 class="vx-h3">{% if bg %}Нови проекти{% else %}New projects{% endif %}</h2><p>projects@vertex.example<br>{% if bg %}Отговор до два работни дни{% else %}Replies within two working days{% endif %}</p></div>
+<div data-reveal><h2 class="vx-h3">{% if bg %}Централен офис{% else %}Head office{% endif %}</h2><p>{% if bg %}Foundry Lane 14, Старите докове{% else %}14 Foundry Lane, Old Docks{% endif %}<br>{% if bg %}Пон. до пет., 8:00 до 18:00{% else %}Mon to Fri, 8:00 to 18:00{% endif %}</p></div>
+<div data-reveal><h2 class="vx-h3">{% if bg %}Кариери{% else %}Careers{% endif %}</h2><p>careers@vertex.example<br>{% if bg %}Позиции на обекта, в проектирането и в офиса{% else %}Site, design and office roles{% endif %}</p></div>
+</div>
+<p class="vx-note vx-mono">{% if bg %}Демо данни за контакт. Адресите .example не получават имейли.{% else %}Demo contact details. The .example addresses do not receive email.{% endif %}</p>
+</div></section>
+<section class="vx-sec" style="padding-top:0"><div class="vx-wrap vx-split">
+<div class="vx-split__a">
+<h2 class="vx-h2 vx-lines"><span class="l"><span>{% if bg %}Изпратете съобщение.{% else %}Send a message.{% endif %}</span></span></h2>
+<p class="vx-muted" style="margin:18px 0 28px">{% if bg %}Това е демо формуляр. Нищо от въведеното не се изпраща и не се съхранява.{% else %}This is a demo form. Nothing you type is sent or stored.{% endif %}</p>
+<form class="vx-mini" data-demo-form novalidate>
+<label class="vx-field"><span>{% if bg %}Вашето име{% else %}Your name{% endif %}</span><input name="name" autocomplete="name" required aria-describedby="ce-name"><span class="vx-err" id="ce-name" data-err="name"></span></label>
+<label class="vx-field"><span>{% if bg %}Имейл{% else %}Email{% endif %}</span><input name="email" type="email" autocomplete="email" required aria-describedby="ce-email"><span class="vx-err" id="ce-email" data-err="email"></span></label>
+<label class="vx-field"><span>{% if bg %}Съобщение{% else %}Message{% endif %}</span><textarea name="msg" required aria-describedby="ce-msg"></textarea><span class="vx-err" id="ce-msg" data-err="msg"></span></label>
+<button class="vx-btn" type="submit">{% if bg %}Изпратете{% else %}Send message{% endif %}</button>
+<p class="vx-done" role="status" hidden data-done tabindex="-1" style="margin-top:22px">{% if bg %}Благодарим. В реален сайт съобщението вече щеше да е при екипа ни. В това демо нищо не беше изпратено.{% else %}Thanks. In a live site this message would now be with our team. On this demo nothing was sent.{% endif %}</p>
+</form>
+</div>
+<div class="vx-split__b"><div class="vx-map" data-reveal>
+<svg viewBox="0 0 800 500" aria-hidden="true"><g stroke="#ffffff" stroke-width="10" fill="none"><path d="M-20 140 C200 120 420 180 820 120"/><path d="M-20 330 C240 300 520 360 820 300"/><path d="M180 -20 C200 200 160 360 220 520"/><path d="M560 -20 C520 160 600 320 540 520"/></g><path d="M-20 420 C200 380 420 470 820 400 L820 520 L-20 520Z" fill="#a9c6d3"/><g stroke="#ffffff" stroke-width="2" fill="none"><path d="M-20 230 H820"/><path d="M380 -20 V520"/><path d="M-20 60 L820 250"/></g></svg>
+<div class="vx-map__pin"><span class="vx-mono">{% if bg %}Централа на Vertex{% else %}Vertex HQ{% endif %}</span></div>
+</div></div>
+</div></section>
+
+{% schema %}
+{"name": "VX contact", "settings": []}
+{% endschema %}

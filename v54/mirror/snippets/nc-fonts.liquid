@@ -1,0 +1,30 @@
+{%- comment -%}
+  Brand fonts, self-hosted in Files: Unbounded for headings, Onest for text. Latin and Cyrillic, variable weight. Both SIL Open Font License.
+  Rendered after theme-styles-variables so these families win over the font pickers in theme settings.
+{%- endcomment -%}
+{%- comment -%} Preload the two files the page's own language needs first: Cyrillic on /bg, Latin elsewhere. {%- endcomment -%}
+{%- if request.locale.iso_code == 'bg' -%}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'nc-onest-cyrillic.woff2' | file_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'nc-unbounded-cyrillic.woff2' | file_url }}" crossorigin>
+{%- else -%}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'nc-onest-latin.woff2' | file_url }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ 'nc-unbounded-latin.woff2' | file_url }}" crossorigin>
+{%- endif -%}
+<style>
+  @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('{{ 'nc-unbounded-cyrillic.woff2' | file_url }}') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('{{ 'nc-unbounded-latin.woff2' | file_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('{{ 'nc-onest-cyrillic.woff2' | file_url }}') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: 'Onest'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('{{ 'nc-onest-latin.woff2' | file_url }}') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root {
+    --font-heading--family: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+    --font-heading--weight: 600;
+    --font-heading--style: normal;
+    --font-body--family: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-subheading--family: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --nc-serif: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+    --nc-serif-weight: 600;
+    --nc-sans: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Small labels use the device's own monospace: two fewer font files on every page. */
+    --font-accent--family: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+</style>

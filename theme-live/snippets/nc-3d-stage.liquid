@@ -1,0 +1,10 @@
+{%- doc -%}
+  A live 3D scene drawn with WebGL in the browser. Drag to turn it; it also turns as the page scrolls.
+  Shows a short note instead when the browser cannot draw 3D.
+{%- enddoc -%}
+<div class="nc-3d__stage" data-nc3d>
+  <canvas role="img" aria-label="{{ 'nc.demo3d_label' | t | escape }}"></canvas>
+  <p class="nc-3d__hint nc-label" aria-hidden="true">{{ 'nc.demo3d_hint' | t }}</p>
+  <p class="nc-3d__nogl">{{ 'nc.demo3d_nogl' | t }}</p>
+</div>
+<script src="{{ 'nc-3d.js' | asset_url }}" defer></script>

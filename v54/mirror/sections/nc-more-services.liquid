@@ -1,0 +1,38 @@
+{%- doc -%}
+  Strip of the other service pages. Lists the child links of the chosen menu (the Services item of the main menu)
+  that point to pages, with each page's 3D icon (page metafield custom.menu_icon). The current page is skipped.
+{%- enddoc -%}
+<section class="nc nc-section nc-section--tight color-{{ section.settings.color_scheme }}" aria-labelledby="NcMoreTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head"><h2 class="nc-h2" id="NcMoreTitle-{{ section.id }}">{{ section.settings.heading }}</h2></div>
+    <ul class="nc-more" role="list">
+      {%- for link in section.settings.menu.links -%}
+        {%- for child in link.links -%}
+          {%- if child.type == 'page_link' and child.object.handle != page.handle -%}
+            {%- assign icon = child.object.metafields.custom.menu_icon.value -%}
+            <li>
+              <a href="{{ child.url }}">
+                <span aria-hidden="true">{%- if icon != blank -%}{{ icon | image_url: width: 120 | image_tag: width: 60, height: 60, loading: 'lazy', alt: '' }}{%- endif -%}</span>
+                <span class="nc-more__name">{{ child.title | escape }}</span>
+                <span class="nc-more__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Other services",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "More from the <em>studio</em>" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Lists the pages nested under this menu's items", "default": "main-menu" }
+  ],
+  "presets": [ { "name": "NC · Other services" } ]
+}
+{% endschema %}

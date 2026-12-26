@@ -1,0 +1,222 @@
+{%- comment -%}
+  NEONCUT LAB private website preview. Content comes from the page's "preview" metafields, so one template
+  serves every client. noindex, no-referrer, expiry date, five feedback actions that send a Shopify contact form.
+{%- endcomment -%}
+{%- liquid
+  assign m = page.metafields.preview
+  assign bg = false
+  if m.lang.value == 'bg'
+    assign bg = true
+  endif
+  assign biz = m.business.value | default: page.title
+  assign ind = m.industry.value | default: 'general'
+  assign accent = m.accent.value | default: '#2f5bea'
+  assign ref = m.ref.value | default: page.handle
+  assign now_s = 'now' | date: '%s' | plus: 0
+  if m.expires.value != blank
+    assign exp_s = m.expires.value | date: '%s' | plus: 86399
+  else
+    assign exp_s = page.published_at | date: '%s' | plus: 2592000
+  endif
+  assign exp_label = exp_s | date: '%d.%m.%Y'
+  assign expired = false
+  if now_s > exp_s
+    assign expired = true
+  endif
+  assign initial = biz | strip | slice: 0
+-%}
+{%- case ind -%}
+{%- when 'construction' -%}
+{%- liquid
+  assign cta_en = 'Request a quote'
+  assign cta_bg = 'Поискайте оферта'
+  assign def_svc_en = 'General contracting|From groundwork to handover, one accountable team.~Renovation|Careful upgrades for homes and commercial spaces.~Design and build|One contract that covers design and construction.' | split: '~'
+  assign def_svc_bg = 'Генерално изпълнение|От изкопа до предаването, с един отговорен екип.~Ремонти|Внимателни обновявания на домове и търговски обекти.~Проектиране и изпълнение|Един договор за проекта и за строежа.' | split: '~'
+-%}
+{%- when 'clinic' -%}
+{%- liquid
+  assign cta_en = 'Book an appointment'
+  assign cta_bg = 'Запазете час'
+  assign def_svc_en = 'Check-ups|Thorough, unhurried appointments.~Specialist care|Clear advice and a plan you understand.~Prevention|Simple plans that keep you well.' | split: '~'
+  assign def_svc_bg = 'Профилактични прегледи|Задълбочени прегледи без бързане.~Специализирана грижа|Ясни съвети и план, който разбираш.~Превенция|Лесни планове, които те пазят здрав.' | split: '~'
+-%}
+{%- when 'restaurant' -%}
+{%- liquid
+  assign cta_en = 'Reserve a table'
+  assign cta_bg = 'Запазете маса'
+  assign def_svc_en = 'Lunch|Seasonal plates, ready in good time.~Dinner|A slower evening menu worth staying for.~Private events|Your table, your menu, your occasion.' | split: '~'
+  assign def_svc_bg = 'Обяд|Сезонни ястия, сервирани навреме.~Вечеря|Спокойно вечерно меню, за което си струва да останеш.~Частни събития|Вашата маса, вашето меню, вашият повод.' | split: '~'
+-%}
+{%- when 'beauty' -%}
+{%- liquid
+  assign cta_en = 'Book now'
+  assign cta_bg = 'Запазете час'
+  assign def_svc_en = 'Hair|Cuts and colour that suit you.~Skin|Treatments planned around your skin.~Nails|Neat, lasting results.' | split: '~'
+  assign def_svc_bg = 'Коса|Подстригване и цвят, които ви отиват.~Кожа|Процедури, съобразени с кожата ви.~Нокти|Прецизен и траен резултат.' | split: '~'
+-%}
+{%- when 'real-estate' -%}
+{%- liquid
+  assign cta_en = 'View properties'
+  assign cta_bg = 'Вижте имотите'
+  assign def_svc_en = 'Sales|Honest pricing and a clear process.~Rentals|Good tenants, well-kept homes.~Valuation|Know what your property is worth.' | split: '~'
+  assign def_svc_bg = 'Продажби|Честна оценка и ясен процес.~Наеми|Добри наематели и поддържани имоти.~Оценка|Разбери колко струва имотът ви.' | split: '~'
+-%}
+{%- when 'hotel' -%}
+{%- liquid
+  assign cta_en = 'Check availability'
+  assign cta_bg = 'Проверете свободни дати'
+  assign def_svc_en = 'Rooms|Quiet rooms with everything you need.~Breakfast|Local produce, served fresh.~Experiences|The best of the area, close by.' | split: '~'
+  assign def_svc_bg = 'Стаи|Тихи стаи с всичко необходимо.~Закуска|Местни продукти, сервирани свежи.~Преживявания|Най-доброто от района, наблизо.' | split: '~'
+-%}
+{%- when 'professional' -%}
+{%- liquid
+  assign cta_en = 'Book a consultation'
+  assign cta_bg = 'Говорете с консултант'
+  assign def_svc_en = 'Advice|Straight answers to real questions.~Planning|A plan built around your goals.~Ongoing support|We stay with you after the first step.' | split: '~'
+  assign def_svc_bg = 'Консултации|Ясни отговори на реални въпроси.~Планиране|План, изграден около целите ви.~Постоянна подкрепа|Оставаме до вас и след първата стъпка.' | split: '~'
+-%}
+{%- when 'retail' -%}
+{%- liquid
+  assign cta_en = 'Shop now'
+  assign cta_bg = 'Пазарувай'
+  assign def_svc_en = 'New arrivals|Fresh picks, added every week.~Best sellers|What our customers come back for.~Gift ideas|Easy choices for every occasion.' | split: '~'
+  assign def_svc_bg = 'Нови продукти|Нови предложения всяка седмица.~Най-продавани|Това, за което клиентите се връщат.~Идеи за подарък|Лесен избор за всеки повод.' | split: '~'
+-%}
+{%- when 'general' -%}
+{%- liquid
+  assign cta_en = 'Get in touch'
+  assign cta_bg = 'Свържете се с нас'
+  assign def_svc_en = 'Our services|What we do and who it is for.~How we work|A clear process from first call to result.~Why choose us|The difference our clients notice.' | split: '~'
+  assign def_svc_bg = 'Услуги|Какво правим и за кого.~Как работим|Ясен процес от първия разговор до резултата.~Защо нас|Разликата, която клиентите ни усещат.' | split: '~'
+-%}
+{%- endcase -%}
+{%- liquid
+  if bg
+    assign cta = cta_bg
+    assign def_svc = def_svc_bg
+  else
+    assign cta = cta_en
+    assign def_svc = def_svc_en
+  endif
+  assign svcs = def_svc
+  if m.services.value != blank
+    assign svcs = m.services.value
+  endif
+-%}
+<div class="ncp" style="--a: {{ accent }};" data-ncp data-kl="{{ section.settings.klaviyo_company | escape }}" data-ref="{{ ref | escape }}" data-biz="{{ biz | escape }}">
+  <header class="ncp-bar">
+    <p class="ncp-bar__l"><span class="ncp-badge">{% if bg %}Концепция{% else %}Concept{% endif %}</span><span>{% if bg %}Концепция на сайт за{% else %}Website concept for{% endif %} <b>{{ biz | escape }}</b></span></p>
+    {%- unless expired -%}
+    <div class="ncp-bar__view" role="group" aria-label="{% if bg %}Размер на прегледа{% else %}Preview size{% endif %}">
+      <button type="button" aria-pressed="true" data-view="desktop">{% if bg %}Компютър{% else %}Desktop{% endif %}</button>
+      <button type="button" aria-pressed="false" data-view="phone">{% if bg %}Телефон{% else %}Phone{% endif %}</button>
+    </div>
+    {%- endunless -%}
+    <p class="ncp-bar__r">{% if expired %}{% if bg %}Изтекъл на{% else %}Expired on{% endif %}{% else %}{% if bg %}Личен линк, валиден до{% else %}Private link, valid until{% endif %}{% endif %} {{ exp_label }}</p>
+  </header>
+{%- if expired -%}
+  <main class="ncp-expired">
+    <h1>{% if bg %}Този преглед е изтекъл{% else %}This preview has expired{% endif %}</h1>
+    <p>{% if bg %}Личните прегледи са достъпни ограничено време. Пишете ни и с удоволствие ще ви изпратим нов линк.{% else %}Private previews stay online for a limited time. Write to us and we will gladly send you a fresh link.{% endif %}</p>
+    <p><a class="ncp-btn" href="mailto:info@neoncutlab.com?subject=Preview%20{{ ref | url_encode }}">info@neoncutlab.com</a></p>
+    <p class="ncp-by">NEONCUT LAB</p>
+  </main>
+{%- else -%}
+  <main class="ncp-stage" data-stage>
+    <div class="ncp-frame" data-frame>
+      <div class="ncs" id="ncs-top">
+        <header class="ncs-head">
+          <a class="ncs-brand" href="#ncs-top">
+            {%- if m.logo.value != blank -%}{{ m.logo.value | image_url: width: 360 | image_tag: alt: biz, class: 'ncs-logo', loading: 'eager' }}{%- else -%}<span class="ncs-mark" aria-hidden="true">{{ initial }}</span><span class="ncs-name">{{ biz | escape }}</span>{%- endif -%}
+          </a>
+          <nav class="ncs-nav" aria-label="{% if bg %}Меню на концепцията{% else %}Concept menu{% endif %}">
+            <a href="#ncs-services">{% if bg %}Услуги{% else %}Services{% endif %}</a><a href="#ncs-about">{% if bg %}За нас{% else %}About{% endif %}</a><a href="#ncs-contact">{% if bg %}Контакт{% else %}Contact{% endif %}</a>
+          </nav>
+          <a class="ncs-btn ncs-btn--sm" href="#ncs-contact">{{ cta }}</a>
+        </header>
+        <section class="ncs-hero">
+          <div class="ncs-hero__txt">
+            {%- if m.location.value != blank -%}<p class="ncs-eyebrow">{{ m.location.value | escape }}</p>{%- endif -%}
+            <h1 class="ncs-h1">{{ m.headline.value | default: biz | escape }}</h1>
+            {%- if m.subline.value != blank -%}<p class="ncs-lead">{{ m.subline.value | escape | newline_to_br }}</p>{%- endif -%}
+            <div class="ncs-ctas"><a class="ncs-btn" href="#ncs-contact">{{ cta }}</a><a class="ncs-btn ncs-btn--ghost" href="#ncs-services">{% if bg %}Нашите услуги{% else %}Our services{% endif %}</a></div>
+          </div>
+          <div class="ncs-hero__media">
+            {%- if m.hero_image.value != blank -%}
+              {{ m.hero_image.value | image_url: width: 1800 | image_tag: widths: '640, 960, 1280, 1800', sizes: '(max-width: 760px) 100vw, 50vw', alt: '', class: 'ncs-hero__img', loading: 'eager', fetchpriority: 'high' }}
+            {%- else -%}
+              <div class="ncs-art" aria-hidden="true"><span class="ncs-art__a"></span><span class="ncs-art__b"></span><span class="ncs-art__c">{{ initial }}</span><span class="ncs-art__grid"></span></div>
+            {%- endif -%}
+          </div>
+        </section>
+        <section class="ncs-svc" id="ncs-services" aria-labelledby="ncs-svc-h">
+          <p class="ncs-eyebrow">{% if bg %}Какво правим{% else %}What we do{% endif %}</p>
+          <h2 class="ncs-h2" id="ncs-svc-h">{% if bg %}Услуги{% else %}Services{% endif %}</h2>
+          <div class="ncs-svc__grid">
+            {%- for s in svcs limit: 6 -%}
+              {%- assign sp = s | split: '|' -%}
+              <article class="ncs-card"><span class="ncs-card__n">{{ forloop.index | prepend: '0' }}</span><h3>{{ sp[0] | strip | escape }}</h3>{%- if sp[1] -%}<p>{{ sp[1] | strip | escape }}</p>{%- endif -%}</article>
+            {%- endfor -%}
+          </div>
+        </section>
+        <section class="ncs-about" id="ncs-about" aria-labelledby="ncs-about-h">
+          <div><p class="ncs-eyebrow">{% if bg %}За нас{% else %}About{% endif %}</p><h2 class="ncs-h2" id="ncs-about-h">{{ biz | escape }}</h2></div>
+          <p class="ncs-about__t">{%- if m.about.value != blank -%}{{ m.about.value | escape | newline_to_br }}{%- else -%}{% if bg %}Тук е мястото на вашата история: кой си, как работите и защо клиентите избират вас. Пишем я заедно в пълния проект.{% else %}This is where your story goes: who you are, how you work and why customers choose you. We write it with you in the full project.{% endif %}{%- endif -%}</p>
+        </section>
+        <section class="ncs-contact" id="ncs-contact" aria-labelledby="ncs-contact-h">
+          <h2 class="ncs-h2" id="ncs-contact-h">{{ cta }}</h2>
+          <form class="ncs-form" data-demo-form onsubmit="return false">
+            <label>{% if bg %}Име{% else %}Name{% endif %}<input type="text" autocomplete="off"></label>
+            <label>{% if bg %}Имейл{% else %}Email{% endif %}<input type="email" autocomplete="off"></label>
+            <label class="ncs-form__w">{% if bg %}Съобщение{% else %}Message{% endif %}<textarea rows="3"></textarea></label>
+            <button class="ncs-btn" type="submit">{% if bg %}Изпратете{% else %}Send{% endif %}</button>
+            <p class="ncs-form__note" data-demo-note role="status"></p>
+          </form>
+          {%- if m.location.value != blank -%}<p class="ncs-contact__loc">{{ m.location.value | escape }}</p>{%- endif -%}
+        </section>
+        <footer class="ncs-foot"><span>&copy; {{ 'now' | date: '%Y' }} {{ biz | escape }}</span><span>{% if bg %}Концепция от NEONCUT LAB{% else %}Concept by NEONCUT LAB{% endif %}</span></footer>
+      </div>
+    </div>
+    <p class="ncp-note">{% if bg %}Предварителна концепция на сайт. Текстовете и снимките са примерни, докато не ги финализираме заедно. Формата по-горе е част от концепцията и не изпраща съобщения.{% else %}Preliminary website concept. Texts and images are placeholders until we finalise them with you. The form above is part of the concept and does not send messages.{% endif %}</p>
+  </main>
+  <nav class="ncp-dock" aria-label="{% if bg %}Вашето мнение{% else %}Your feedback{% endif %}"><a class="ncp-dock__b ncp-dock__more" href="#feedback" data-act="menu" data-title="{% if bg %}Кажете ни какво мислиш{% else %}Tell us what you think{% endif %}">{% if bg %}Вашето мнение{% else %}Your feedback{% endif %}</a><a class="ncp-dock__b" href="#feedback" data-act="like" data-title="{% if bg %}Радваме се! Има ли нещо, което особено ви харесва?{% else %}Great to hear. Anything you especially like?{% endif %}">{% if bg %}Харесва ми този дизайн{% else %}I Like This Design{% endif %}</a><a class="ncp-dock__b" href="#feedback" data-act="changes" data-title="{% if bg %}Какво искате да променим?{% else %}What would you like to change?{% endif %}">{% if bg %}Искам промени{% else %}Request Changes{% endif %}</a><a class="ncp-dock__b" href="#feedback" data-act="quote" data-title="{% if bg %}Ще подготвим пълна оферта. Какво да включва?{% else %}We will prepare a full quote. Anything it should include?{% endif %}">{% if bg %}Искам оферта за целия сайт{% else %}Get My Full Website Quote{% endif %}</a><a class="ncp-dock__b" href="#feedback" data-act="consult" data-title="{% if bg %}Кога ви е удобно за кратък видео разговор?{% else %}When suits you for a short video call?{% endif %}">{% if bg %}Говорете с консултант{% else %}Talk to a Consultant{% endif %}</a><a class="ncp-dock__b is-main" href="#feedback" data-act="start" data-title="{% if bg %}Кой пакет пасва на проекта ви?{% else %}Which package fits your project?{% endif %}">{% if bg %}Започнете проекта ми{% else %}Start My Project{% endif %}</a></nav>
+  <section class="ncp-fb" id="feedback" aria-labelledby="ncp-fb-h" data-fb>
+    {%- form 'contact', id: 'NcpFeedback', class: 'ncp-form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="ncp-ok" data-ok role="status" tabindex="-1">
+          <span class="ncp-ok__tick" aria-hidden="true"></span>
+          <h2 id="ncp-fb-h">{% if bg %}Благодарим, получихме го{% else %}Thank you, we got it{% endif %}</h2>
+          <p>{% if bg %}Ще ви отговорим по имейл от info@neoncutlab.com.{% else %}We will reply by email from info@neoncutlab.com.{% endif %}</p>
+          <button type="button" class="ncp-btn" data-close>{% if bg %}Обратно към концепцията{% else %}Back to the concept{% endif %}</button>
+        </div>
+      {%- else -%}
+        <div class="ncp-form__head"><h2 id="ncp-fb-h" data-fb-title>{% if bg %}Кажете ни какво мислиш{% else %}Tell us what you think{% endif %}</h2><button type="button" class="ncp-x" data-close aria-label="{% if bg %}Затворете{% else %}Close{% endif %}">&times;</button></div>
+        {%- if form.errors -%}<div class="ncp-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[Form]" value="Preview feedback">
+        <input type="hidden" name="contact[Preview]" value="{{ ref | escape }}">
+        <input type="hidden" name="contact[Business]" value="{{ biz | escape }}">
+        <input type="hidden" name="contact[Preview page]" value="{{ shop.url }}{{ page.url }}">
+        <fieldset class="ncp-acts"><legend>{% if bg %}Вашият избор{% else %}Your choice{% endif %}</legend><label class="ncp-act"><input type="radio" name="contact[Action]" value="I Like This Design" data-act="like" checked><span>{% if bg %}Харесва ми този дизайн{% else %}I Like This Design{% endif %}</span></label><label class="ncp-act"><input type="radio" name="contact[Action]" value="Request Changes" data-act="changes"><span>{% if bg %}Искам промени{% else %}Request Changes{% endif %}</span></label><label class="ncp-act"><input type="radio" name="contact[Action]" value="Get My Full Website Quote" data-act="quote"><span>{% if bg %}Искам оферта за целия сайт{% else %}Get My Full Website Quote{% endif %}</span></label><label class="ncp-act"><input type="radio" name="contact[Action]" value="Talk to a Consultant" data-act="consult"><span>{% if bg %}Говорете с консултант{% else %}Talk to a Consultant{% endif %}</span></label><label class="ncp-act"><input type="radio" name="contact[Action]" value="Start My Project" data-act="start"><span>{% if bg %}Започнете проекта ми{% else %}Start My Project{% endif %}</span></label></fieldset>
+        <div class="ncp-f" data-only="start"><label for="NcpPkg">{% if bg %}Пакет{% else %}Package{% endif %}</label><select id="NcpPkg" name="contact[Package]"><option value="Launch">{% if bg %}Launch{% else %}Launch{% endif %}</option><option value="Business">{% if bg %}Business{% else %}Business{% endif %}</option><option value="Premium">{% if bg %}Premium{% else %}Premium{% endif %}</option><option value="E-commerce">{% if bg %}E-commerce{% else %}E-commerce{% endif %}</option><option value="Signature 3D">{% if bg %}Signature 3D{% else %}Signature 3D{% endif %}</option><option value="Not sure yet">{% if bg %}Още не знам{% else %}Not sure yet{% endif %}</option></select><a class="ncp-link" href="/pages/pricing" target="_blank" rel="noopener">{% if bg %}Сравнете пакетите{% else %}Compare packages{% endif %}</a></div>
+        <div class="ncp-f" data-only="consult"><label for="NcpWhen">{% if bg %}Удобен ден и час{% else %}Preferred day and time{% endif %}</label><input id="NcpWhen" type="text" name="contact[Call time]" maxlength="120"></div>
+        <div class="ncp-f"><label for="NcpMsg" data-msg-label>{% if bg %}Съобщение (по желание){% else %}Message (optional){% endif %}</label><textarea id="NcpMsg" name="contact[body]" rows="4" maxlength="2000"></textarea></div>
+        <div class="ncp-row">
+          <div class="ncp-f"><label for="NcpName">{% if bg %}Име{% else %}Name{% endif %}</label><input id="NcpName" type="text" name="contact[name]" autocomplete="name" maxlength="80"></div>
+          <div class="ncp-f"><label for="NcpEmail">{% if bg %}Имейл{% else %}Email{% endif %}</label><input id="NcpEmail" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" autocapitalize="off"></div>
+        </div>
+        <label class="ncp-check"><input type="checkbox" name="contact[Privacy]" value="Agreed" required><span>{% if bg %}Съгласявам се NEONCUT LAB да използва тези данни, за да ми отговори. <a href="{{ pages['privacy-policy'].url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">Политика за поверителност</a>{% else %}I agree that NEONCUT LAB may use these details to reply to me. <a href="{{ pages['privacy-policy'].url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">Privacy policy</a>{% endif %}</span></label>
+        <button class="ncp-btn ncp-btn--wide" type="submit">{% if bg %}Изпратете{% else %}Send{% endif %}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </section>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Private preview",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "klaviyo_company", "label": "Klaviyo public site ID", "default": "USggFc", "info": "Records a Website Preview Feedback event. Leave empty to turn off." }
+  ]
+}
+{% endschema %}

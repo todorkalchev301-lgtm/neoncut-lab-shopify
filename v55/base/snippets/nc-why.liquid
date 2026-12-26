@@ -1,0 +1,27 @@
+{%- comment -%} Why NEONCUT: four differentiators. All copy comes from neoncut-landing section settings. {%- endcomment -%}
+<div class="nc-why" id="nc-why">
+  <style>
+    .nc-why{padding:120px 64px;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+    .nc-why-head h2{font-family:var(--font-heading--family,Arial,sans-serif);font-weight:780;letter-spacing:-.055em;line-height:1.04;font-size:clamp(38px,4.4vw,66px);margin:14px 0 22px;color:#f5f4fa}
+    .nc-why-head h2 span{display:block;color:#00e5ff}
+    .nc-why-head p.nc-why-intro{color:#c4bcd1;font-size:17px;line-height:1.6;margin:0;max-width:440px}
+    .nc-why-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .nc-why-card{background:linear-gradient(180deg,#171329,#100d1d);border:1px solid #ffffff17;border-radius:20px;padding:28px 26px 30px;position:relative;overflow:hidden}
+    .nc-why-card::before{content:"";position:absolute;left:26px;right:26px;top:0;height:2px;background:linear-gradient(90deg,#00e5ff,#9b5cff 60%,transparent)}
+    .nc-why-card h3{font-family:var(--font-heading--family,Arial,sans-serif);font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:720;margin:6px 0 10px;color:#f5f4fa}
+    .nc-why-card p{color:#b6b1c5;font-size:15.5px;line-height:1.6;margin:0}
+    @media(max-width:990px){.nc-why{grid-template-columns:1fr;gap:36px;padding:96px 40px}}
+    @media(max-width:650px){.nc-why{padding:75px 20px}.nc-why-grid{grid-template-columns:1fr;gap:14px}.nc-why-card{padding:24px 22px 26px}.nc-why-card::before{left:22px;right:22px}}
+  </style>
+  <div class="nc-why-head">
+    {%- if kicker != blank -%}<p class="nc-kicker">{{ kicker | escape }}</p>{%- endif -%}
+    <h2>{{ heading | escape }}{% if accent != blank %} <span>{{ accent | escape }}</span>{% endif %}</h2>
+    {%- if intro != blank -%}<p class="nc-why-intro">{{ intro | escape }}</p>{%- endif -%}
+  </div>
+  <div class="nc-why-grid">
+    {%- if t1 != blank -%}<article class="nc-why-card"><h3>{{ t1 | escape }}</h3><p>{{ d1 | escape }}</p></article>{%- endif -%}
+    {%- if t2 != blank -%}<article class="nc-why-card"><h3>{{ t2 | escape }}</h3><p>{{ d2 | escape }}</p></article>{%- endif -%}
+    {%- if t3 != blank -%}<article class="nc-why-card"><h3>{{ t3 | escape }}</h3><p>{{ d3 | escape }}</p></article>{%- endif -%}
+    {%- if t4 != blank -%}<article class="nc-why-card"><h3>{{ t4 | escape }}</h3><p>{{ d4 | escape }}</p></article>{%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,63 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}{%- assign vt = page.title -%}{%- if bg -%}{%- assign vt = vt | replace: 'Vertex demo: ', 'Vertex демо: ' | replace: 'Construction company website concept', 'Концепция за сайт на строителна компания' | replace: ': About', ': За нас' | replace: ': Contact', ': Контакти' | replace: ': Our process', ': Как работим' | replace: ': Projects', ': Проекти' | replace: ': Request a quote', ': Поискайте оферта' | replace: ': Services', ': Услуги' -%}{%- endif -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2E6B88">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232E6B88'/%3E%3Cpath d='M2 4h7l7 16 7-16h7l-8 18H10z' fill='%23ffffff'/%3E%3Cpath d='M10 22h12l-2.7 6h-6.6z' fill='%23ffffff'/%3E%3C/svg%3E">
+<title>{{ vt }} {% if bg %}| Vertex Construction Group (концепция){% else %}| Vertex Construction Group (concept){% endif %}</title>
+<meta name="description" content="{% if bg %}Интерактивна концепция за сайт от NEONCUT LAB за измислена строителна компания.{% else %}{{ page_description | escape }}{% endif %}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="preload" href="{% if bg %}{{ 'vx-jost-cyrillic.woff2' | asset_url }}{% else %}{{ 'vx-jost-latin.woff2' | asset_url }}{% endif %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ 'vx.css' | asset_url }}">
+<script type="importmap">{"imports":{"three":"{{ 'vx-three.module.min.js' | asset_url }}"}}</script>
+{{ content_for_header }}
+<script>document.documentElement.classList.remove('no-js')</script>
+<script>/* 18.12.2026 final QA: a tap on the 3D tour button before vx.js is ready is kept and replayed (see vx.js) */window.__vxQ=[];document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-autoplay]'):null;if(b){if(!window.__vxReady){window.__vxQ.push(b);b.setAttribute('aria-busy','true');b.textContent=document.documentElement.lang==='bg'?'Стартиране…':'Starting…';}}},true);</script>
+<script src="{{ 'vx.js' | asset_url }}" defer></script>
+</head>
+<body>
+<a class="vx-skip" href="#main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<div class="vx-demobar" role="region" aria-label="{% if bg %}Бележка за демонстрацията{% else %}Demonstration notice{% endif %}"><div class="vx-wrap"><p class="vx-demobar__long" style="margin:0"><b>{% if bg %}КОНЦЕПЦИЯ{% else %}CONCEPT{% endif %}</b>&nbsp; {% if bg %}Vertex е измислена компания.{% else %}Vertex is a fictional company.{% endif %}<span> {% if bg %}Интерактивна концепция за сайт от NEONCUT LAB.{% else %}Interactive website concept by NEONCUT LAB.{% endif %}</span></p><a href="{{ r }}/pages/website-blueprint">{% if bg %}Поискайте такъв сайт →{% else %}Get a site like this &rarr;{% endif %}</a></div></div>
+<header class="vx-hdr" data-hdr>
+<div class="vx-wrap">
+<a class="vx-logo" href="{{ r }}/pages/construction-demo" aria-label="{% if bg %}Vertex Construction Group, начало{% else %}Vertex Construction Group, home{% endif %}">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h7l7 16 7-16h7l-8 18H10z" fill="currentColor"/><path d="M10 22h12l-2.7 6h-6.6z" fill="#C24A2E"/></svg>
+<span translate="no">VERTEX <small>CONSTRUCTION GROUP</small></span>
+</a>
+<button class="vx-menu-btn" type="button" aria-expanded="false" aria-controls="vx-nav" data-menu><span class="vx-sr">{% if bg %}Меню{% else %}Menu{% endif %}</span><i></i><i></i></button>
+<nav class="vx-nav" id="vx-nav" aria-label="{% if bg %}Основна навигация{% else %}Main{% endif %}">
+<a href="{{ r }}/pages/construction-demo-projects"{% if page.handle == 'construction-demo-projects' or page.handle == 'construction-demo-meridian' or page.handle == 'construction-demo-linden' or page.handle == 'construction-demo-northgate' or page.handle == 'construction-demo-foundry' or page.handle == 'construction-demo-kestrel' or page.handle == 'construction-demo-aster' %} aria-current="page"{% endif %}>{% if bg %}Проекти{% else %}Projects{% endif %}</a>
+<a href="{{ r }}/pages/construction-demo-services"{% if page.handle == 'construction-demo-services' %} aria-current="page"{% endif %}>{% if bg %}Услуги{% else %}Services{% endif %}</a>
+<a href="{{ r }}/pages/construction-demo-process"{% if page.handle == 'construction-demo-process' %} aria-current="page"{% endif %}>{% if bg %}Как работим{% else %}Process{% endif %}</a>
+<a href="{{ r }}/pages/construction-demo-about"{% if page.handle == 'construction-demo-about' %} aria-current="page"{% endif %}>{% if bg %}За нас{% else %}About{% endif %}</a>
+<a href="{{ r }}/pages/construction-demo-contact"{% if page.handle == 'construction-demo-contact' %} aria-current="page"{% endif %}>{% if bg %}Контакти{% else %}Contact{% endif %}</a>
+<a class="vx-btn" href="{{ r }}/pages/construction-demo-quote">{% if bg %}Поискайте оферта{% else %}Request a quote{% endif %}</a>
+</nav>
+</div>
+</header>
+<main id="main">
+{{ content_for_layout }}
+</main>
+<section class="vx-nc" aria-labelledby="nc-h">
+<div class="vx-wrap">
+<div class="vx-nc__a"><h2 id="nc-h">{% if bg %}Искате такъв сайт за вашия бизнес?{% else %}Want a website like this for your business?{% endif %}</h2><p>{% if bg %}Vertex не е реална компания. Сайтът е проектиран и изработен от NEONCUT LAB, за да покаже какъв може да бъде вашият: истинско 3D, плавни взаимодействия и бързо зареждане на всяко устройство.{% else %}Vertex is not a real company. This site was designed and built by NEONCUT LAB to show what yours can feel like: real 3D, smooth interactions and fast loading on every device.{% endif %}</p></div>
+<div class="vx-nc__b"><a class="vx-btn" href="{{ r }}/pages/website-blueprint">{% if bg %}Получете безплатен план за вашия сайт{% else %}Get Your Free Website Blueprint{% endif %}</a></div>
+</div>
+</section>
+<footer class="vx-ftr vx-dark">
+<div class="vx-wrap">
+<div class="vx-ftr__top">
+<div class="vx-ftr__brand"><h2 class="vx-h2">{% if bg %}Да построим следващото.{% else %}Let&rsquo;s build what&rsquo;s next.{% endif %}</h2><p class="vx-muted" style="margin:22px 0 28px;max-width:40ch">{% if bg %}Разкажете ни за проекта, бюджета и сроковете си. Ръководител проект отговаря до два работни дни.{% else %}Tell us about your project, your budget and your timeline. A project lead replies within two working days.{% endif %}</p><a class="vx-btn" href="{{ r }}/pages/construction-demo-quote">{% if bg %}Поискайте оферта{% else %}Request a quote{% endif %}</a></div>
+<div class="vx-ftr__col"><h3 class="vx-mono">{% if bg %}Компания{% else %}Company{% endif %}</h3><ul><li><a href="{{ r }}/pages/construction-demo-about">{% if bg %}За нас{% else %}About{% endif %}</a></li><li><a href="{{ r }}/pages/construction-demo-services">{% if bg %}Услуги{% else %}Services{% endif %}</a></li><li><a href="{{ r }}/pages/construction-demo-projects">{% if bg %}Проекти{% else %}Projects{% endif %}</a></li><li><a href="{{ r }}/pages/construction-demo-process">{% if bg %}Как работим{% else %}Process{% endif %}</a></li></ul></div>
+<div class="vx-ftr__col"><h3 class="vx-mono">{% if bg %}Контакти{% else %}Contact{% endif %}</h3><ul><li><a href="{{ r }}/pages/construction-demo-contact">{% if bg %}Офиси{% else %}Offices{% endif %}</a></li><li>hello@vertex.example</li><li>{% if bg %}Пон. до пет., 8:00 до 18:00{% else %}Mon to Fri, 8:00 to 18:00{% endif %}</li></ul></div>
+<div class="vx-ftr__col"><h3 class="vx-mono">{% if bg %}Тази концепция{% else %}This concept{% endif %}</h3><ul><li><a href="{{ r }}/pages/website-blueprint">NEONCUT LAB</a></li><li><a href="{{ routes.root_url }}">{% if bg %}Обратно към neoncutlab.com{% else %}Back to neoncutlab.com{% endif %}</a></li></ul></div>
+</div>
+<div class="vx-ftr__base vx-mono"><span>{% if bg %}© 2026 Vertex Construction Group. Измислена компания, примерно съдържание.{% else %}&copy; 2026 Vertex Construction Group. Fictional company, illustrative content.{% endif %}</span><span>{% if bg %}Концепция за сайт от{% else %}Website concept by{% endif %} <a href="{{ routes.root_url }}">NEONCUT LAB</a></span></div>
+</div>
+</footer>
+<a class="vx-ncpill" href="{{ r }}/pages/website-blueprint" data-ncpill><span><i>{% if bg %}Сайт от{% else %}Website by{% endif %} </i>NEONCUT LAB</span><b>{% if bg %}Получете безплатен план за вашия сайт{% else %}Get Your Free Website Blueprint{% endif %}</b></a>
+</body>
+</html>

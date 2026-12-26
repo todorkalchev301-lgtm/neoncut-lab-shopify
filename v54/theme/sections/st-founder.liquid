@@ -1,0 +1,82 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign mode = section.settings.mode
+-%}
+<style>
+.st-fd__fig{margin:0;max-width:340px}
+.st-fd--home .st-fd__fig{max-width:300px}
+.st-fd__frame{border:1px solid color-mix(in srgb,var(--nc-ink,#141414) 22%,transparent);border-radius:50%;padding:10px;aspect-ratio:1}
+.st-fd__frame .st-fd__img{width:100%;height:100%;max-width:none;object-fit:cover;clip-path:circle(48.2% at 49.3% 49.54%);transform:translate(.7%,.46%) scale(1.035);transform-origin:49.3% 49.54%}
+.st-fd--about .st-fd__copy p+p{margin-top:14px}
+.st-fd__fig figcaption{margin-top:18px;text-align:center;line-height:1.45}
+.st-fd__fig figcaption b{display:block;font-size:1.25rem}
+.st-fd__points{display:grid;gap:18px 28px;margin:24px 0 0}
+.st-fd__points div{border-top:1px solid color-mix(in srgb,var(--nc-ink,#141414) 16%,transparent);padding-top:12px}
+.st-fd__points dt{font-weight:600}
+.st-fd__points dd{margin:4px 0 0}
+@media(min-width:750px){.st-fd__points{grid-template-columns:1fr 1fr}}
+@media(max-width:989px){.st-fd__fig{margin-inline:auto;width:min(72vw,300px)}}
+</style>
+<div class="st st-fd st-fd--{{ mode }}" id="founder">
+  <div class="st-wrap st-fd__grid">
+    <div class="st-fd__pic" data-st-reveal>
+      {%- if section.settings.photo != blank -%}
+        <figure class="st-fd__fig">
+          <div class="st-fd__frame">
+            {%- if bg -%}{%- assign alt = 'Тодор Калчев, основател на NEONCUT LAB' -%}{%- else -%}{%- assign alt = 'Todor Kalchev, founder of NEONCUT LAB' -%}{%- endif -%}
+            {{- section.settings.photo | image_url: width: 900 | image_tag: widths: '320, 480, 640, 900', sizes: '(min-width: 990px) 340px, 72vw', alt: alt, loading: 'lazy', class: 'st-fd__img' -}}
+          </div>
+          <figcaption><b>{% if bg %}Тодор Калчев{% else %}Todor Kalchev{% endif %}</b>{% if bg %}Основател на NEONCUT LAB{% else %}Founder of NEONCUT LAB{% endif %}</figcaption>
+        </figure>
+      {%- else -%}
+        <span class="st-fd__mono" aria-hidden="true">TK</span>
+      {%- endif -%}
+    </div>
+    <div class="st-fd__copy" data-st-reveal style="--i:1">
+      <h2 class="st-h2">{% if bg %}Вашият бизнес заслужава лично отношение.{% else %}Your business deserves a personal approach.{% endif %}</h2>
+      {%- if mode == 'about' -%}
+        {%- if bg -%}
+        <p class="st-lead">Идеята зад NEONCUT LAB се роди от убеждението ми, че професионалното онлайн присъствие не трябва да бъде привилегия само на големите компании.</p>
+        <p>За много малки и средни бизнеси изработката на качествен уебсайт изглежда сложна, скъпа и несигурна. Често се налага да вложат значителна сума, без да знаят предварително как ще изглежда крайният резултат.</p>
+        <p>Искам да променя точно това.</p>
+        <p>Създадох NEONCUT LAB с ясна цел: професионалната уеб разработка да стане по-достъпна, по-прозрачна и по-разбираема.</p>
+        <p>Затова предлагаме персонализирана концепция преди плащане, ясни цени и решения, съобразени с реалните нужди на всеки бизнес.</p>
+        <p>Вярвам, че добрият сайт не трябва само да изглежда красиво. Той трябва да представя бизнеса професионално, да улеснява клиентите му и да отваря възможности за развитие.</p>
+        <p>За мен всеки проект е възможност за дългосрочно партньорство, основано на доверие, общуване и отговорност.</p>
+        {%- else -%}
+        <p class="st-lead">NEONCUT LAB was created around a simple belief: a professional online presence should not be reserved for businesses with large budgets.</p>
+        <p>For many small and medium-sized businesses, getting a high-quality website can feel expensive, complicated and uncertain. Business owners are often asked to invest before knowing what the finished result will look like.</p>
+        <p>I wanted to change that.</p>
+        <p>I founded NEONCUT LAB to make professional web design and development more accessible, transparent and straightforward.</p>
+        <p>Our approach is built around personalised website concepts before payment, transparent pricing and solutions tailored to each business's actual needs.</p>
+        <p>I believe a great website should do more than look good. It should represent a business professionally, make life easier for its customers and create opportunities for growth.</p>
+        <p>Every project is an opportunity to build a lasting partnership based on trust, communication and accountability.</p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="st-lead">{% if bg %}Здравейте, аз съм Тодор. Създадох NEONCUT LAB, защото професионалното онлайн присъствие не трябва да бъде привилегия само на големите компании.{% else %}Hi, I'm Todor. I founded NEONCUT LAB because a professional online presence should not be reserved for businesses with large budgets.{% endif %}</p>
+      {%- endif -%}
+      <dl class="st-fd__points">
+        <div><dt>{% if bg %}Директна връзка{% else %}Direct communication{% endif %}</dt><dd>{% if bg %}Разговаряте лично с мен по телефон или имейл.{% else %}You speak to me personally, by phone or email.{% endif %}</dd></div>
+        <div><dt>{% if bg %}Лична отговорност{% else %}Personal accountability{% endif %}</dt><dd>{% if bg %}Отговарям за проекта ви от първия разговор до предаването.{% else %}I answer for your project from the first conversation to handover.{% endif %}</dd></div>
+        <div><dt>{% if bg %}Индивидуално внимание{% else %}Individual attention{% endif %}</dt><dd>{% if bg %}Решението започва от вашия бизнес и от хората, които искате да привлечете.{% else %}The work starts from your business and the people you want to reach.{% endif %}</dd></div>
+        <div><dt>{% if bg %}Ясни условия{% else %}Transparent terms{% endif %}</dt><dd>{% if bg %}Преди началото получавате писмена цена, обхват и срокове.{% else %}You get the price, scope and timeline in writing before work starts.{% endif %}</dd></div>
+      </dl>
+      <ul class="st-fd__ways" role="list">
+        <li><a class="st-btn st-btn--ink" href="tel:+359894200838">{% if bg %}Обадете се{% else %}Call{% endif %} <span translate="no">+359 89 420 0838</span></a></li>
+        <li><a class="st-btn st-btn--line" href="mailto:info@neoncutlab.com" translate="no">info@neoncutlab.com</a></li>
+        <li><a class="st-link" href="{{ R }}/pages/contact?topic=call#StContact">{% if bg %}Заявете безплатен разговор до 15 минути{% else %}Request a free call of up to 15 minutes{% endif %}</a></li>
+      </ul>
+      {%- if mode != 'about' -%}<p class="st-fd__more"><a class="st-link st-link--sm" href="{{ R }}/pages/about#founder">{% if bg %}Прочетете цялата история{% else %}Read the full story{% endif %}</a></p>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"ST Founder","tag":"section","class":"st-sec","settings":[{"type":"select","id":"mode","label":"Layout","default":"home","options":[{"value":"home","label":"Short (home, contact)"},{"value":"about","label":"Full story (about)"}]},{"type":"image_picker","id":"photo","label":"Founder photo (real and approved only)"}]}
+{% endschema %}

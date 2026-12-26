@@ -1,0 +1,35 @@
+{%- comment -%} Bundles band for home and pricing (18.12.2026). Lowest bundle price comes from snippets/nc-bundle-data. {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  capture bdata
+    render 'nc-bundle-data', disp: true
+  endcapture
+  assign rows = bdata | strip | split: '#'
+  assign low = 999999
+  for row in rows
+    assign f = row | split: '~'
+    assign p = f[1] | plus: 0
+    if p < low
+      assign low = p
+    endif
+  endfor
+-%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<div class="st nc-bd-bs"><div class="st-wrap">
+  <aside class="nc-bd-band" aria-labelledby="NcBdBand-{{ section.id }}">
+    <div><p class="st-eyebrow">{% if bg %}Пакетни решения{% else %}Bundles{% endif %}</p>
+      <h2 class="st-h3" id="NcBdBand-{{ section.id }}">{% if bg %}Сайт и три месеца поддръжка заедно.{% else %}Your website and three months of care, together.{% endif %}</h2>
+      <p class="nc-bd-band__p">{% if bg %}Шест пакетни решения от {% render 'nc-amt', n: low, bg: bg %}. При всяко виждате и сумата на отделните услуги.{% else %}Six bundles from {% render 'nc-amt', n: low, bg: bg %}. Each one shows its saving against separate prices.{% endif %}</p></div>
+    <a class="st-btn" href="{{ R }}/pages/bundles">{% if bg %}Вижте пакетните решения{% else %}See the bundles{% endif %}</a>
+  </aside>
+</div></div>
+{% schema %}
+{ "name": "NEONCUT bundles band", "tag": "section", "class": "nc-bd-band-sec", "settings": [], "presets": [{ "name": "NEONCUT bundles band" }] }
+{% endschema %}

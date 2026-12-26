@@ -1,0 +1,38 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="el-top">
+  <a class="el-logo" href="#/" aria-label="ÉLORISSE, {% if bg %}начало{% else %}home{% endif %}">Élorisse</a>
+  <button class="el-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="el-menu">{% if bg %}Меню{% else %}Menu{% endif %}</button>
+  <nav id="el-menu" class="el-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/treatments" data-nav="treatments">{% if bg %}Процедури и цени{% else %}Treatments and prices{% endif %}</a>
+    <a href="#/people" data-nav="people">{% if bg %}Кой ще се погрижи за вас{% else %}Who will look after you{% endif %}</a>
+    <a href="#/gallery" data-nav="gallery">{% if bg %}Галерия{% else %}Gallery{% endif %}</a>
+    <a href="#/questions" data-nav="questions">{% if bg %}Въпроси{% else %}Questions{% endif %}</a>
+    <a href="#/visit" data-nav="visit" id="el-mine" hidden>{% if bg %}Моят час{% else %}My visit{% endif %}</a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="el-hero" aria-labelledby="el-h1">
+    <figure class="el-fig"><img id="el-pic" src="{{ 'nd-el-hero.webp' | asset_url }}" width="1500" height="1200" alt="" fetchpriority="high"></figure>
+    <div class="el-write"><h1 id="el-h1">{% if bg %}Запишете час с едно изречение{% else %}Book it in one sentence{% endif %}</h1><form data-submit="book" novalidate id="el-form"></form></div>
+  </section>
+  <section class="el-list" aria-labelledby="el-lh"><header><h2 id="el-lh">{% if bg %}Цената в списъка е цената, която плащате{% else %}The price on the list is the price you pay{% endif %}</h2></header><div id="el-short"></div><a class="el-link" href="#/treatments">{% if bg %}Всичките четиринайсет процедури{% else %}All fourteen treatments{% endif %}</a></section>
+  <section class="el-ppl" aria-labelledby="el-phh"><h2 id="el-phh">{% if bg %}Петима души, всеки силен в своето{% else %}Five people, each with one strong hand{% endif %}</h2><div id="el-people"></div></section>
+  <section class="el-wall" aria-labelledby="el-wh"><h2 id="el-wh">{% if bg %}От студиото{% else %}From the studio{% endif %}</h2><div class="el-strip"><img src="{{ 'nd-el-salon.webp' | asset_url }}" width="1200" height="857" loading="lazy" alt="{% if bg %}Светла зала с огледала и столове{% else %}Bright room with mirrors and chairs{% endif %}"><img src="{{ 'nd-el-supplies.webp' | asset_url }}" width="900" height="1125" loading="lazy" alt="{% if bg %}Шишенца и четки на маса{% else %}Bottles and brushes on a table{% endif %}"><img src="{{ 'nd-el-nails2.webp' | asset_url }}" width="1200" height="857" loading="lazy" alt="{% if bg %}Ръце с готов маникюр{% else %}Hands with finished nails{% endif %}"></div><a class="el-link" href="#/gallery">{% if bg %}Отворете галерията{% else %}Open the gallery{% endif %}</a></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="el-foot"><p class="el-logo">Élorisse</p><nav aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}"><a href="#/treatments">{% if bg %}Процедури{% else %}Treatments{% endif %}</a><a href="#/people">{% if bg %}Екип{% else %}People{% endif %}</a><a href="#/gallery">{% if bg %}Галерия{% else %}Gallery{% endif %}</a><a href="#/questions">{% if bg %}Въпроси{% else %}Questions{% endif %}</a></nav><p>{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %} {% if bg %}Студиото, хората и цените са измислени, затова няма адрес и телефон. Снимките са илюстративни.{% else %}The studio, the people and the prices are invented, so there is no address or telephone. The photos are illustrative.{% endif %}</p></footer>
+<dialog id="el-box" class="el-box" aria-label="{% if bg %}Снимка{% else %}Picture{% endif %}"><div></div></dialog>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-preview' | replace: '//', '/' }}?package=premium&amp;industry=beauty&amp;demo=elorisse">{% if bg %}Искам подобен сайт{% else %}Get a website like this{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}Switch to English{% else %}Превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo ÉLORISSE"}
+{% endschema %}

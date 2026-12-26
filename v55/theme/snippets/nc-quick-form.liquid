@@ -1,0 +1,85 @@
+{%- comment -%} Short enquiry form, one reusable component (20.12.2026). Service, bundle, price and language come from the page handle and nc-bundle-data, the single price source. Posts through the Shopify contact form like the other forms (same notification email, built-in spam protection plus a honeypot). {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign qid = 'NcQuick' | append: qkey
+  assign sel = 'general'
+  assign bundle = ''
+  assign price = ''
+  capture bd
+    render 'nc-bundle-data'
+  endcapture
+  assign rows = bd | strip | split: '#'
+  assign hdl = page.handle | default: ''
+  if hdl == 'website-maintenance'
+    assign sel = 'care'
+  elsif hdl == 'website-editing'
+    assign sel = 'editing'
+  elsif hdl == 'for-online-stores'
+    assign sel = 'ecommerce'
+  elsif hdl == 'for-hotels' or hdl == 'for-real-estate'
+    assign sel = 'premium'
+  elsif hdl == 'for-beauty-salons'
+    assign sel = 'business'
+  endif
+  for r in rows
+    assign f = r | split: '~'
+    assign bh = f[0] | append: '-bundle'
+    if f[6] == hdl
+      assign sel = f[7]
+      assign wp = f[3]
+      assign price = wp
+      if f[2] == '1'
+        assign price = 'from ' | append: wp
+      endif
+    elsif bh == hdl
+      assign sel = f[7]
+      assign bundle = f[0]
+      assign price = f[1]
+      if f[2] == '1'
+        assign price = 'from ' | append: f[1]
+      endif
+    endif
+  endfor
+  assign opts = 'general|General question|Общ въпрос~essentials|Essentials website|Сайт визитка~launch|Launch website|Стартов сайт~business|Business website|Фирмен сайт~premium|Premium website|Премиум сайт~ecommerce|E-commerce website|Онлайн магазин~signature|Signature 3D website|Интерактивен 3D сайт~redesign|Website redesign|Редизайн на сайт~care|Monthly website care|Месечна поддръжка~editing|Website editing|Редакция и оптимизация' | split: '~'
+-%}
+<style>.nc-qf{padding:clamp(40px,7vw,88px) 20px;background:#f6f4ef}.nc-qf__in{max-width:1120px;margin:0 auto;display:grid;gap:24px}@media(min-width:900px){.nc-qf__in{grid-template-columns:1fr 1.3fr;align-items:start;gap:48px}}.nc-qf__form{display:grid;gap:14px}.nc-qf__note{font-size:14px;line-height:1.5;margin:0}.nc-qf__note a:not(.st-link){color:#15130f;text-decoration:underline;text-underline-offset:3px}.nc-qf textarea{min-height:96px;width:100%}.nc-qf .st-btn{justify-self:start}.nc-qf__trust{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}.nc-qf__trust li{position:relative;padding-left:20px}.nc-qf__trust li:before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#c4341b}</style>
+<section class="nc-qf" id="{{ qid }}-wrap" aria-labelledby="{{ qid }}-h">
+  <div class="nc-qf__in">
+    <div>
+      <p class="st-eyebrow">{% if bg %}Кратко запитване{% else %}Quick enquiry{% endif %}</p>
+      <h2 class="st-h2" id="{{ qid }}-h">{% if bg %}Кажете ни какво ви трябва.{% else %}Tell us what you need.{% endif %}</h2>
+      <p class="st-lead">{% if bg %}Име, имейл и услуга са достатъчни. Отговаряме лично по имейл. Следващата стъпка е безплатният план за вашия сайт.{% else %}Your name, email and the service are enough. We reply personally by email. The next step is your free website blueprint.{% endif %}</p>
+      <p class="nc-qf__note">{% if bg %}Предпочитате имейл? Пишете ни на <a href="mailto:info@neoncutlab.com">info@neoncutlab.com</a>.{% else %}Prefer email? Write to <a href="mailto:info@neoncutlab.com">info@neoncutlab.com</a>.{% endif %}</p>
+      <ul class="nc-qf__trust">{% if bg %}<li>Безплатен индивидуален план, преди да платите</li><li>Фиксирана писмена оферта с обхват и график</li><li>Договорени кръгове корекции и тестване преди пускането</li><li>Сайтът, домейнът и акаунтите са на ваше име</li>{% else %}<li>A free personalised blueprint before you pay</li><li>A fixed written quote with scope and schedule</li><li>Agreed revision rounds and testing before launch</li><li>Your site, domain and accounts in your name</li>{% endif %}</ul>
+      <p class="nc-qf__note"><a class="st-link" href="{% if bg %}/bg{% endif %}/pages/guarantee">{% if bg %}Нашите ангажименти{% else %}Our commitments{% endif %}</a></p>
+    </div>
+    {%- form 'contact', id: qid, class: 'nc-qf__form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="st-ok" role="status" tabindex="-1"><h3 class="st-h3">{% if bg %}Благодарим, запитването ви е изпратено.{% else %}Thank you, your enquiry has been sent.{% endif %}</h3><p>{% if bg %}Ще ви отговорим по имейл. Ако искате безплатен план за сайта си, можете да попълните и <a href="/bg/pages/website-blueprint">заявката в четири стъпки</a>.{% else %}We will reply by email. If you would like a free website blueprint, you can also fill in the <a href="/pages/website-blueprint">four-step application</a>.{% endif %}</p></div>
+      {%- else -%}
+        {%- if form.errors -%}<div class="st-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <input type="hidden" name="contact[Form]" value="Quick enquiry">
+        <input type="hidden" name="contact[Language]" value="{% if bg %}BG{% else %}EN{% endif %}">
+        <input type="hidden" name="contact[Currency shown]" value="{{ cart.currency.iso_code }}">
+        <input type="hidden" name="contact[Page]" value="{{ request.path }}">
+        {%- if bundle != '' -%}<input type="hidden" name="contact[Bundle]" value="{{ bundle }}">{%- endif -%}
+        {%- if price != '' -%}<input type="hidden" name="contact[Price shown EUR]" value="{{ price }}">{%- endif -%}
+        <div class="st-hp" aria-hidden="true"><label for="{{ qid }}-fx">Fax</label><input id="{{ qid }}-fx" type="text" name="contact[Fax]" tabindex="-1" autocomplete="off"></div>
+        <div class="st-f2">
+          <div class="st-field"><label for="{{ qid }}-n">{% if bg %}Име{% else %}Name{% endif %}</label><input id="{{ qid }}-n" type="text" name="contact[name]" autocomplete="name" required></div>
+          <div class="st-field"><label for="{{ qid }}-e">{% if bg %}Имейл{% else %}Email{% endif %}</label><input id="{{ qid }}-e" type="email" name="contact[email]" autocomplete="email" required></div>
+        </div>
+        <div class="st-f2">
+          <div class="st-field"><label for="{{ qid }}-s">{% if bg %}Услуга{% else %}Service{% endif %}</label><select id="{{ qid }}-s" name="contact[Topic]" required>{%- for o in opts -%}{%- assign q = o | split: '|' -%}<option value="{{ q[1] }}"{% if q[0] == sel %} selected{% endif %}>{% if bg %}{{ q[2] }}{% else %}{{ q[1] }}{% endif %}</option>{%- endfor -%}</select></div>
+          <div class="st-field"><label for="{{ qid }}-w">{% if bg %}Сегашен сайт (по желание){% else %}Current website (optional){% endif %}</label><input id="{{ qid }}-w" type="text" inputmode="url" name="contact[Website]" autocomplete="url" placeholder="www.example.com"></div>
+        </div>
+        <div class="st-field"><label for="{{ qid }}-m">{% if bg %}Кратко съобщение (по желание){% else %}Short message (optional){% endif %}</label><textarea id="{{ qid }}-m" name="contact[body]" rows="3"></textarea></div>
+        <p class="nc-qf__note">{% if bg %}Използваме данните ви само за да ви отговорим. Вижте <a href="/bg/pages/privacy-policy">политиката за поверителност</a>.{% else %}We use your details only to reply to you. See our <a href="/pages/privacy-policy">privacy policy</a>.{% endif %}</p>
+        <button class="st-btn st-btn--red" type="submit">{% if bg %}Изпратете запитване{% else %}Request a Quote{% endif %}</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>

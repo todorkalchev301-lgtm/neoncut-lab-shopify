@@ -1,0 +1,42 @@
+<header class="au-top">
+  <button class="au-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="au-menu"><span class="nd-vh">[[Menu||Меню]]</span><i></i><i></i></button>
+  <a class="au-logo" href="#/" aria-label="AUREL, [[home||начало]]">aurel</a>
+  <nav id="au-menu" class="au-nav" data-menu aria-label="[[Main||Основно]]">
+    <a href="#/shop" data-nav="shop">[[Shop||Магазин]]</a>
+    <a href="#/shop/morning">[[Morning||Сутрин]]</a>
+    <a href="#/shop/evening">[[Evening||Вечер]]</a>
+    <a href="#/inside" data-nav="inside">[[Ingredients||Съставки]]</a>
+    <a href="#/help" data-nav="help">[[Delivery||Доставка]]</a>
+    <a class="au-only" href="#/wishlist">[[Saved||Любими]]</a>
+  </nav>
+  <div class="au-tools">
+    <button type="button" data-act="search" data-k="search">[[Search||Търсене]]</button>
+    <a href="#/wishlist" data-nav="wishlist">[[Saved||Любими]] <b data-wishn></b></a>
+    <button type="button" data-act="bag" data-k="bag">[[Bag||Количка]] <b data-bagn></b></button>
+  </div>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="au-hero">
+    <div class="au-stage">
+      <picture><source media="(max-width:760px)" srcset="%%au-tall%%" width="864" height="1200"><img src="%%au-hero%%" width="2200" height="1240" fetchpriority="high" alt="[[The nine Aurel products in a row. Low sun shines through the coloured glass and paints the floor.||Деветте продукта на Aurel в редица. Ниското слънце минава през цветното стъкло и оцветява пода.]]"></picture>
+      <nav class="au-spots" aria-label="[[Products in the picture||Продукти на снимката]]"></nav>
+    </div>
+    <div class="au-hero-copy"><h1>[[A place in the sun.||Място на слънце.]]</h1><p>[[Nine products for skin and home, in glass worth keeping on the shelf.||Девет продукта за кожата и дома в стъкло, което заслужава мястото си на рафта.]]</p><a class="au-btn" href="#/shop">[[See the products||Разгледайте продуктите]]</a></div>
+  </section>
+  <section class="au-day" aria-labelledby="au-dh"><header><h2 id="au-dh">[[Three steps, twice a day||Три стъпки, два пъти на ден]]</h2><div class="au-moments" id="au-moments" role="group" aria-label="[[Time of day||Част от деня]]"></div></header><div id="au-day"></div></section>
+  <section class="au-close" aria-labelledby="au-ch"><h2 id="au-ch">[[Up close||Отблизо]]</h2>
+    <ul>
+      <li><a href="#/p/mask"><img src="%%au-mask-b%%" width="960" height="1200" loading="lazy" alt="[[Clay mask in a low green jar||Маска с глина в ниско зелено бурканче]]"><b>[[Clay mask||Маска с глина]]</b><span>[[Once a week, ten minutes||Веднъж седмично, десет минути]]</span></a></li>
+      <li><a href="#/p/soap"><img src="%%au-soap-b%%" width="960" height="1200" loading="lazy" alt="[[A clear pink soap on a white one||Прозрачен розов сапун върху бял]]"><b>[[A pair of soaps||Два сапуна]]</b><span>[[One for the kitchen, one for the bath||Един за кухнята, един за банята]]</span></a></li>
+      <li><a href="#/p/hand"><img src="%%au-hand-b%%" width="960" height="1200" loading="lazy" alt="[[Hand balm in a coral tube with a brass cap||Балсам за ръце в коралова туба с месингова капачка]]"><b>[[Hand balm||Балсам за ръце]]</b><span>[[Lives in the coat pocket||Живее в джоба на палтото]]</span></a></li>
+    </ul>
+  </section>
+  <section class="au-note"><img src="%%au-oil-b%%" width="960" height="1200" loading="lazy" alt="[[Night oil in a round wine coloured bottle||Нощно масло в кръгло шише с цвят на вино]]"><div><h2>[[We say who it is not for||Казваме и за кого не е]]</h2><p>[[Every product page lists what is inside, how much to use and when to leave it on the shelf. Night oil, for example, contains almond and is not for people with nut allergies.||На всяка страница пише какво има вътре, колко да използвате и кога да се откажете. Нощното масло например съдържа бадем и не е за хора с алергия към ядки.]]</p><a class="au-link" href="#/inside">[[Look up an ingredient||Потърсете съставка]]</a></div></section>
+  <section class="au-terms"><h2 class="nd-vh">[[Delivery and returns||Доставка и връщане]]</h2><dl><div><dt>[[Delivery||Доставка]]</dt><dd>[[1 to 3 working days, free above €60||1 до 3 работни дни, безплатна над 60 €]]</dd></div><div><dt>[[Returns||Връщане]]</dt><dd>[[Unopened products within 14 days||Неотворени продукти до 14 дни]]</dd></div><div><dt>[[Glass||Стъкло]]</dt><dd>[[Rinse it and use it again||Изплакнете го и го използвайте отново]]</dd></div></dl></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="au-foot"><a class="au-logo" href="#/">aurel</a><nav aria-label="[[Footer||Долно меню]]"><a href="#/shop">[[All products||Всички продукти]]</a><a href="#/shop/morning">[[For the morning||За сутринта]]</a><a href="#/shop/evening">[[For the evening||За вечерта]]</a></nav><nav aria-label="[[Help||Помощ]]"><a href="#/inside">[[Ingredients||Съставки]]</a><a href="#/help">[[Delivery and returns||Доставка и връщане]]</a><a href="#/wishlist">[[Saved||Любими]]</a></nav><p>[[Aurel is a fictional brand. The products do not exist and cannot be bought.||Aurel е измислена марка. Продуктите не съществуват и не могат да бъдат купени.]]</p></footer>
+<dialog class="au-drawer" id="au-bag" aria-labelledby="au-bh"></dialog>
+<dialog class="au-search" id="au-search" aria-labelledby="au-sh"><form method="dialog" class="au-sform"><h2 id="au-sh" class="nd-vh">[[Search||Търсене]]</h2><label for="au-q" class="nd-vh">[[What are you looking for?||Какво търсите?]]</label><input id="au-q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-input="q" placeholder="[[Try soap, evening, hands||Опитайте сапун, вечер, ръце]]"><button type="button" data-act="closesearch">[[Close||Затворете]]</button></form><div id="au-sr" aria-live="polite"></div></dialog>

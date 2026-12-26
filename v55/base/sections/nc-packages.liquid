@@ -1,0 +1,41 @@
+{%- assign packs = section.blocks | where: 'type', 'package' -%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="{{ section.settings.anchor | default: 'packages' | handleize }}" aria-labelledby="NcPackTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <h2 class="nc-h2" id="NcPackTitle-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    {%- if packs.size > 0 -%}
+      <ul class="nc-items nc-items--top" role="list">
+        {%- for b in packs -%}
+          {%- if b.settings.product != blank -%}
+            {%- render 'nc-price-card', product: b.settings.product, featured: b.settings.featured, badge: b.settings.badge, level: 3 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if section.settings.footnote != blank -%}<div class="nc-label nc-packs__note">{{ section.settings.footnote }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Packages",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "packages" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Pick a <em>package</em>" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" }
+  ],
+  "blocks": [
+    { "type": "package", "name": "Package", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "checkbox", "id": "featured", "label": "Highlight", "default": false },
+      { "type": "text", "id": "badge", "label": "Badge", "default": "Best value" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Packages", "blocks": [ { "type": "package" } ] } ]
+}
+{% endschema %}

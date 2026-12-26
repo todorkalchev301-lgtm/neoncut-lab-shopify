@@ -1,0 +1,34 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-pri">
+  <div class="st-wrap">
+    <div class="st-head st-head--split" data-st-reveal>
+      <div><p class="st-eyebrow">{% if bg %}Защо NEONCUT LAB{% else %}Why NEONCUT LAB{% endif %}</p><h2 class="st-h2">{% if bg %}Как работим с вас.{% else %}How we work with you.{% endif %}</h2>{% render "nc-proof", bg: bg %}</div>
+      <p class="st-lead">{% if bg %}Независимо студио, което съзнателно остава малко. Това са обещанията, които спазваме във всеки проект.{% else %}An independent studio, small on purpose. These are the promises we keep on every project.{% endif %}</p>
+    </div>
+    <ul class="st-grid6 st-grid6--lined" role="list"><li data-st-reveal style="--i:0"><span class="st-num">01</span><h3 class="st-h4">{% if bg %}Вижте го, преди да платите.{% else %}See it before you pay.{% endif %}</h3><p>{% if bg %}Безплатната концепция ви показва как мислим за вашия бизнес. Не е шаблон.{% else %}The free preview shows you our thinking on your business, not a template.{% endif %}</p></li><li data-st-reveal style="--i:1"><span class="st-num">02</span><h3 class="st-h4">{% if bg %}Фиксирани писмени оферти.{% else %}Fixed written quotes.{% endif %}</h3><p>{% if bg %}Обхват, цена и график писмено, преди да започнем. Без изненади и почасово таксуване.{% else %}Scope, price and schedule in writing before we start. No hourly surprises.{% endif %}</p></li><li data-st-reveal style="--i:2"><span class="st-num">03</span><h3 class="st-h4">{% if bg %}Всичко е ваше.{% else %}You own everything.{% endif %}</h3><p>{% if bg %}Сайт, домейн, съдържание и акаунти на ваше име от първия ден.{% else %}Site, domain, content and accounts in your name, from day one.{% endif %}</p></li><li data-st-reveal style="--i:0"><span class="st-num">04</span><h3 class="st-h4">{% if bg %}Създаден да бъде бърз.{% else %}Built to be fast.{% endif %}</h3><p>{% if bg %}Тестваме скоростта на истински телефони и оправяме това, което забавя.{% else %}We test speed on real phones and fix what slows you down.{% endif %}</p></li><li data-st-reveal style="--i:1"><span class="st-num">05</span><h3 class="st-h4">{% if bg %}Ясен език.{% else %}Plain language.{% endif %}</h3><p>{% if bg %}Без жаргон. Обясняваме решенията, за да избирате спокойно.{% else %}No jargon. We explain choices so you can decide with confidence.{% endif %}</p></li><li data-st-reveal style="--i:2"><span class="st-num">06</span><h3 class="st-h4">{% if bg %}Един екип от начало до край.{% else %}One team, start to finish.{% endif %}</h3><p>{% if bg %}Говорите с хората, които проектират и изграждат сайта ви, с дизайн, създаден за вашия бизнес.{% else %}You talk to the people who design and build your site, with a design made for your business.{% endif %}</p></li><li data-st-reveal style="--i:0"><span class="st-num">07</span><h3 class="st-h4">{% if bg %}Ясен график и уговорени корекции.{% else %}Agreed schedule, set revision rounds.{% endif %}</h3><p>{% if bg %}Офертата определя графика и колко кръга корекции са включени, за да знаете какво предстои.{% else %}The quote sets the schedule and how many rounds of changes are included, so you know what happens when.{% endif %}</p></li><li data-st-reveal style="--i:1"><span class="st-num">08</span><h3 class="st-h4">{% if bg %}Предаване с обучение.{% else %}Handover with training.{% endif %}</h3><p>{% if bg %}Кратко лично обучение и писмено ръководство ви показват как сами да променяте текстове, снимки, продукти и цени, където платформата го позволява. <a class="st-link" href="{{ R }}/pages/website-guide">Ръководството</a>{% else %}A short personal session and a written guide show you how to edit texts, images, products and prices yourself, where the platform allows it. <a class="st-link" href="{{ R }}/pages/website-guide">The guide</a>{% endif %}</p></li><li data-st-reveal style="--i:2"><span class="st-num">09</span><h3 class="st-h4">{% if bg %}Поддръжка, само ако я искате.{% else %}Care only if you want it.{% endif %}</h3><p>{% if bg %}Месечната поддръжка не е задължителна и се плаща месец за месец. <a class="st-link" href="{{ R }}/pages/bundles">Пакетните решения</a> съчетават сайт и три месеца поддръжка на една цена.{% else %}Monthly care is optional and paid one month at a time. <a class="st-link" href="{{ R }}/pages/bundles">Bundles</a> combine a website with three months of care at one price.{% endif %}</p></li></ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Principles",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

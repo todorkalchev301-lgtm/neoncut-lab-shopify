@@ -1,0 +1,26 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == "bg"
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == "/"
+    assign R = ""
+  endif
+-%}
+
+<div class="st st-svch">
+  <div class="st-wrap">
+    <div class="st-head st-head--split" data-st-reveal>
+      <div><p class="st-eyebrow">{% if bg %}Решения{% else %}Solutions{% endif %}</p><h2 class="st-h2">{% if bg %}Сайтове, създадени за вашия бизнес.{% else %}Websites built around your business.{% endif %}</h2></div>
+      <p class="st-lead">{% if bg %}Изберете какво искате да постигнете. Изработката на сайта и обхвата уточняваме заедно, преди да започнем.{% else %}Choose what you want to achieve. We agree the website development scope with you before anything starts.{% endif %}</p>
+    </div>
+    <ul class="st-feat" role="list"><li data-st-reveal style="--i:0"><h3 class="st-h4">{% if bg %}Стартов сайт{% else %}Launch website{% endif %}</h3><p>{% if bg %}<b>Уверено начало.</b> Фокусиран сайт до 3 страници, който обяснява какво правите и подтиква клиентите да се обадят или да пишат.{% else %}<b>A confident start.</b> A focused site of up to 3 pages that explains what you do and gets people to call or write.{% endif %}</p></li><li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Фирмен сайт{% else %}Business website{% endif %}</h3><p>{% if bg %}<b>Повече доверие.</b> До 8 страници за утвърден бизнес: услуги, за нас, въпроси, новини и контакти, направени да носят запитвания.{% else %}<b>More trust.</b> Up to 8 pages for an established business: services, about, FAQ, news and contact, built to bring enquiries.{% endif %}</p></li><li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Премиум сайт{% else %}Premium website{% endif %}</h3><p>{% if bg %}<b>Отличете се.</b> До 15 стандартни страници с по-сложен дизайн и анимации, два езика и разширено техническо SEO.{% else %}<b>Stand apart.</b> Up to 15 standard pages with advanced design and animation, two languages and advanced technical SEO.{% endif %}</p></li><li data-st-reveal style="--i:0"><h3 class="st-h4">{% if bg %}Онлайн магазин{% else %}Online store{% endif %}</h3><p>{% if bg %}<b>Поръчки по всяко време.</b> Магазин в Shopify, проектиран според продуктите ви, с плащания, доставка, филтри и имейли за изоставени колички.{% else %}<b>Orders around the clock.</b> A Shopify store designed around your products, with payments, shipping, filters and abandoned cart emails.{% endif %}</p></li><li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Интерактивен 3D сайт{% else %}Signature 3D website{% endif %}</h3><p>{% if bg %}<b>Останете в паметта на клиентите.</b> Интерактивно 3D и история, която се разкрива при превъртане, за марки, които искат да бъдат запомнени. Бързо зареждане и на телефон.{% else %}<b>Be remembered.</b> Interactive 3D and scroll storytelling for brands that want to be remembered, still fast on phones.{% endif %}</p></li><li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Редизайн на сайт{% else %}Website redesign{% endif %}</h3><p>{% if bg %}<b>Сайт, с който да се гордеете.</b> Сегашният ви сайт, преосмислен: по-ясно послание, модерен дизайн, по-бързи страници, същият домейн.{% else %}<b>Be proud of your site again.</b> Your current site, rethought: clearer message, modern design, faster pages, same domain.{% endif %}</p></li></ul>
+    <p class="st-fine st-svch__more" data-st-reveal>{% if bg %}Вече имате сайт? Вижте <a href="{{ R }}/pages/website-redesign">редизайн на уебсайтове</a>, <a href="{{ R }}/pages/website-maintenance">месечна поддръжка</a> и <a href="{{ R }}/pages/website-editing">редакции и подобрения</a>.{% else %}Already have a website? See <a href="{{ R }}/pages/website-redesign">website redesign</a>, <a href="{{ R }}/pages/website-maintenance">monthly care</a> and <a href="{{ R }}/pages/website-editing">editing and improvements</a>.{% endif %}</p>
+    <div class="st-actions" data-st-reveal><a class="st-btn st-btn--line" href="{{ R }}/pages/websites">{% if bg %}Вижте всички услуги подробно{% else %}See every service in detail{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "ST Services home", "tag": "section", "class": "st-sec", "settings": [] }
+{% endschema %}

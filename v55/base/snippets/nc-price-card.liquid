@@ -1,0 +1,86 @@
+{%- doc -%}
+  One line of the printed price list, with the live price in the visitor's currency.
+  Render it inside a <ul class="nc-items">.
+  Bundles with a compare-at price also show the separate price crossed out and the saving.
+  @param {product} product
+  @param {boolean} [featured] - Marks the line as the highlighted package
+  @param {string} [badge] - Short label shown on the highlighted package
+  @param {number} [level] - Heading level of the title, 2 to 4. Default 3.
+  @param {boolean} [compact] - Show only the main spec instead of the full description
+  @param {boolean} [media] - Show the product's preview video or image beside the line
+{%- enddoc -%}
+{%- liquid
+  assign is_monthly = false
+  if product.tags contains 'monthly'
+    assign is_monthly = true
+  endif
+  assign h = level | default: 3
+  assign cv = product.selected_or_first_available_variant
+  for v in product.variants
+    if v.price == product.price_min
+      assign cv = v
+      break
+    endif
+  endfor
+  assign save = 0
+  if cv.compare_at_price > cv.price
+    assign save = cv.compare_at_price | minus: cv.price
+  endif
+  capture sp_pct
+    render 'nc-sale', mode: 'pct', h: product.handle
+  endcapture
+  assign sp_pct = sp_pct | strip | plus: 0
+  if sp_pct > 0
+    assign save = 0
+  endif
+-%}
+<li class="nc-item{% if featured %} nc-item--featured{% endif %}{% if media and product.featured_media != blank %} nc-item--media{% endif %}{% if save > 0 %} nc-item--deal{% endif %}">
+  <div class="nc-item__top">
+    <h{{ h }} class="nc-item__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- if featured and badge != blank %} <span class="nc-item__badge">{{ badge | escape }}</span>{% endif -%}
+    </h{{ h }}>
+    <span class="nc-item__leader" aria-hidden="true"></span>
+    <p class="nc-item__price">
+      {%- if product.price_varies and is_monthly == false -%}<small>{{ 'nc.from' | t }} </small>{%- endif -%}
+      {%- render 'nc-sale', mode: 'price', h: product.handle, amount: product.price_min -%}
+      {%- if is_monthly -%}<small> {{ 'nc.per_month' | t }}</small>{%- endif -%}
+      {%- if save > 0 -%}<span class="nc-item__was"><span class="nc-visually-hidden">{{ 'nc.separately' | t }} </span>{% render 'nc-money', amount: cv.compare_at_price %}</span>{%- endif -%}
+    </p>
+  </div>
+  {%- if save > 0 -%}
+    {%- capture save_m -%}{% render 'nc-money', amount: save %}{%- endcapture -%}
+    <p class="nc-item__save">{% if product.price_varies %}{{ 'nc.save_from' | t: amount: save_m }}{% else %}{{ 'nc.save' | t: amount: save_m }}{% endif %}</p>
+  {%- endif -%}
+  {%- if sp_pct > 0 -%}<p class="nc-item__sale">{% render 'nc-sale', mode: 'tag', h: product.handle %}<span>{{ 'nc.sale.until' | t }}</span></p>{%- endif -%}
+  {%- if product.handle contains 'bundle-' -%}{% render 'nc-xmas', mode: 'pill' %}{%- endif -%}
+  {%- if compact -%}
+    {%- assign spec = product.description | split: '<li>' -%}
+    {%- assign spec = spec[1] | split: '</li>' | first | strip_html | strip -%}
+    {%- if spec != blank -%}<p class="nc-item__spec">{{ spec }}</p>{%- endif -%}
+  {%- else -%}
+    {%- assign d_parts = product.description | split: '<ul' -%}
+    {%- if d_parts.size > 1 -%}
+      {%- assign d_rest = product.description | remove_first: d_parts[0] -%}
+      <div class="nc-item__body">{{ d_parts[0] }}<div class="nc-item__full">{{ d_rest }}</div><details class="nc-item__more"><summary>{{ 'nc.whats_included' | t }}</summary>{{ d_rest }}</details></div>
+    {%- else -%}
+      <div class="nc-item__body">{{ product.description }}</div>
+    {%- endif -%}
+  {%- endif -%}
+  <div>
+    <a class="nc-btn nc-btn--sm {% if featured %}nc-btn--primary{% else %}nc-btn--ghost{% endif %}" href="{{ product.url }}">{{ 'nc.order' | t }}<span class="nc-visually-hidden">: {{ product.title | escape }}</span> <span aria-hidden="true">→</span></a>
+  </div>
+  {%- if media and product.featured_media != blank -%}
+    {%- assign fm = product.featured_media -%}
+    <a class="nc-item__thumb" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if fm.media_type == 'video' -%}
+        {%- assign mp4s = fm.sources | where: 'format', 'mp4' | sort: 'height' -%}
+        <video muted loop playsinline preload="none" poster="{{ fm.preview_image | image_url: width: 400 }}" data-nc-thumb>
+          {%- if mp4s.size > 0 -%}<source src="{{ mp4s.first.url }}" type="video/mp4">{%- endif -%}
+        </video>
+      {%- else -%}
+        {{ fm.preview_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}
+      {%- endif -%}
+    </a>
+  {%- endif -%}
+</li>

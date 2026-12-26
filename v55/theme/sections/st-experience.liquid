@@ -1,0 +1,18 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+{{ 'nc-show.css' | asset_url | stylesheet_tag }}
+<div class="st nw nw-show"><div class="st-wrap">
+  <header class="nw-head"><h2 class="st-h2">{% if bg %}Различни бизнеси. Различни сайтове. Един висок стандарт.{% else %}Different businesses. Distinct websites. One high standard.{% endif %}</h2><p class="st-lead">{% if bg %}Всяка наша услуга има работещ пример. Фирмите са измислени, но сайтовете работят, за да ни оцените, като ги ползвате.{% else %}Every service of ours has a working example. The businesses are fictional, but the websites work, so you can judge us by using them.{% endif %}</p></header>
+  {%- assign ks = "origin,torq,estora,solvara,elorisse,aurel,vertex,revive,care,optimize,nexora" | split: "," -%}
+  <div class="nw-sw" data-nw-tabs><div class="nw-tabs" role="tablist" aria-label="{% if bg %}Проекти{% else %}Projects{% endif %}">{%- for k in ks -%}{%- render "nc-demo", k: k, bg: bg, mode: "tab", first: forloop.first -%}{%- endfor -%}</div><div class="nw-pans">{%- for k in ks -%}{%- assign one = forloop.first -%}{%- render "nc-demo", k: k, bg: bg, mode: "pan", first: one -%}{%- endfor -%}</div></div>
+  <p class="nw-more"><a class="st-btn st-btn--red" href="{% if bg %}/bg/pages/work{% else %}/pages/work{% endif %}">{% if bg %}Вижте проектите по услуга и бранш{% else %}See all projects by service and industry{% endif %}</a></p>
+</div></div>
+<script src="{{ 'nc-show.js' | asset_url }}" defer></script>
+
+{% schema %}
+{"name":"Studio project showcase","class":"st-sec","settings":[],"presets":[{"name":"Studio project showcase"}]}
+{% endschema %}

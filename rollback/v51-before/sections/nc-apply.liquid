@@ -1,0 +1,140 @@
+{%- comment -%}
+  NEONCUT LAB: free website preview application. Four short steps. Sends a normal Shopify contact form
+  (arrives in the store contact email) and, when Klaviyo is set, records a "Website Preview Application"
+  event so the confirmation flow can run. Without JavaScript it is one long plain form.
+{%- endcomment -%}
+{{ 'nc-apply.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nc-apply.js' | asset_url }}" defer></script>
+<script src="{{ 'nc-apply-demo.js' | asset_url }}" defer></script>
+<style>.nc-ap__from{margin:0 0 18px;padding:12px 14px;border-left:3px solid #c4341b;background:rgb(236 231 221/.7);border-radius:0 8px 8px 0}</style>
+<noscript><style>.nc-ap__step[hidden]{display:block!important}.nc-ap [data-ap-next],.nc-ap [data-ap-back],.nc-ap__dots,.nc-ap__bar{display:none!important}</style></noscript>
+{%- liquid
+  assign s = section.settings
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign privacy_url = pages['privacy-policy'].url | default: shop.privacy_policy.url
+-%}
+<section class="nc nc-section nc-ap" id="apply" aria-labelledby="ApTitle" data-nc-apply data-kl="{{ s.klaviyo_company | escape }}" data-kl-list="{{ s.klaviyo_list | escape }}" data-lang="{{ request.locale.iso_code }}"
+  data-msg-req="{% if bg %}Моля, попълни това поле.{% else %}Please fill in this field.{% endif %}" data-msg-choose="{% if bg %}Моля, изберете опция.{% else %}Please choose an option.{% endif %}" data-msg-email="{% if bg %}Моля, въведи валиден имейл адрес.{% else %}Please enter a valid email address.{% endif %}" data-msg-max="{% if bg %}Можете да изберете до два.{% else %}You can pick up to two.{% endif %}">
+  <div class="nc-wrap nc-ap__grid">
+    <div class="nc-ap__intro">
+      <p class="nc-ap__eyebrow">{% if bg %}Безплатна концепция за бъдещия ви сайт{% else %}Free website preview{% endif %}</p>
+      <h1 class="nc-ap__title" id="ApTitle">{% if bg %}Вижте бъдещия си сайт, преди да решите.{% else %}See your future website before you commit.{% endif %}</h1>
+      <p class="nc-ap__lead">{% if bg %}Разкажете ни за бизнеса си и ще направим персонална концепция на сайта ви, за да видите възможностите, преди да вземете решение.{% else %}Tell us about your business and we'll create a personalized website concept, so you can experience the possibilities before making a decision.{% endif %}</p>
+<p class="nc-ap__lead nc-ap__quick">{% if bg %}Искате първо само да попитате? <a href="/bg/pages/contact">Изпратете кратко запитване</a> с име, имейл и услуга. Отговаряме с имейл, преди да започне работа по концепцията.{% else %}Want to ask first? <a href="/pages/contact">Send a short enquiry</a> with your name, email and service. We reply by email before any concept work starts.{% endif %}</p>
+      {% render "nc-proof", bg: bg %}
+      <p class="nc-ap__trust"><span aria-hidden="true"></span>{% if bg %}Без предварително плащане. Без ангажимент.{% else %}No upfront payment. No obligation.{% endif %}</p>
+      <div class="nc-ap__cards">
+        <div class="nc-ap__card">
+          <h2>{% if bg %}Какво получавате{% else %}What you get{% endif %}</h2>
+          <ul>
+            <li>{% if bg %}Личен линк към истинска концепция на началната страница, направена за вашия бизнес, която можете да разглеждате и да кликате{% else %}A private link to a real, clickable homepage concept made for your business{% endif %}</li>
+            <li>{% if bg %}Вашето име, бранд и услуги, на компютър и на телефон{% else %}Your name, branding and services, on desktop and on phone{% endif %}</li>
+            <li>{% if bg %}Ясна оферта за целия сайт, ако концепцията ви хареса{% else %}A clear quote for the full website, if you like the concept{% endif %}</li>
+          </ul>
+        </div>
+        <div class="nc-ap__card nc-ap__card--muted">
+          <h2>{% if bg %}Добре е да знаете{% else %}Good to know{% endif %}</h2>
+          <p>{% if bg %}Безплатната концепция представя началната страница с няколко секции и не е готов сайт. Не включва програмен код, домейн, хостинг, работещ онлайн магазин, неограничени промени или 3D по поръчка. Личният линк е активен 30 дни.{% else %}The free preview is a homepage concept with a few sections, not a finished website. It does not include source code, a domain, hosting, a working online shop, unlimited changes or custom 3D work. The private link stays online for 30 days.{% endif %}</p>
+          <p>{% if bg %}Изготвяме концепции за бизнеси, които имат нужда от сайт, който ние изработваме (фирмен сайт, редизайн, онлайн магазин или премиум сайт), планират да започнат до около три месеца и могат да споделят основна информация за бизнеса. По една концепция за бизнес. Ако проектът ви не е подходящ, ще ви пишем по имейл и ще предложим по-добър вариант.{% else %}We make previews for businesses that need a website we build (a business site, a redesign, an online store or a premium site), plan to start within about three months and can share basic details about the business. One preview per business. If your project is not a fit, we tell you by email and suggest a better route.{% endif %}</p>
+        </div>
+        <ol class="nc-ap__how">
+          <li><b>1</b>{% if bg %}Кандидатствате за около три минути{% else %}You apply in about three minutes{% endif %}</li>
+          <li><b>2</b>{% if bg %}Преглеждаме данните ви лично{% else %}We review your details personally{% endif %}</li>
+          <li><b>3</b>{% if bg %}Проектираме концепцията ви{% else %}We design your concept{% endif %}</li>
+          <li><b>4</b>{% if bg %}Получавате личен линк и решавате{% else %}You get a private link and decide{% endif %}</li>
+        </ol>
+        <p class="nc-ap__demo">{% if bg %}Искате първо да видите нивото на работата ни?{% else %}Want to see the level of work first?{% endif %} <a href="{% if bg %}/bg{% endif %}/pages/construction-demo">{% if bg %}Разгледайте примерен сайт на живо{% else %}Explore a live demo website{% endif %} <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+    <div class="nc-ap__panel">
+      {%- form 'contact', id: 'NcApplyForm', class: 'nc-ap__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="nc-ap__done" tabindex="-1" data-ap-done role="status">
+            <span class="nc-ap__tick" aria-hidden="true"></span>
+            <h2>{% if bg %}Заявката е получена{% else %}Application received{% endif %}</h2>
+            <p>{% if bg %}Благодарим ви! Преглеждаме всяка заявка лично и отговаряме по имейл от info@neoncutlab.com. Ако проектът ви е подходящ, проектираме концепцията и ви изпращаме личен линк.{% else %}Thank you. We review every application personally and reply by email from info@neoncutlab.com. If your project is a fit, we design your concept and send you a private link.{% endif %}</p>
+            <a class="nc-btn nc-btn--ghost" href="{% if bg %}/bg{% endif %}/pages/construction-demo">{% if bg %}Докато чакате, разгледайте примерен сайт{% else %}While you wait, explore a live demo{% endif %}</a>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}<div class="nc-ap__err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Form]" value="Website preview application">{%- render 'nc-bundle-pick' -%}
+          <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+          <input type="hidden" name="contact[Fit score]" value="" data-ap-score>
+          <input type="hidden" name="contact[Fit notes]" value="" data-ap-notes>
+          <div class="nc-ap__hp" aria-hidden="true"><label>Company fax<input type="text" name="contact[Fax]" tabindex="-1" autocomplete="off" data-ap-hp></label></div>
+          <ol class="nc-ap__dots" aria-hidden="true"><li data-ap-dot="1"><span>1</span>{% if bg %}Бизнес{% else %}Business{% endif %}</li><li data-ap-dot="2"><span>2</span>{% if bg %}Сайт{% else %}Website{% endif %}</li><li data-ap-dot="3"><span>3</span>{% if bg %}Бюджет{% else %}Budget{% endif %}</li><li data-ap-dot="4"><span>4</span>{% if bg %}Контакт{% else %}Contact{% endif %}</li></ol>
+          <div class="nc-ap__bar" aria-hidden="true"><span data-ap-bar></span></div>
+          <p class="nc-ap__live visually-hidden" aria-live="polite" data-ap-live></p>
+          <section class="nc-ap__step" data-ap-step="1" aria-labelledby="ApStep1"><h2 class="nc-ap__steph" id="ApStep1" tabindex="-1"><span class="nc-ap__stepn">{% if bg %}Стъпка{% else %}Step{% endif %} 1 {% if bg %}от{% else %}of{% endif %} 4</span>{% if bg %}Бизнес{% else %}Business{% endif %}</h2><div class="nc-ap__f"><label class="nc-field-label" for="ApBiz">{% if bg %}Име на бизнеса{% else %}Business name{% endif %}</label><input class="nc-field" id="ApBiz" type="text" name="contact[Business name]" required autocomplete="organization" maxlength="100"></div>
+<fieldset class="nc-ap__group " data-req><legend class="nc-field-label">{% if bg %}Сфера{% else %}Industry{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Construction" required><span>{% if bg %}Строителство{% else %}Construction{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Clinic or health" required><span>{% if bg %}Здраве и клиники{% else %}Clinic or health{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Restaurant or cafe" required><span>{% if bg %}Ресторант или кафе{% else %}Restaurant or café{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Beauty and wellness" required><span>{% if bg %}Красота и уелнес{% else %}Beauty and wellness{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Real estate" required><span>{% if bg %}Недвижими имоти{% else %}Real estate{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Hotel or guesthouse" required><span>{% if bg %}Хотел или къща за гости{% else %}Hotel or guesthouse{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Professional services" required><span>{% if bg %}Професионални услуги{% else %}Professional services{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Shop or e-commerce" required><span>{% if bg %}Магазин или онлайн търговия{% else %}Shop or e-commerce{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Automotive" required><span>{% if bg %}Автомобили и сервизи{% else %}Cars and garages{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Industry]" value="Other" required><span>{% if bg %}Друго{% else %}Other{% endif %}</span></label></div></fieldset>
+<div class="nc-ap__f"><label class="nc-field-label" for="ApLoc">{% if bg %}Град и държава{% else %}City and country{% endif %}</label><input class="nc-field" id="ApLoc" type="text" name="contact[Location]" required autocomplete="address-level2" maxlength="100"></div>
+<div class="nc-ap__f"><label class="nc-field-label" for="ApSite">{% if bg %}Сегашен сайт (по желание){% else %}Current website (optional){% endif %}</label><input class="nc-field" id="ApSite" type="url" name="contact[Current website]" inputmode="url" placeholder="https://" spellcheck="false" autocapitalize="off" maxlength="200"></div><div class="nc-ap__nav"><button type="button" class="nc-btn nc-btn--primary" data-ap-next>{% if bg %}Напред{% else %}Next{% endif %} <span aria-hidden="true">→</span></button></div></section>
+<section class="nc-ap__step" data-ap-step="2" aria-labelledby="ApStep2" hidden><h2 class="nc-ap__steph" id="ApStep2" tabindex="-1"><span class="nc-ap__stepn">{% if bg %}Стъпка{% else %}Step{% endif %} 2 {% if bg %}от{% else %}of{% endif %} 4</span>{% if bg %}Сайт{% else %}Website{% endif %}</h2><fieldset class="nc-ap__group " data-req><legend class="nc-field-label">{% if bg %}От какво имате нужда?{% else %}What do you need?{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="radio" name="contact[Website type]" value="New business website" required><span>{% if bg %}Нов бизнес сайт{% else %}New business website{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Website type]" value="Website redesign" required><span>{% if bg %}Редизайн на сайт{% else %}Website redesign{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Website type]" value="Online store" required><span>{% if bg %}Онлайн магазин{% else %}Online store{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Website type]" value="Premium or 3D website" required><span>{% if bg %}Премиум или 3D сайт{% else %}Premium or 3D website{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Website type]" value="Landing page" required><span>{% if bg %}Една рекламна страница (landing page){% else %}Landing page{% endif %}</span></label></div></fieldset>
+<fieldset class="nc-ap__group "><legend class="nc-field-label">{% if bg %}Предпочитан стил{% else %}Preferred style{% endif %}<span class="nc-ap__note">{% if bg %}Изберете до два{% else %}Pick up to two{% endif %}</span></legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="checkbox" name="contact[Style]" value="Clean and minimal" data-max="2"><span>{% if bg %}Изчистен и минималистичен{% else %}Clean and minimal{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Style]" value="Bold and modern" data-max="2"><span>{% if bg %}Смел и модерен{% else %}Bold and modern{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Style]" value="Warm and friendly" data-max="2"><span>{% if bg %}Топъл и приветлив{% else %}Warm and friendly{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Style]" value="Premium and elegant" data-max="2"><span>{% if bg %}Премиум и елегантен{% else %}Premium and elegant{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Style]" value="Technical and precise" data-max="2"><span>{% if bg %}Технически и прецизен{% else %}Technical and precise{% endif %}</span></label></div></fieldset>
+<fieldset class="nc-ap__group "><legend class="nc-field-label">{% if bg %}Основни цели{% else %}Main goals{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="More enquiries"><span>{% if bg %}Повече запитвания{% else %}More enquiries{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="Online bookings"><span>{% if bg %}Онлайн резервации{% else %}Online bookings{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="Sell online"><span>{% if bg %}Продажби онлайн{% else %}Sell online{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="Look more established"><span>{% if bg %}По-солидно присъствие{% else %}Look more established{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="Show my work"><span>{% if bg %}Да покажа работата си{% else %}Show my work{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Goals]" value="Get found on Google"><span>{% if bg %}Да ме намират в Google{% else %}Get found on Google{% endif %}</span></label></div></fieldset>
+<fieldset class="nc-ap__group "><legend class="nc-field-label">{% if bg %}Функции, които искате{% else %}Features you want{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Contact form"><span>{% if bg %}Форма за контакт{% else %}Contact form{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Booking system"><span>{% if bg %}Система за резервации{% else %}Booking system{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Online payments"><span>{% if bg %}Онлайн плащания{% else %}Online payments{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Two languages"><span>{% if bg %}Два езика{% else %}Two languages{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Blog"><span>{% if bg %}Блог{% else %}Blog{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Gallery or portfolio"><span>{% if bg %}Галерия или портфолио{% else %}Gallery or portfolio{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="Price calculator"><span>{% if bg %}Калкулатор на цени{% else %}Price calculator{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="checkbox" name="contact[Features]" value="3D or interactive elements"><span>{% if bg %}3D или интерактивни елементи{% else %}3D or interactive elements{% endif %}</span></label></div></fieldset><div class="nc-ap__nav"><button type="button" class="nc-btn nc-btn--ghost" data-ap-back>{% if bg %}Назад{% else %}Back{% endif %}</button><button type="button" class="nc-btn nc-btn--primary" data-ap-next>{% if bg %}Напред{% else %}Next{% endif %} <span aria-hidden="true">→</span></button></div></section>
+<section class="nc-ap__step" data-ap-step="3" aria-labelledby="ApStep3" hidden><h2 class="nc-ap__steph" id="ApStep3" tabindex="-1"><span class="nc-ap__stepn">{% if bg %}Стъпка{% else %}Step{% endif %} 3 {% if bg %}от{% else %}of{% endif %} 4</span>{% if bg %}Бюджет{% else %}Budget{% endif %}</h2><fieldset class="nc-ap__group " data-req><legend class="nc-field-label">{% if bg %}Приблизителен бюджет{% else %}Approximate budget{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="Under 400 EUR" required><span>{% if bg %}Под 400 €{% else %}Under €400{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="400 to 700 EUR" required><span>{% if bg %}400 до 700 €{% else %}€400 to €700{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="700 to 1400 EUR" required><span>{% if bg %}700 до 1400 €{% else %}€700 to €1,400{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="1400 to 2200 EUR" required><span>{% if bg %}1400 до 2200 €{% else %}€1,400 to €2,200{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="Over 2200 EUR" required><span>{% if bg %}Над 2200 €{% else %}Over €2,200{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Budget]" value="Not sure yet" required><span>{% if bg %}Още не знам{% else %}Not sure yet{% endif %}</span></label></div></fieldset>
+<fieldset class="nc-ap__group " data-req><legend class="nc-field-label">{% if bg %}Кога искате да започнем?{% else %}When do you want to start?{% endif %}</legend><div class="nc-ap__chips"><label class="nc-ap__chip"><input type="radio" name="contact[Timeline]" value="As soon as possible" required><span>{% if bg %}Възможно най-скоро{% else %}As soon as possible{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Timeline]" value="Within a month" required><span>{% if bg %}До месец{% else %}Within a month{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Timeline]" value="In 1 to 3 months" required><span>{% if bg %}След 1 до 3 месеца{% else %}In 1 to 3 months{% endif %}</span></label>
+<label class="nc-ap__chip"><input type="radio" name="contact[Timeline]" value="Just exploring" required><span>{% if bg %}Само проучвам{% else %}Just exploring{% endif %}</span></label></div></fieldset>
+<p class="nc-ap__small">{% if bg %}Сайтовете ни започват от 299 €. Отговорите ви ни помагат да предложим подходящия; не са ангажимент.{% else %}Our websites start at €299. Your answers help us suggest the right one; they are not a commitment.{% endif %}</p><div class="nc-ap__nav"><button type="button" class="nc-btn nc-btn--ghost" data-ap-back>{% if bg %}Назад{% else %}Back{% endif %}</button><button type="button" class="nc-btn nc-btn--primary" data-ap-next>{% if bg %}Напред{% else %}Next{% endif %} <span aria-hidden="true">→</span></button></div></section>
+<section class="nc-ap__step" data-ap-step="4" aria-labelledby="ApStep4" hidden><h2 class="nc-ap__steph" id="ApStep4" tabindex="-1"><span class="nc-ap__stepn">{% if bg %}Стъпка{% else %}Step{% endif %} 4 {% if bg %}от{% else %}of{% endif %} 4</span>{% if bg %}Контакт{% else %}Contact{% endif %}</h2><div class="nc-ap__row"><div class="nc-ap__f"><label class="nc-field-label" for="ApName">{% if bg %}Име и фамилия{% else %}Full name{% endif %}</label><input class="nc-field" id="ApName" type="text" name="contact[name]" required autocomplete="name" maxlength="80"></div><div class="nc-ap__f"><label class="nc-field-label" for="ApEmail">{% if bg %}Имейл{% else %}Email{% endif %}</label><input class="nc-field" id="ApEmail" type="email" name="contact[email]" required autocomplete="email" spellcheck="false" autocapitalize="off"></div></div>
+<div class="nc-ap__f"><label class="nc-field-label" for="ApPhone">{% if bg %}Телефон (по желание){% else %}Phone (optional){% endif %}</label><input class="nc-field" id="ApPhone" type="tel" name="contact[phone]" autocomplete="tel" maxlength="30"></div>
+<div class="nc-ap__f"><label class="nc-field-label" for="ApAssets">{% if bg %}Лого, снимки и бранд файлове (по желание){% else %}Logo, photos and brand files (optional){% endif %}</label><p class="nc-ap__help" id="ApAssets-h">{% if bg %}Постави линк към споделена папка (Google Drive, Dropbox или WeTransfer). Споделяй само файлове, които са ваши или имате право да използваш. Можете да ги изпратите и по-късно в отговор на нашия имейл.{% else %}Paste a link to a shared folder (Google Drive, Dropbox or WeTransfer). Only share files you own or may use. You can also send them later in reply to our email.{% endif %}</p><input class="nc-field" id="ApAssets" type="url" name="contact[Brand files link]" aria-describedby="ApAssets-h" inputmode="url" placeholder="https://" spellcheck="false" autocapitalize="off" maxlength="300"></div>
+<div class="nc-ap__f"><label class="nc-field-label" for="ApBody">{% if bg %}Нещо друго, което да знаем? (по желание){% else %}Anything else we should know? (optional){% endif %}</label><textarea class="nc-field" id="ApBody" name="contact[body]" rows="4" maxlength="2000"></textarea></div>
+<label class="nc-ap__check"><input type="checkbox" name="contact[Privacy]" value="Agreed: details used to review the application and reply" required><span>{% if bg %}Съгласявам се NEONCUT LAB да използва тези данни, за да прегледа заявката ми и да ми отговори. <a href="{{ privacy_url }}">Политика за поверителност</a>{% else %}I agree that NEONCUT LAB may use these details to review my application and reply to me. <a href="{{ privacy_url }}">Privacy policy</a>{% endif %}</span></label>
+<label class="nc-ap__check"><input type="checkbox" name="contact[Marketing emails]" value="Yes" data-ap-mkt><span>{% if bg %}По желание: искам да получавам от време на време съвети за сайтове и оферти по имейл. Мога да се отпиша по всяко време.{% else %}Optional: send me occasional website tips and offers by email. I can unsubscribe at any time.{% endif %}</span></label><div class="nc-ap__nav"><button type="button" class="nc-btn nc-btn--ghost" data-ap-back>{% if bg %}Назад{% else %}Back{% endif %}</button><button type="submit" class="nc-btn nc-btn--primary" data-ap-submit>{% if bg %}Изпратете заявката{% else %}Send my application{% endif %}</button></div></section>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Preview application",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "klaviyo_company", "label": "Klaviyo public site ID", "default": "USggFc", "info": "Records a Website Preview Application event in Klaviyo. Leave empty to turn off." },
+    { "type": "text", "id": "klaviyo_list", "label": "Klaviyo list ID for marketing consent", "info": "Only people who tick the optional marketing box are added. Leave empty until the list exists." }
+  ],
+  "presets": [{ "name": "Preview application" }]
+}
+{% endschema %}

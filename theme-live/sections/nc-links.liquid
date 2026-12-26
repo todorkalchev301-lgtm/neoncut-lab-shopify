@@ -1,0 +1,50 @@
+{%- doc -%}
+  Link cards to other pages, for example the industry pages. Each block picks a page; the title falls back to the page title.
+{%- enddoc -%}
+<section class="nc nc-section nc-links color-{{ section.settings.color_scheme }}" aria-labelledby="NcLinks-{{ section.id }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <div>
+        {%- if section.settings.label != blank -%}<p class="nc-label">{{ section.settings.label | escape }}</p>{%- endif -%}
+        <h2 class="nc-h2" id="NcLinks-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <ul class="nc-links__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.page -%}
+        {%- if p != blank -%}
+          <li class="nc-links__item" {{ block.shopify_attributes }}>
+            <a class="nc-links__card" href="{{ p.url }}">
+              <h3 class="nc-h3 nc-links__title" data-no-split>{{ block.settings.title | default: p.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<span class="nc-links__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+              <svg class="nc-links__arrow" viewBox="0 0 16 16" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Page links",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "anchor", "label": "Anchor" },
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pages for your industry" },
+    { "type": "richtext", "id": "intro", "label": "Intro" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "page", "id": "page", "label": "Page" },
+      { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the page title" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Page links", "blocks": [ { "type": "link" }, { "type": "link" }, { "type": "link" } ] } ]
+}
+{% endschema %}

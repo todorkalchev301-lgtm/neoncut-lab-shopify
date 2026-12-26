@@ -1,0 +1,6 @@
+{%- comment -%} Private client blueprint (V5.5). Data: page metafield blueprint.data (JSON from the editor). Use an unguessable handle, template "blueprint" and metafield seo.hidden = 1. {%- endcomment -%}
+<div id="NcBpOut">{% if page.metafields.blueprint.data == blank %}<p style="padding:40px">info@neoncutlab.com</p>{% endif %}</div>
+{%- if page.metafields.blueprint.data != blank -%}<script type="application/json" id="NcBpData">{{ page.metafields.blueprint.data.value | json | replace: '</', '<\/' }}</script>{%- endif -%}
+{% schema %}
+{ "name": "Private blueprint" }
+{% endschema %}

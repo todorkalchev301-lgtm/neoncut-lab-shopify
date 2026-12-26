@@ -1,0 +1,101 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="tq-top">
+  <a class="tq-logo" href="#/" aria-label="TORQ, {% if bg %}начало{% else %}home{% endif %}"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 1l14 8v16l-14 8L3 25V9z"/><circle cx="17" cy="17" r="6.4"/></svg>TORQ</a>
+  <button class="tq-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="tq-menu"><span class="nd-vh">{% if bg %}Меню{% else %}Menu{% endif %}</span><i></i><i></i></button>
+  <nav id="tq-menu" class="tq-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/services" data-nav="services">{% if bg %}Услуги и цени{% else %}Services and prices{% endif %}</a>
+    <a href="#engine" data-nav-engine>{% if bg %}Вътре в двигателя{% else %}Inside the engine{% endif %}</a>
+    <a href="#/plan" data-nav="plan">{% if bg %}Какво наближава{% else %}What is due{% endif %}</a>
+    <a href="#/workshop" data-nav="workshop">{% if bg %}Сервизът{% else %}The workshop{% endif %}</a>
+    <a href="#/faq" data-nav="faq" class="tq-faqn">{% if bg %}Въпроси{% else %}Questions{% endif %}</a>
+    <a href="#/contact" data-nav="contact">{% if bg %}Контакт{% else %}Contact{% endif %}</a>
+    <a class="tq-btn" href="#/book" data-nav="book">{% if bg %}Запазете час{% else %}Book a service{% endif %}<b data-cartn hidden></b></a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="tq-hero">
+    <img class="tq-hero-img" src="{{ 'nd-tq-front.webp' | asset_url }}" srcset="{{ 'nd-tq-front-s.webp' | asset_url }} 640w, {{ 'nd-tq-front-m.webp' | asset_url }} 960w, {{ 'nd-tq-front.webp' | asset_url }} 1400w" sizes="(max-width:700px) 88vw, 100vw" width="1400" height="1000" alt="{% if bg %}Фарове на тъмнозелен класически седан в дъжда{% else %}Headlights of a dark teal classic saloon in the rain{% endif %}" fetchpriority="high">
+    <div class="tq-hero-copy">
+      <h1>{% if bg %}Оставяте колата в осем. Вземате я в шест.{% else %}Bring it in at eight. Drive home at six.{% endif %}</h1>
+      <p>{% if bg %}Поддръжка и ремонт с цена, уговорена преди да започнем.{% else %}Servicing and repairs with the price agreed before we pick up a spanner.{% endif %}</p>
+    </div>
+    <form class="tq-quick" data-submit="quick" aria-label="{% if bg %}Бърза оценка{% else %}Quick estimate{% endif %}">
+      <h2>{% if bg %}От какво има нужда?{% else %}What does it need?{% endif %}</h2>
+      <label>{% if bg %}Кола{% else %}Car{% endif %}<select data-change="veh" data-k="q-veh" id="tq-q-veh"></select></label>
+      <label>{% if bg %}Работа{% else %}Job{% endif %}<select id="tq-q-job" data-change="qjob"></select></label>
+      <output class="tq-plate" id="tq-q-out"></output>
+      <button class="tq-btn" type="submit">{% if bg %}Изберете ден{% else %}Choose a day{% endif %}</button>
+    </form>
+  </section>
+
+  <section class="tq-engine" id="engine" aria-labelledby="tq-eh">
+    <div class="tq-eng-head">
+      <h2 id="tq-eh">{% if bg %}Запалете го. После докоснете частта, която ви тревожи.{% else %}Start it. Then touch the part that worries you.{% endif %}</h2>
+      <p>{% if bg %}Шест части водят до повечето посещения. Всяка показва симптома, работата и цената.{% else %}Six parts cause most visits. Each one shows the symptom, the job and the price.{% endif %}</p>
+    </div>
+    <div class="tq-stage" id="tq-stage">
+      <img id="tq-poster" src="{{ 'nd-tq-engine.webp' | asset_url }}" srcset="{{ 'nd-tq-engine-s.webp' | asset_url }} 640w, {{ 'nd-tq-engine-m.webp' | asset_url }} 960w, {{ 'nd-tq-engine.webp' | asset_url }} 1400w" sizes="(max-width:700px) 88vw, 1200px" width="1400" height="880" loading="lazy" alt="{% if bg %}Разрез на четирицилиндров двигател{% else %}Cutaway of a four cylinder engine{% endif %}">
+      <canvas id="tq-canvas" hidden aria-label="{% if bg %}Работещ двигател. Завъртете го с влачене.{% else %}Running engine. Drag to turn it.{% endif %}" role="img"></canvas>
+      <div id="tq-flat" hidden></div>
+      <button class="tq-start" type="button" data-act="ignite" data-k="ignite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>{% if bg %}Запалете двигателя{% else %}Start the engine{% endif %}</span></button>
+      <p class="tq-load" id="tq-load" hidden>{% if bg %}Загрява{% else %}Warming up{% endif %}</p>
+      <div class="tq-ctl" id="tq-ctl" hidden>
+        <button type="button" data-act="runstop" id="tq-run">{% if bg %}Спрете{% else %}Stop{% endif %}</button>
+        <label>{% if bg %}Обороти{% else %}Revs{% endif %}<input type="range" min="700" max="4000" step="100" value="900" data-input="rpm"><output id="tq-rpm">900</output></label>
+        <button type="button" data-act="whole">{% if bg %}Целият двигател{% else %}Whole engine{% endif %}</button>
+      </div>
+    </div>
+    <div class="tq-parts" role="group" aria-label="{% if bg %}Части на двигателя{% else %}Engine parts{% endif %}" id="tq-parts"></div>
+    <div class="tq-partcard" id="tq-partcard" aria-live="polite"></div>
+  </section>
+
+  <section class="tq-cats" aria-labelledby="tq-ch"><h2 id="tq-ch">{% if bg %}Какво поправяме{% else %}What we work on{% endif %}</h2><div>
+    <button type="button" data-act="gocat" data-arg="care"><img src="{{ 'nd-tq-tools.webp' | asset_url }}" srcset="{{ 'nd-tq-tools-s.webp' | asset_url }} 640w, {{ 'nd-tq-tools-m.webp' | asset_url }} 960w, {{ 'nd-tq-tools.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Ръчни инструменти, подредени на тезгяха{% else %}Hand tools laid out on a bench{% endif %}"><b>{% if bg %}Поддръжка{% else %}Regular care{% endif %}</b><span>{% if bg %}Масло, филтри и годишен преглед.{% else %}Oil, filters and the yearly check.{% endif %}</span></button>
+    <button type="button" data-act="gocat" data-arg="brakes"><img src="{{ 'nd-tq-brakes.webp' | asset_url }}" srcset="{{ 'nd-tq-brakes-s.webp' | asset_url }} 640w, {{ 'nd-tq-brakes-m.webp' | asset_url }} 960w, {{ 'nd-tq-brakes.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Предно колело на оранжев спортен автомобил{% else %}Front wheel of an orange sports car{% endif %}"><b>{% if bg %}Спирачки и ходова част{% else %}Brakes and suspension{% endif %}</b><span>{% if bg %}Тихо спиране и стабилно возене.{% else %}Quiet stops and a level ride.{% endif %}</span></button>
+    <button type="button" data-act="gocat" data-arg="tyres"><img src="{{ 'nd-tq-tyres.webp' | asset_url }}" srcset="{{ 'nd-tq-tyres-s.webp' | asset_url }} 640w, {{ 'nd-tq-tyres-m.webp' | asset_url }} 960w, {{ 'nd-tq-tyres.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Колело на маслиненозелен класически автомобил{% else %}Wheel of an olive classic car{% endif %}"><b>{% if bg %}Гуми{% else %}Tyres{% endif %}</b><span>{% if bg %}Сезонна смяна и реглаж.{% else %}Season changes and alignment.{% endif %}</span></button>
+    <button type="button" data-act="gocat" data-arg="electric"><img src="{{ 'nd-tq-dials.webp' | asset_url }}" srcset="{{ 'nd-tq-dials-s.webp' | asset_url }} 640w, {{ 'nd-tq-dials-m.webp' | asset_url }} 960w, {{ 'nd-tq-dials.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Скоростомер и волан на класически автомобил{% else %}Speedometer and steering wheel of a classic car{% endif %}"><b>{% if bg %}Електрика и диагностика{% else %}Electrics and diagnostics{% endif %}</b><span>{% if bg %}Когато светне лампа и не угасва.{% else %}When a light comes on and stays on.{% endif %}</span></button>
+  </div></section>
+
+  <section class="tq-board" aria-labelledby="tq-bh">
+    <div class="tq-board-head"><h2 id="tq-bh">{% if bg %}Цените са на стената{% else %}Prices on the wall{% endif %}</h2><p>{% if bg %}За{% else %}For a{% endif %} <span id="tq-board-veh"></span>. <button type="button" class="tq-link" data-act="cycleveh">{% if bg %}Сменете колата{% else %}Change the car{% endif %}</button></p></div>
+    <div id="tq-board"></div>
+    <a class="tq-btn tq-btn-line" href="#/services">{% if bg %}Всички услуги{% else %}All services{% endif %}</a>
+  </section>
+
+  <section class="tq-day" aria-labelledby="tq-dh">
+    <img src="{{ 'nd-tq-drive.webp' | asset_url }}" srcset="{{ 'nd-tq-drive-s.webp' | asset_url }} 640w, {{ 'nd-tq-drive-m.webp' | asset_url }} 960w, {{ 'nd-tq-drive.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Ръце на волана по време на пробно шофиране{% else %}Hands on the steering wheel during a road test{% endif %}">
+    <div>
+      <h2 id="tq-dh">{% if bg %}Един ден в сервиза{% else %}One day in the workshop{% endif %}</h2>
+      <ol>
+        <li><time>08:00</time><p><b>{% if bg %}Давате ключовете{% else %}You hand over the keys{% endif %}</b>{% if bg %}Обикаляме колата заедно и записваме какво сте забелязали.{% else %}We walk round the car together and write down what you noticed.{% endif %}</p></li>
+        <li><time>09:30</time><p><b>{% if bg %}Получавате какво открихме{% else %}You get the findings{% endif %}</b>{% if bg %}Снимки и точна цена. Нищо не започва без вашето „да“.{% else %}Photos and a fixed price. Nothing starts without your yes.{% endif %}</p></li>
+        <li><time>10:00</time><p><b>{% if bg %}Вършим работата{% else %}We do the work{% endif %}</b>{% if bg %}Старите части остават в кутия, за да ги видите.{% else %}Old parts are kept in a box for you to see.{% endif %}</p></li>
+        <li><time>18:00</time><p><b>{% if bg %}Прибирате се с колата{% else %}You drive home{% endif %}</b>{% if bg %}След пробно шофиране и с разпечатан работен лист.{% else %}With a road test done and a printed job card.{% endif %}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tq-keys" aria-labelledby="tq-kh"><img src="{{ 'nd-tq-keys.webp' | asset_url }}" srcset="{{ 'nd-tq-keys-s.webp' | asset_url }} 640w, {{ 'nd-tq-keys-m.webp' | asset_url }} 960w, {{ 'nd-tq-keys.webp' | asset_url }} 1200w" sizes="(max-width:700px) 88vw, 1200px" width="1200" height="800" loading="lazy" alt="{% if bg %}Ръка подава ключове за кола{% else %}A hand holding out car keys{% endif %}"><div><h2 id="tq-kh">{% if bg %}Оставете ключовете. Денят си е ваш.{% else %}Leave the keys. Get on with your day.{% endif %}</h2><p>{% if bg %}Обаждаме се, щом разберем какво ѝ трябва, и казваме цената преди работата.{% else %}We call when we know what it needs, with the price before the work.{% endif %}</p><a class="tq-btn" href="#/book">{% if bg %}Запазете час{% else %}Book a service{% endif %}</a></div></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="tq-foot">
+  <p class="tq-foot-big" aria-hidden="true"></p>
+  <div>
+    <nav aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}"><a href="#/services">{% if bg %}Услуги{% else %}Services{% endif %}</a><a href="#/plan">{% if bg %}Какво наближава{% else %}What is due{% endif %}</a><a href="#/workshop">{% if bg %}Сервизът{% else %}The workshop{% endif %}</a><a href="#/book">{% if bg %}Записване{% else %}Booking{% endif %}</a><a href="#/faq">{% if bg %}Въпроси{% else %}Questions{% endif %}</a><a href="#/contact">{% if bg %}Контакт{% else %}Contact{% endif %}</a></nav>
+    <p>{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %} {% if bg %}TORQ не е истински сервиз, а цените са примерни.{% else %}TORQ is not a real garage and all prices are examples.{% endif %}</p>
+  </div>
+</footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=business&amp;industry=automotive&amp;demo=torq">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo TORQ"}
+{% endschema %}

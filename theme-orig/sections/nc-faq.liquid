@@ -1,0 +1,63 @@
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="faq" aria-labelledby="NcFaqTitle-{{ section.id }}">
+  <div class="nc-wrap nc-faq">
+    <div class="nc-faq__side">
+      <{{ hx }} class="nc-h2" id="NcFaqTitle-{{ section.id }}">{{ section.settings.heading | escape }}</{{ hx }}>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="nc-faq__list">
+      {%- assign pf_on = false -%}
+      {%- if section.settings.extra == 'web' -%}
+        {%- assign pf_on = true -%}
+        {%- if template.name == 'product' -%}
+          {%- capture pf_has -%}{% render 'nc-promise', mode: 'has', product: product %}{%- endcapture -%}
+          {%- assign pf_has = pf_has | strip -%}
+          {%- if pf_has != '1' -%}{%- assign pf_on = false -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if pf_on -%}
+        {%- assign pf = 'late,upd,fix,own,cost' | split: ',' -%}
+        {%- for k in pf -%}
+          {%- assign kq = 'nc.pfaq.' | append: k | append: '_q' -%}
+          {%- assign ka = 'nc.pfaq.' | append: k | append: '_a' -%}
+          <details>
+            <summary>{{ kq | t }}</summary>
+            <div class="nc-faq__a"><p>{{ ka | t }}</p></div>
+          </details>
+        {%- endfor -%}
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="nc-faq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% render 'nc-faq-schema', blocks: section.blocks %}
+
+{% schema %}
+{
+  "name": "NC · FAQ",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a>. Get instant AI assistance, 24/7. For complex requests, our team will follow up as soon as possible.</p>" }
+    ,{ "type": "select", "id": "extra", "label": "Extra questions", "options": [ { "value": "none", "label": "None" }, { "value": "web", "label": "Website promises" } ], "default": "none" }
+  ],
+  "blocks": [
+    { "type": "faq", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "What do I need to send you?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>A short brief: what you sell, who it's for and where the video will run.</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · FAQ", "blocks": [ { "type": "faq" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+// collects every demo picture the pages ask for (all routes, EN+BG, two widths) -> v56/imgused.json
+const {chromium}=require('playwright');const srv=require('./serve')(0),fs=require('fs');const src=fs.readFileSync(__dirname+'/test.js','utf8');const R=eval('('+src.match(/const R=(\{.*?\});/s)[1]+')');
+(async()=>{const b=await chromium.launch(),U=new Set(),J=[];for(const d of Object.keys(R))for(const l of['en','bg'])for(const w of[1440,390])J.push([d,l,w]);
+await Promise.all([...Array(6)].map(async()=>{let j;while(j=J.shift()){const[d,l,w]=j;const p=await(await b.newContext({viewport:{width:w,height:900}})).newPage();const add=u=>{const m=/\/img\/([^?"' ]+)/.exec(u);m&&U.add(m[1])};p.on('request',r=>add(r.url()));
+await p.goto(`http://localhost:${srv.address().port}/${d}.${l}.html`);const seen=new Set(),q=[...R[d]].map(r=>'#/'+r);while(q.length){const h=q.shift();if(seen.has(h)||seen.size>70)continue;seen.add(h);await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(120);
+const o=await p.evaluate(()=>({h:document.documentElement.innerHTML,a:[...document.querySelectorAll('a[href^="#/"]')].map(a=>a.getAttribute('href'))}));(o.h.match(/assets\/[A-Za-z0-9_.-]+\.(?:webp|jpg|png|svg)/g)||[]).forEach(x=>U.add(x.replace('assets/','')));o.a.forEach(a=>seen.has(a)||q.push(a))}await p.context().close()}}));
+fs.writeFileSync('v56/imgused.json',JSON.stringify([...U].sort()));console.log(U.size);await b.close();srv.close()})()

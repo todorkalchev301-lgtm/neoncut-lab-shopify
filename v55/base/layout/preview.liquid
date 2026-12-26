@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ page.metafields.preview.lang.value | default: request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ page.metafields.preview.business.value | default: page.title | escape }} | Website concept by NEONCUT LAB</title>
+  <link rel="preload" href="{{ 'vx-intertight-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <style>@font-face{font-family:"NcpSans";src:url({{ 'vx-intertight-latin.woff2' | asset_url }}) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}</style>
+  {{ 'nc-preview.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'nc-preview.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="ncp-body">
+  {{ content_for_layout }}
+</body>
+</html>

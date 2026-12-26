@@ -1,0 +1,362 @@
+{
+ "origin": {
+  "svc": "/pages/launch-website",
+  "pk": "launch",
+  "in": [
+   [
+    "Up to 3 pages with custom design",
+    "До 3 страници с дизайн по мярка"
+   ],
+   [
+    "Phone, tablet and computer layouts",
+    "Оформление за телефон, таблет и компютър"
+   ],
+   [
+    "Contact form and basic SEO",
+    "Форма за контакт и основно SEO"
+   ]
+  ],
+  "ex": [
+   [
+    "More than three pages, such as brewing guides and the roastery",
+    "Повече от три страници, например ръководства за приготвяне и страница за пекарната"
+   ],
+   [
+    "Choosing by taste, the timer and the order list",
+    "Избор по вкус, таймер и списък за поръчка"
+   ],
+   [
+    "3D package visuals",
+    "3D визуализации на опаковки"
+   ]
+  ],
+  "in_t": [
+   "Included in Launch website",
+   "Включено в „Стартов сайт“"
+  ]
+ },
+ "torq": {
+  "svc": "/pages/business-website",
+  "pk": "business",
+  "in": [
+   [
+    "Up to 8 pages, gallery and blog",
+    "До 8 страници, галерия и блог"
+   ],
+   [
+    "Services with prices, questions and contact form",
+    "Услуги с цени, въпроси и форма за контакт"
+   ],
+   [
+    "Technical SEO, Analytics and Search Console",
+    "Техническо SEO, Analytics и Search Console"
+   ]
+  ],
+  "ex": [
+   [
+    "Connection to a real booking system",
+    "Свързване с истинска система за записване"
+   ],
+   [
+    "The 3D engine and the mileage planner",
+    "3D двигателят и планът според километрите"
+   ]
+  ],
+  "in_t": [
+   "Included in Business website",
+   "Включено в „Бизнес сайт“"
+  ]
+ },
+ "estora": {
+  "svc": "/pages/business-website",
+  "pk": "business",
+  "in": [
+   [
+    "Up to 8 pages with design for your brand",
+    "До 8 страници с дизайн според марката ви"
+   ],
+   [
+    "Gallery, blog and enquiry form",
+    "Галерия, блог и форма за запитване"
+   ],
+   [
+    "Technical SEO and training",
+    "Техническо SEO и обучение"
+   ]
+  ],
+  "ex": [
+   [
+    "Property catalogue with map and filters",
+    "Каталог на имоти с карта и филтри"
+   ],
+   [
+    "Mortgage calculator and floor plans",
+    "Ипотечен калкулатор и етажни планове"
+   ],
+   [
+    "3D visualisations of the homes",
+    "3D визуализации на имотите"
+   ]
+  ],
+  "in_t": [
+   "Included in Business website",
+   "Включено в „Бизнес сайт“"
+  ]
+ },
+ "solvara": {
+  "svc": "/pages/premium-website",
+  "pk": "premium",
+  "in": [
+   [
+    "Up to 15 pages with advanced design and animation",
+    "До 15 страници с по-сложен дизайн и анимации"
+   ],
+   [
+    "Two languages with your translations",
+    "Два езика с ваши преводи"
+   ],
+   [
+    "Advanced technical SEO",
+    "Разширено техническо SEO"
+   ]
+  ],
+  "ex": [
+   [
+    "Connection to your reservation system",
+    "Свързване със системата ви за резервации"
+   ],
+   [
+    "Table booking and online payment",
+    "Запазване на маса и онлайн плащане"
+   ],
+   [
+    "3D visualisations when there are no photographs yet",
+    "3D визуализации, когато още няма снимки"
+   ]
+  ],
+  "in_t": [
+   "Included in Premium website",
+   "Включено в „Премиум сайт“"
+  ]
+ },
+ "elorisse": {
+  "svc": "/pages/premium-website",
+  "pk": "premium",
+  "in": [
+   [
+    "Up to 15 pages with advanced design and animation",
+    "До 15 страници с по-сложен дизайн и анимации"
+   ],
+   [
+    "Two languages with your translations",
+    "Два езика с ваши преводи"
+   ],
+   [
+    "Gallery, prices and team",
+    "Галерия, цени и екип"
+   ]
+  ],
+  "ex": [
+   [
+    "Connection to a real booking calendar",
+    "Свързване с истински календар за записване"
+   ],
+   [
+    "Voucher sales with online payment",
+    "Продажба на ваучери с онлайн плащане"
+   ]
+  ],
+  "in_t": [
+   "Included in Premium website",
+   "Включено в „Премиум сайт“"
+  ]
+ },
+ "aurel": {
+  "svc": "/pages/ecommerce-website",
+  "pk": "ecommerce",
+  "in": [
+   [
+    "Shopify store design",
+    "Дизайн на Shopify магазин"
+   ],
+   [
+    "Up to 20 products, categories, filters and cart",
+    "До 20 продукта, категории, филтри и количка"
+   ],
+   [
+    "Payment and delivery setup, training",
+    "Настройка на плащания и доставка, обучение"
+   ]
+  ],
+  "ex": [
+   [
+    "Index of ingredients",
+    "Списък на съставките"
+   ],
+   [
+    "More products, imports and photography",
+    "Повече продукти, внасяне на каталог и фотография"
+   ],
+   [
+    "3D product visuals",
+    "3D визуализации на продукти"
+   ]
+  ],
+  "in_t": [
+   "Included in E-commerce website",
+   "Включено в „Онлайн магазин“"
+  ]
+ },
+ "vertex": {
+  "svc": "/pages/signature-3d-website",
+  "pk": "signature",
+  "in": [
+   [
+    "Up to 5 pages, built to measure",
+    "До 5 страници, изработени по мярка"
+   ],
+   [
+    "Agreed 3D elements and animation",
+    "Уговорени 3D елементи и анимации"
+   ],
+   [
+    "Simple version for older phones",
+    "Опростен вариант за по-стари телефони"
+   ]
+  ],
+  "ex": [
+   [
+    "More pages and case studies",
+    "Още страници и описания на проекти"
+   ],
+   [
+    "Budget estimate tuned to your prices",
+    "Ориентировъчен бюджет с вашите цени"
+   ]
+  ],
+  "in_t": [
+   "Included in Signature 3D website",
+   "Включено в „Signature 3D сайт“"
+  ]
+ },
+ "revive": {
+  "svc": "/pages/website-redesign",
+  "pk": "redesign",
+  "in": [
+   [
+    "Redesign of up to 5 pages on the same platform",
+    "Редизайн до 5 страници на същата платформа"
+   ],
+   [
+    "Your texts and photographs, reused and polished",
+    "Вашите текстове и снимки, пренесени и изгладени"
+   ],
+   [
+    "Speed work and redirects from old addresses",
+    "Работа по скоростта и пренасочване на старите адреси"
+   ]
+  ],
+  "ex": [
+   [
+    "Garden calendar and new functions",
+    "Градински календар и нови функции"
+   ],
+   [
+    "Move to another platform or new texts",
+    "Преминаване към друга платформа или нови текстове"
+   ]
+  ],
+  "in_t": [
+   "Website redesign",
+   "Редизайн на сайт"
+  ]
+ },
+ "care": {
+  "svc": "/pages/website-maintenance",
+  "pk": "care",
+  "in": [
+   [
+    "Monitoring, updates and backups where the platform allows",
+    "Наблюдение, обновяване и резервни копия, където платформата позволява"
+   ],
+   [
+    "Checks for broken links and errors",
+    "Проверка за неработещи връзки и грешки"
+   ],
+   [
+    "Edit time by plan, monthly report from Business Care up",
+    "Време за редакции според плана, месечен отчет от Бизнес поддръжка нагоре"
+   ]
+  ],
+  "ex": [
+   [
+    "A live customer panel like this one is not part of the plans. Reports arrive by email.",
+    "Клиентски панел като този не е част от плановете. Отчетите пристигат по имейл."
+   ]
+  ],
+  "in_t": [
+   "Website maintenance",
+   "Поддръжка на сайт"
+  ]
+ },
+ "optimize": {
+  "svc": "/pages/website-editing",
+  "pk": "editing",
+  "in": [
+   [
+    "Texts, photographs, prices, products and links",
+    "Текстове, снимки, цени, продукти и връзки"
+   ],
+   [
+    "New sections, forms and layout corrections",
+    "Нови секции, форми и корекции на оформлението"
+   ],
+   [
+    "Fixed prices for up to 30 minutes, 2 hours and 5 hours",
+    "Фиксирани цени за до 30 минути, 2 часа и 5 часа"
+   ]
+  ],
+  "ex": [
+   [
+    "Work above five hours is quoted in writing",
+    "Работа над пет часа се оценява с писмена оферта"
+   ],
+   [
+    "An editor inside your own website",
+    "Редактор във вашия собствен сайт"
+   ]
+  ],
+  "in_t": [
+   "Website editing",
+   "Редакция на сайт"
+  ]
+ },
+ "nexora": {
+  "svc": "/pages/custom-website-development",
+  "pk": "custom",
+  "in": [
+   [
+    "There is no ready package. The scope is written for your work.",
+    "Няма готов пакет. Обхватът се описва според вашата работа."
+   ],
+   [
+    "Free blueprint, then a fixed written quote",
+    "Безплатен план, после фиксирана писмена оферта"
+   ]
+  ],
+  "ex": [
+   [
+    "Accounts, rights and database",
+    "Профили, права и база данни"
+   ],
+   [
+    "Connection to the software you already use",
+    "Свързване със софтуера, който вече използвате"
+   ]
+  ],
+  "in_t": [
+   "Custom development",
+   "Разработка по поръчка"
+  ]
+ }
+}

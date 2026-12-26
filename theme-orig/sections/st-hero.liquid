@@ -1,0 +1,56 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-hero">
+  <div class="st-wrap st-hero__grid">
+    <div class="st-hero__copy">
+      <h1 class="st-eyebrow">{% if bg %}Студио за уеб дизайн и разработка: сайтове, редизайн, поддръжка{% else %}Web Design &amp; Development Studio: websites, redesign, maintenance{% endif %}</h1>
+      <p class="st-h1">{% if bg %}Вашият бизнес заслужава <span class="st-h1__b">професионален сайт.</span>{% else %}Your business deserves <span class="st-h1__b">a professional website.</span>{% endif %}</p>
+      <p class="st-lead">{% if bg %}Професионални сайтове от 299 €. Вижте персонална концепция, преди да платите.{% else %}Professional websites from €299. See a personalised concept before you pay.{% endif %}</p>
+      <div class="st-actions">
+        <a class="st-btn st-btn--red" href="{{ R }}/pages/price-calculator">{% if bg %}Изчислете цената си{% else %}Calculate Your Price{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get a Free Website Concept{% endif %}</a>
+      </div>
+      {% render "nc-proof", bg: bg %}
+      <ul class="st-hero__facts" role="list">
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Ясни цени на сайта{% else %}Transparent prices{% endif %}</li>
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Безплатна концепция без ангажимент{% else %}Free concept, no obligation{% endif %}</li>
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Фиксирана писмена оферта{% else %}Fixed written quote{% endif %}</li><li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Сайтът е на ваше име{% else %}Your site, in your name{% endif %}</li>
+      </ul><p class="st-hero__fd">{% if bg %}Говорете директно с основателя Тодор Калчев:{% else %}Talk directly to Todor Kalchev, the founder:{% endif %} <a href="tel:+359894200838" translate="no">+359 89 420 0838</a></p>
+    </div>
+    <div class="st-hero__visual" data-st-tilt>
+      {%- if bg -%}{%- assign st_bal = 'Отворете работещия демо сайт Vertex' -%}{%- else -%}{%- assign st_bal = 'Open the Vertex live concept website' -%}{%- endif -%}
+      <a class="st-browser st-hero__browser" href="{{ R }}/pages/construction-demo">
+        <span class="st-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="st-browser__url"><b class="st-live"></b>neoncutlab.com/pages/construction-demo</span></span>
+        <span class="st-browser__view">{%- if images['st-vertex-desktop.jpg'] -%}{{ images['st-vertex-desktop.jpg'] | image_url: width: 2000 | image_tag: widths: '480, 720, 960, 1280, 1600, 2000', sizes: '(min-width: 990px) 56vw, 92vw', alt: st_bal, loading: 'eager', fetchpriority: 'high' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span>
+      </a>
+      <a class="st-phone st-hero__phone" href="{{ R }}/pages/construction-demo" aria-label="{% if bg %}Отворете Vertex на телефона си{% else %}Open Vertex on your phone{% endif %}">
+        <span class="st-phone__view">{%- if images['st-vertex-phone.jpg'] -%}{{ images['st-vertex-phone.jpg'] | image_url: width: 2000 | image_tag: widths: '240, 360, 480, 720', sizes: '(min-width: 990px) 15vw, 34vw', alt: 'Vertex concept website on a phone', loading: 'lazy' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span>
+      </a>
+      <span class="st-note st-note--a" aria-hidden="true">{% if bg %}Истински страници, които да разгледате{% else %}Real pages you can click through{% endif %}</span>
+      <span class="st-note st-note--b" aria-hidden="true">{% if bg %}Направен за всеки екран{% else %}Built for every screen{% endif %}</span>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Home hero",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

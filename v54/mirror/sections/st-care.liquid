@@ -1,0 +1,44 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+{%- assign care = all_products['website-care'] -%}
+<div class="st st-care">
+  <div class="st-wrap st-care__grid">
+    <div data-st-reveal>
+      <p class="st-eyebrow">{% if bg %}След пускането{% else %}After launch{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Поддръжка след пускането.{% else %}Care that keeps it working.{% endif %}</h2>
+      <p class="st-lead">{% if bg %}По желание: месечна поддръжка с обновявания, проверки, резервни копия на съдържанието и малки промени, за да остане сайтът бърз и актуален.{% else %}Optional monthly care: updates, checks, backups of your content and small changes, so the site stays fast and correct.{% endif %}</p>
+    </div>
+    <div class="st-care__plans" data-st-reveal style="--i:1">
+    {%- if care != blank and care.variants.size > 0 -%}
+      <ul class="st-plans" role="list">
+      {%- for v in care.variants -%}
+        <li><span class="st-plans__n">{{ v.title }}</span><span class="st-plans__p">{%- if cart.currency.iso_code == "EUR" -%}{%- assign e = v.price | divided_by: 100 -%}{% if bg %}{{ e }} €{% else %}€{{ e }}{% endif %}{%- else -%}{{ v.price | money_without_trailing_zeros }}{%- endif -%}{% if bg %} / месец{% else %} / month{% endif %}</span></li>
+      {%- endfor -%}
+      </ul>
+      {%- if cart.currency.iso_code != "EUR" -%}<p style="font-size:.85rem;line-height:1.45;margin:.7rem 0 0;opacity:.8">{% if bg %}За вашата държава тези цени се плащат в щатски долари и това е сумата в количката.{% else %}For your country these prices are charged in US dollars, and this is the amount you see in the cart.{% endif %}</p>{%- endif -%}
+      <a class="st-link" href="{{ R }}/pages/website-maintenance">{% if bg %}Вижте какво включва всеки план{% else %}See what each plan includes{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {%- else -%}
+      <a class="st-link" href="{{ R }}/pages/website-maintenance">{% if bg %}Вижте плановете и цените{% else %}See care plans and prices{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    {%- endif -%}
+      <a class="st-link st-care__more" href="{{ R }}/pages/website-editing">{% if bg %}Редакция и оптимизация{% else %}Edits and improvements{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Website care",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

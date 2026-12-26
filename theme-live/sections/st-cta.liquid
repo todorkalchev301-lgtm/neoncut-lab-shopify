@@ -1,0 +1,35 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-cta">
+  <div class="st-wrap">
+    <div class="st-cta__box" data-st-reveal>
+      <p class="st-eyebrow">{% if bg %}Следващата ви стъпка{% else %}Your next step{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Вижте бъдещия си сайт, преди да решите.{% else %}See your future website before you commit.{% endif %}</h2>
+      <p class="st-lead">{% if bg %}Заявката отнема няколко минути. Ако проектът е подходящ, личният линк идва по имейл от info@neoncutlab.com.{% else %}It takes a few minutes to apply. If we are a fit, your private preview link comes by email from info@neoncutlab.com.{% endif %}</p>
+      <div class="st-actions"><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get My Free Website Preview{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="st-btn st-btn--line" href="{{ R }}/pages/contact">{% if bg %}Задайте въпрос{% else %}Ask a question{% endif %}</a></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Call to action",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+{%- comment -%}
+  NEONCUT LAB — moving ribbon of words. Drifts steadily and speeds up while the page scrolls (assets/nc-motion.js).
+  Layout "crossed": two tilted ribbons cross like tape, run in opposite directions and swing apart with the scroll.
+  Words set to "Second ribbon" go on the back ribbon; with none, the back ribbon repeats the main words.
+  Slows down under the pointer so links can be clicked. Static under prefers-reduced-motion.
+{%- endcomment -%}
+{%- liquid
+  assign crossed = false
+  if section.settings.layout == 'crossed'
+    assign crossed = true
+  endif
+  assign has_back = false
+  for block in section.blocks
+    if block.settings.row == '2'
+      assign has_back = true
+    endif
+  endfor
+  assign rows = 1
+  if crossed
+    assign rows = 2
+  endif
+  assign back_dir = 'right'
+  if section.settings.direction == 'right'
+    assign back_dir = 'left'
+  endif
+  assign back_speed = section.settings.speed | times: 0.8 | round
+-%}
+{%- if section.blocks.size > 0 -%}
+<section class="nc nc-marquee color-{{ section.settings.color_scheme }}{% if section.settings.style == 'outline' %} nc-marquee--outline{% endif %}{% if crossed %} nc-marquee--crossed{% endif %}" aria-label="{{ section.settings.label | escape }}">
+  <div class="nc-marquee__stage">
+    {%- for r in (1..rows) -%}
+      {%- liquid
+        assign dir = section.settings.direction
+        assign spd = section.settings.speed
+        assign dup = false
+        if r == 2
+          assign dir = back_dir
+          assign spd = back_speed
+          unless has_back
+            assign dup = true
+          endunless
+        endif
+      -%}
+      <div class="nc-marquee__viewport nc-marquee__band nc-marquee__band--{{ r }}"{% if dup %} aria-hidden="true"{% endif %}>
+        <div class="nc-marquee__track" data-nc-marquee data-nc-speed="{{ spd }}" data-nc-direction="{{ dir }}">
+          {%- for copy in (1..4) -%}
+            <ul class="nc-marquee__list" role="list"{% if copy > 1 %} aria-hidden="true"{% endif %}>
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign on_back = false
+                  if block.settings.row == '2'
+                    assign on_back = true
+                  endif
+                  assign show = true
+                  if crossed
+                    if r == 1 and on_back
+                      assign show = false
+                    elsif r == 2 and has_back and on_back == false
+                      assign show = false
+                    endif
+                  endif
+                  assign attrs = false
+                  if copy == 1 and dup == false
+                    assign attrs = true
+                  endif
+                  assign quiet = false
+                  if copy > 1 or dup
+                    assign quiet = true
+                  endif
+                -%}
+                {%- if show -%}
+                  <li class="nc-marquee__item"{% if attrs %} {{ block.shopify_attributes }}{% endif %}>
+                    {%- if block.settings.link != blank -%}
+                      <a href="{{ block.settings.link }}"{% if quiet %} tabindex="-1"{% endif %}>{{ block.settings.text | escape }}</a>
+                    {%- else -%}
+                      <span>{{ block.settings.text | escape }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Moving ribbon",
+  "tag": "div",
+  "class": "nc-marquee-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Our services" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "crossed", "label": "Two crossed ribbons" }, { "value": "single", "label": "One ribbon" } ], "default": "crossed" },
+    { "type": "select", "id": "style", "label": "Style", "options": [ { "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Every other word outlined" } ], "default": "outline" },
+    { "type": "range", "id": "speed", "label": "Speed", "min": 10, "max": 160, "step": 5, "unit": "px", "default": 40 },
+    { "type": "select", "id": "direction", "label": "Direction of the main ribbon", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "left" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Word",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Video ads" },
+        { "type": "url", "id": "link", "label": "Link (optional)" },
+        { "type": "select", "id": "row", "label": "Ribbon", "options": [ { "value": "1", "label": "Main ribbon (front)" }, { "value": "2", "label": "Second ribbon (back, crossed layout)" } ], "default": "1" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Moving ribbon",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Video ads" } },
+        { "type": "item", "settings": { "text": "Commercials" } },
+        { "type": "item", "settings": { "text": "Social media" } },
+        { "type": "item", "settings": { "text": "First draft within 72 h", "row": "2" } },
+        { "type": "item", "settings": { "text": "Money-back guarantee", "row": "2" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

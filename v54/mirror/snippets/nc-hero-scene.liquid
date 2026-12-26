@@ -1,0 +1,75 @@
+{%- doc -%}
+  NEONCUT hero: a 3D phone that plays the example Short (video setting) or cycles real frames from it,
+  with real pack thumbnails around it. Keeps the .nc-scene / .nc-stage classes used by the tilt script.
+
+  @param {video} [video] - Shopify-hosted video for the phone screen
+  @param {image} [frame_1] - First frame shown when there is no video
+  @param {image} [frame_2] - Second frame
+  @param {image} [frame_3] - Third frame
+  @param {image} [back_image] - Card behind the phone
+  @param {image} [mid_image] - Card between the back card and the phone
+  @param {image} [float_a] - Floating thumbnail, top right
+  @param {image} [float_b] - Floating thumbnail, bottom left
+  @param {string} [label] - Accessible description of the scene
+{%- enddoc -%}
+<div class="nc-scene" role="img" aria-label="{{ label | default: 'Example Short made with the NEONCUT Creator Pack' | escape }}">
+  <div class="nc-stage">
+    <div class="nc-orbit nc-orbit-a" aria-hidden="true"></div>
+    <div class="nc-orbit nc-orbit-b" aria-hidden="true"></div>
+    {%- if back_image != blank -%}
+      <div class="nc-stack nc-stack-back" aria-hidden="true">{{ back_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '250px', alt: '' }}</div>
+    {%- endif -%}
+    {%- if mid_image != blank -%}
+      <div class="nc-stack nc-stack-mid" aria-hidden="true">{{ mid_image | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '250px', alt: '' }}</div>
+    {%- endif -%}
+    <div class="nc-device">
+      <div class="nc-screen">
+        {%- if video != blank -%}
+          {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '540x', class: 'nc-screen-video' }}
+        {%- else -%}
+          <div class="nc-cycle">
+            {%- if frame_1 != blank -%}{{ frame_1 | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '250px', alt: '', fetchpriority: 'high' }}{%- endif -%}
+            {%- if frame_2 != blank -%}{{ frame_2 | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '250px', alt: '' }}{%- endif -%}
+            {%- if frame_3 != blank -%}{{ frame_3 | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '250px', alt: '' }}{%- endif -%}
+          </div>
+          <span class="nc-screen-bar" aria-hidden="true"></span>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if float_a != blank -%}
+      <div class="nc-thumb nc-thumb-a" aria-hidden="true">{{ float_a | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '210px', alt: '' }}</div>
+    {%- endif -%}
+    {%- if float_b != blank -%}
+      <div class="nc-thumb nc-thumb-b" aria-hidden="true">{{ float_b | image_url: width: 600 | image_tag: widths: '300, 450, 600', sizes: '210px', alt: '' }}</div>
+    {%- endif -%}
+  </div>
+</div>
+<style>
+  .nc-home .nc-stack, .nc-home .nc-device { width: 250px; height: 445px; }
+  .nc-home .nc-stack img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+  .nc-home .nc-stack-back { left: 92px; }
+  .nc-home .nc-stack-mid { left: 76px; }
+  .nc-home .nc-device { left: 60px; top: 16px; border: 6px solid #1b1530; border-radius: 36px; background: #000; box-shadow: 0 35px 100px #000c, 0 0 0 1px #ab89ed88, 0 0 70px #7c36ff44; }
+  .nc-screen { position: absolute; inset: 0; overflow: hidden; border-radius: 30px; background: #07060d; }
+  .nc-screen img, .nc-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nc-cycle img { opacity: 0; animation: nc-cycle 9s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .nc-cycle img:nth-child(1) { opacity: 1; animation-delay: 0s; }
+  .nc-cycle img:nth-child(2) { animation-delay: 3s; }
+  .nc-cycle img:nth-child(3) { animation-delay: 6s; }
+  @keyframes nc-cycle { 0% { opacity: 0; } 5%, 33% { opacity: 1; } 38%, 100% { opacity: 0; } }
+  .nc-screen-bar { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 3px; border-radius: 3px; background: #ffffff33; overflow: hidden; z-index: 2; }
+  .nc-screen-bar::after { content: ""; position: absolute; inset: 0; background: #00e5ff; transform-origin: left; transform: scaleX(0); animation: nc-bar 9s linear infinite; }
+  @keyframes nc-bar { to { transform: scaleX(1); } }
+  .nc-thumb { position: absolute; z-index: 6; width: 210px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid #00e5ff70; box-shadow: 0 18px 45px #000b, 0 0 30px #00e5ff22; }
+  .nc-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .nc-thumb-a { top: 250px; right: -150px; transform: translateZ(120px); }
+  .nc-thumb-b { bottom: -14px; left: -132px; transform: translateZ(150px); border-color: #ff2e977a; box-shadow: 0 18px 45px #000b, 0 0 30px #ff2e9722; }
+  @media (max-width: 650px) { .nc-thumb { width: 150px; } .nc-thumb-a { right: -44px; top: 250px; } .nc-thumb-b { left: -40px; bottom: -6px; } }
+  @media (prefers-reduced-motion: reduce) { .nc-screen-bar { display: none; } }
+</style>
+<script>
+  (function () {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.nc-screen video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  })();
+</script>

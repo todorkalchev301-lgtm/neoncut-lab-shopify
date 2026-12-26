@@ -1,0 +1,46 @@
+{%- assign items = section.blocks | where: 'type', 'item' -%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" aria-labelledby="NcInclTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <h2 class="nc-h2" id="NcInclTitle-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    {%- if items.size > 0 -%}
+      <ul class="nc-incl__grid" role="list">
+        {%- for b in items -%}
+          <li class="nc-incl__item" {{ b.shopify_attributes }}>
+            <h3 class="nc-h3">{{ b.settings.title | escape }}</h3>
+            <p>{{ b.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if section.settings.note != blank -%}
+      <div class="nc-howwe">
+        <p class="nc-howwe__label">{{ section.settings.note_label | escape }}</p>
+        <div class="nc-howwe__body">{{ section.settings.note }}</div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · What's included",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What you <em>get</em>" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "note_label", "label": "Note label", "default": "How we use AI" },
+    { "type": "richtext", "id": "note", "label": "Note", "default": "<p>AI is one of our tools. It drafts, cleans up and speeds up production. A person writes the idea, makes the edit and checks every frame before you see it.</p>" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Script and hook" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "We write the script from your brief." }
+    ] }
+  ],
+  "presets": [ { "name": "NC · What's included", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ]
+}
+{% endschema %}

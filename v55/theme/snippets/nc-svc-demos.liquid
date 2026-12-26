@@ -1,0 +1,108 @@
+{%- comment -%} Demo websites for one service or industry. s: key. Built by v55/pf55.py {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign ks = ''
+  case s
+    when 'launch'
+      assign ks = 'origin'
+      if bg
+        assign hd = "Целият ви бизнес на три ясни страници"
+      else
+        assign hd = "Your whole business on three clear pages"
+      endif
+    when 'business'
+      assign ks = 'torq,estora'
+      if bg
+        assign hd = "Два занаята, два сайта, които отговарят на въпросите"
+      else
+        assign hd = "Two trades, two websites that answer the questions"
+      endif
+    when 'premium'
+      assign ks = 'solvara,elorisse'
+      if bg
+        assign hd = "Две марки, които се разпознават и без лого"
+      else
+        assign hd = "Two brands you would recognise without a logo"
+      endif
+    when 'ecommerce'
+      assign ks = 'aurel'
+      if bg
+        assign hd = "Пазарувайте от първия поглед до потвърждението"
+      else
+        assign hd = "Shop here from the first look to the confirmation"
+      endif
+    when 'signature'
+      assign ks = 'vertex,torq'
+      if bg
+        assign hd = "Завъртете го и вижте как работи"
+      else
+        assign hd = "Turn it, open it, see how it works"
+      endif
+    when 'redesign'
+      assign ks = 'revive'
+      if bg
+        assign hd = "Една фирма, старият сайт и новият"
+      else
+        assign hd = "One company, the old website and the new one"
+      endif
+    when 'care'
+      assign ks = 'care'
+      if bg
+        assign hd = "Така изглежда един месец поддръжка"
+      else
+        assign hd = "This is what a month of care looks like"
+      endif
+    when 'editing'
+      assign ks = 'optimize'
+      if bg
+        assign hd = "Направете корекциите сами и вижте разликата"
+      else
+        assign hd = "Make the corrections yourself and see the difference"
+      endif
+    when 'custom'
+      assign ks = 'nexora'
+      if bg
+        assign hd = "Приложение, направено според работния ден"
+      else
+        assign hd = "An application made around the working day"
+      endif
+    when 'realestate'
+      assign ks = 'estora'
+      if bg
+        assign hd = "Вижте как купувачът намира правилния имот"
+      else
+        assign hd = "See how a buyer finds the right home"
+      endif
+    when 'stores'
+      assign ks = 'aurel'
+      if bg
+        assign hd = "Минете през цяла поръчка, без да плащате"
+      else
+        assign hd = "Go through a whole order without paying"
+      endif
+    when 'hotels'
+      assign ks = 'solvara'
+      if bg
+        assign hd = "Изберете дати и вижте пълната цена"
+      else
+        assign hd = "Choose dates and see the full price"
+      endif
+    when 'beauty'
+      assign ks = 'elorisse'
+      if bg
+        assign hd = "Запазете час с едно изречение"
+      else
+        assign hd = "Book an hour with one sentence"
+      endif
+  endcase
+  assign ks = ks | split: ','
+-%}
+{%- if ks.size > 0 -%}
+{{ 'nc-show.css' | asset_url | stylesheet_tag }}
+<section class="st nw nw-svc" aria-labelledby="NwSvcH"><div class="st-wrap"><div class="nw-head"><h2 class="st-h2" id="NwSvcH">{{ hd }}</h2><p class="st-lead">{% if ks.size == 1 %}{% if bg %}Работещ пример за измислена фирма. Всичко, което поръчате, запазите или изпратите в него, е симулирано.{% else %}A working example for a fictional business. Everything you order, book or send in it is simulated.{% endif %}{% else %}{% if bg %}Работещи примери за измислени фирми. Всичко, което поръчате, запазите или изпратите в тях, е симулирано.{% else %}Working examples for fictional businesses. Everything you order, book or send in them is simulated.{% endif %}{% endif %}</p></div>
+<div class="nw-rows">{%- for k in ks -%}{%- render "nc-demo", k: k, bg: bg, mode: "row", h: "h3", open: true -%}{%- endfor -%}</div>
+<p class="nw-more"><a class="st-btn st-btn--line" href="{% if bg %}/bg/pages/work{% else %}/pages/work{% endif %}">{% if bg %}Вижте проектите по услуга и бранш{% else %}See all projects by service and industry{% endif %}</a></p></div></section>
+{%- endif -%}

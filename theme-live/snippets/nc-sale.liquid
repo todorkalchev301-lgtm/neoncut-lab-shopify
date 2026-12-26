@@ -1,0 +1,35 @@
+{%- doc -%}
+  Christmas sale prices, from the shop metafield nc_sale.xmas: {"end": unix seconds, "max": 30, "pct": {"product-handle": percent}}.
+  The percentages must match the automatic discounts "Christmas sale: N% off" in Shopify admin, and "end" their end date.
+  After "end" it returns regular prices, so the theme goes back on its own.
+  @param {string} mode - pct (percent), amt (sale price in cents), money (sale price), price (regular price crossed out, then the sale price), tag, badge (text only), live (1 while the sale runs)
+  @param {string} [h] - product handle
+  @param {number} [amount] - regular price in cents
+{%- enddoc -%}
+{%- liquid
+  assign xs = shop.metafields.nc_sale.xmas.value
+  assign s_pct = 0
+  assign s_live = false
+  if xs != blank
+    assign s_now = 'now' | date: '%s' | plus: 0
+    assign s_end = xs['end'] | plus: 0
+    if s_now < s_end
+      assign s_live = true
+      if h != blank
+        assign s_pct = xs.pct[h] | plus: 0
+      endif
+    endif
+  endif
+  assign s_keep = 100 | minus: s_pct
+  assign s_amt = amount | times: s_keep | divided_by: 100
+-%}
+{%- case mode -%}
+  {%- when 'pct' -%}{{ s_pct }}
+  {%- when 'amt' -%}{{ s_amt }}
+  {%- when 'money' -%}{%- render 'nc-money', amount: s_amt -%}
+  {%- when 'price' -%}
+    {%- if s_pct > 0 and amount > 0 -%}<span class="nc-sp__was"><span class="nc-visually-hidden">{{ 'nc.sale.was' | t }} </span>{% render 'nc-money', amount: amount %}</span> <span class="nc-sp__now"><span class="nc-visually-hidden">{{ 'nc.sale.now' | t }} </span>{% render 'nc-money', amount: s_amt %}</span>{%- else -%}{%- render 'nc-money', amount: amount -%}{%- endif -%}
+  {%- when 'tag' -%}{%- if s_pct > 0 -%}<span class="nc-sp__tag">{{ 'nc.sale.tag' | t: pct: s_pct }}</span>{%- endif -%}
+  {%- when 'badge' -%}{%- if s_pct > 0 -%}{{ 'nc.sale.tag' | t: pct: s_pct }}{%- endif -%}
+  {%- when 'live' -%}{%- if s_live -%}1{%- endif -%}
+{%- endcase -%}

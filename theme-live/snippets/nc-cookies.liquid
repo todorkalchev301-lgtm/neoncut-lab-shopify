@@ -1,0 +1,42 @@
+{%- comment -%}
+  NEONCUT LAB — cookie banner. Shown until the visitor makes a choice; the choice is passed to Shopify's
+  Customer Privacy API by assets/nc-cookies.js. Any link to #cookie-settings opens it again.
+{%- endcomment -%}
+{%- unless request.design_mode -%}
+  {%- liquid
+    assign ck_root = routes.root_url
+    unless ck_root contains '/' and ck_root.size == 1
+      assign ck_root = ck_root | append: '/'
+    endunless
+    assign ck_url = ck_root | append: 'pages/cookie-policy'
+  -%}
+  <div class="nc-ck" role="region" aria-labelledby="NcCookiesTitle" data-nc-cookies hidden>
+    <p class="nc-ck__title" id="NcCookiesTitle">{{ 'nc.cookies.title' | t }}</p>
+    <p class="nc-ck__text">
+      {{ 'nc.cookies.text' | t }}
+      <a href="{{ ck_url }}">{{ 'nc.cookies.policy' | t }}</a>
+    </p>
+    <div class="nc-ck__prefs" id="NcCookiesPrefs" data-nc-ck-prefs hidden>
+      <div class="nc-ck__row">
+        <span class="nc-ck__row-text"><strong>{{ 'nc.cookies.necessary' | t }}</strong><small>{{ 'nc.cookies.necessary_text' | t }}</small></span>
+        <span class="nc-ck__always">{{ 'nc.cookies.always_on' | t }}</span>
+      </div>
+      {%- assign ck_kinds = 'preferences,analytics,marketing' | split: ',' -%}
+      {%- for kind in ck_kinds -%}
+        {%- assign k_label = 'nc.cookies.' | append: kind -%}
+        {%- assign k_text = 'nc.cookies.' | append: kind | append: '_text' -%}
+        <label class="nc-ck__row" for="NcCookies-{{ kind }}">
+          <span class="nc-ck__row-text"><strong>{{ k_label | t }}</strong><small>{{ k_text | t }}</small></span>
+          <input class="nc-ck__switch" type="checkbox" role="switch" id="NcCookies-{{ kind }}" name="{{ kind }}">
+        </label>
+      {%- endfor -%}
+    </div>
+    <div class="nc-ck__actions">
+      <button type="button" class="nc-ck__btn" data-nc-ck="reject">{{ 'nc.cookies.reject' | t }}</button>
+      <button type="button" class="nc-ck__btn nc-ck__btn--solid" data-nc-ck="accept">{{ 'nc.cookies.accept' | t }}</button>
+      <button type="button" class="nc-ck__btn nc-ck__btn--solid" data-nc-ck="save" hidden>{{ 'nc.cookies.save' | t }}</button>
+      <button type="button" class="nc-ck__more" data-nc-ck="choose" aria-expanded="false" aria-controls="NcCookiesPrefs">{{ 'nc.cookies.choose' | t }}</button>
+    </div>
+  </div>
+  <script src="{{ 'nc-cookies.js' | asset_url }}" defer></script>
+{%- endunless -%}

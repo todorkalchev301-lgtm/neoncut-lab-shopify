@@ -1,0 +1,138 @@
+{%- doc -%}
+  Short request form (free video idea, agency partner request). Sends a normal Shopify contact form.
+  Left: heading and what the visitor gets (point blocks). Right: the form.
+{%- enddoc -%}
+{{ 'nc-request.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+  assign privacy_url = pages['privacy-policy'].url | default: shop.privacy_policy.url
+  assign form_id = 'NcReq-' | append: section.id
+  assign uid = section.id
+  assign opts = section.settings.select_options | split: ','
+-%}
+<section class="nc nc-section nc-req color-{{ section.settings.color_scheme }}" id="{{ section.settings.anchor | default: 'request' | handleize }}" aria-labelledby="NcReqTitle-{{ uid }}">
+  <div class="nc-wrap nc-req__grid">
+    <div class="nc-req__side">
+      {%- if section.settings.label != blank -%}<p class="nc-label">{{ section.settings.label | escape }}</p>{%- endif -%}
+      <{{ hx }} class="nc-h2 nc-req__title" id="NcReqTitle-{{ uid }}">{{ section.settings.heading | escape }}</{{ hx }}>
+      {%- if section.settings.text != blank -%}<div class="nc-lead nc-req__lead">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ol class="nc-req__points" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="nc-req__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <div>
+                <h3 class="nc-req__pt-title" data-no-split>{{ block.settings.title | escape }}</h3>
+                {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}<p class="nc-label nc-req__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+    </div>
+
+    <div class="nc-req__card color-{{ section.settings.card_color_scheme }}">
+      {%- form 'contact', id: form_id, class: 'nc-req__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="nc-req__done" role="status" tabindex="-1" data-nc-req-done>
+            <span class="nc-req__mark" aria-hidden="true"></span>
+            <h3 class="nc-h3" data-no-split>{{ section.settings.success_title | escape }}</h3>
+            <p>{{ section.settings.success_text | escape }}</p>
+          </div>
+        {%- else -%}
+          {%- if section.settings.form_title != blank -%}<h3 class="nc-req__form-title" data-no-split>{{ section.settings.form_title | escape }}</h3>{%- endif -%}
+          {%- if form.errors -%}<div class="nc-req__errors" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Form]" value="{{ section.settings.form_name | escape }}">
+          <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+          <div class="nc-req__fields">
+            <div class="nc-req__two">
+              <div>
+                <label class="nc-field-label" for="NcReqName-{{ uid }}">{{ 'nc.planner.name' | t }}</label>
+                <input class="nc-field" id="NcReqName-{{ uid }}" type="text" name="contact[name]" autocomplete="name" required maxlength="80">
+              </div>
+              <div>
+                <label class="nc-field-label" for="NcReqEmail-{{ uid }}">{{ 'nc.planner.email' | t }}</label>
+                <input class="nc-field" id="NcReqEmail-{{ uid }}" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" autocapitalize="off">
+              </div>
+            </div>
+            {%- if section.settings.company_label != blank -%}
+              <div>
+                <label class="nc-field-label" for="NcReqCompany-{{ uid }}">{{ section.settings.company_label | escape }}</label>
+                <input class="nc-field" id="NcReqCompany-{{ uid }}" type="text" name="contact[Company]" autocomplete="organization" maxlength="120">
+              </div>
+            {%- endif -%}
+            {%- if section.settings.show_website -%}
+              <div>
+                <label class="nc-field-label" for="NcReqSite-{{ uid }}">{{ 'nc.planner.website' | t }}</label>
+                <input class="nc-field" id="NcReqSite-{{ uid }}" type="text" name="contact[Website]" autocomplete="url" spellcheck="false" autocapitalize="off" maxlength="200">
+              </div>
+            {%- endif -%}
+            {%- if section.settings.select_label != blank and opts.size > 0 -%}
+              <div>
+                <label class="nc-field-label" for="NcReqSel-{{ uid }}">{{ section.settings.select_label | escape }}</label>
+                <select class="nc-field nc-req__select" id="NcReqSel-{{ uid }}" name="contact[{{ section.settings.select_label | escape }}]">
+                  {%- for o in opts -%}<option>{{ o | strip | escape }}</option>{%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            <div>
+              <label class="nc-field-label" for="NcReqBody-{{ uid }}">{{ section.settings.body_label | escape }}</label>
+              <textarea class="nc-field" id="NcReqBody-{{ uid }}" name="contact[body]" rows="4" required maxlength="2000" placeholder="{{ section.settings.body_placeholder | escape }}"></textarea>
+            </div>
+          </div>
+          <label class="nc-req__consent">
+            <input type="checkbox" name="contact[Consent]" value="Agreed to the privacy policy" required>
+            <span>{{ 'nc.planner.consent_html' | t: url: privacy_url }}</span>
+          </label>
+          <button type="submit" class="nc-btn nc-btn--primary nc-btn--block nc-req__submit">{{ section.settings.submit_label | escape }} <span aria-hidden="true">→</span></button>
+          <p class="nc-req__reply">{{ 'nc.planner.reply_time' | t }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var d = document.querySelector('#{{ form_id }} [data-nc-req-done]');
+    if (d) { d.scrollIntoView({ block: 'center' }); d.focus({ preventScroll: true }); }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "NC · Request form",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Form card color scheme", "default": "scheme-3" },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "request" },
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get a free video idea" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "note", "label": "Note under the list" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_name", "label": "Form name in the email", "default": "Free video idea" },
+    { "type": "text", "id": "form_title", "label": "Form title", "default": "Your request" },
+    { "type": "text", "id": "company_label", "label": "Company field label", "info": "Leave empty to hide the field" },
+    { "type": "checkbox", "id": "show_website", "label": "Ask for a website or profile", "default": true },
+    { "type": "text", "id": "select_label", "label": "Choice field label", "info": "Leave empty to hide the field" },
+    { "type": "text", "id": "select_options", "label": "Choices", "info": "Separated by commas" },
+    { "type": "text", "id": "body_label", "label": "Message label", "default": "What do you sell, and who buys it?" },
+    { "type": "text", "id": "body_placeholder", "label": "Message placeholder" },
+    { "type": "text", "id": "submit_label", "label": "Button", "default": "Send" },
+    { "type": "text", "id": "success_title", "label": "Thank-you title", "default": "Thanks, we have your request." },
+    { "type": "text", "id": "success_text", "label": "Thank-you text", "default": "We reply by email within one working day." }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Request form" } ]
+}
+{% endschema %}

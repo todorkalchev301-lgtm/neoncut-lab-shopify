@@ -1,0 +1,267 @@
+{%- comment -%} NEONCUT LAB bundles (18.12.2026). One section for the landing page (handle "bundles") and the six bundle pages (handle "<key>-bundle"). Prices and savings are calculated from snippets/nc-bundle-data. {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  assign xmas = false
+  if today <= 20251231
+    assign xmas = true
+  endif
+  capture bdata
+    render 'nc-bundle-data'
+  endcapture
+  assign rows = bdata | strip | split: '#'
+  if bg
+    assign NM = 'Дигитален старт|Бизнес развитие|Премиум бранд|Развитие на онлайн магазин|Интерактивно 3D изживяване|Обновяване и развитие' | split: '|'
+    assign WN = 'Стартов сайт|Фирмен сайт|Премиум сайт|Онлайн магазин|Интерактивен 3D сайт|Редизайн на сайт' | split: '|'
+    assign CN = 'Основна поддръжка|Бизнес поддръжка|Премиум поддръжка и развитие' | split: '|'
+    assign HR = '30 минути|2 часа|4 часа' | split: '|'
+    assign WHO = 'За нов бизнес, който има нужда от ясен първи сайт и от екип, който да се грижи за него.|За утвърден бизнес, който иска повече запитвания и сайт, който е в крак с услугите му.|За марка, която иска да се открои, да разкаже повече и да носи повече запитвания всеки месец.|За бизнес, който продава продукти с Shopify и иска магазинът да се поддържа от първия ден.|За марка, която иска сайт, който хората запомнят и споделят, и с развитие след пускането.|За бизнес с остарял или бавен сайт, изработен от нас или от друга агенция.' | split: '|'
+    assign PB = 'Още нямате сайт или имате само профил в социалните мрежи~Нямате време да се занимавате с обновявания и поправки~След пускането се трупат малки промени|Сегашният ви сайт не носи запитвания~Цени, услуги и новини се променят често~След пускането никой не следи скоростта и техническото SEO|Конкурентите изглеждат еднакво и клиентите избират по цена~Сложната оферта има нужда от по-добра структура и текстове~Имате посетители, но твърде малко от тях се свързват с вас|Продавате само през социалните мрежи или платформи за обяви~Продуктовите страници и плащането имат нужда от постоянна грижа, за да продават~Никой не анализира защо посетителите си тръгват, без да купят|Стандартен шаблон не показва с какво се отличавате~Интерактивното 3D има нужда от редовни проверки, за да остане бързо на всеки телефон~Трябва да знаете кои секции носят запитвания|Сайтът ви изглежда остарял и зарежда бавно~Вече не представя добре дейността ви~Предишният изпълнител вече не е на разположение' | split: '|'
+    assign WL = 'До 3 стандартни страници~Визуален дизайн по мярка~Оформление за телефон, таблет и компютър~Форма за контакт, бутон за обаждане и карта~Основно SEO~1 кръг корекции|До 8 стандартни страници~Дизайн около вашата марка~Галерия и блог~Съдържание, което редактирате сами~Техническо SEO и структурирани данни~Настройка на Google Analytics и Search Console~2 кръга корекции~Предаване и обучение|До 15 стандартни страници~Всичко от Фирмен сайт~По-сложен дизайн и анимации~Два езика с ваши преводи~Разширено техническо SEO~3 кръга корекции|Дизайн на Shopify магазин~До 20 стандартни продукта и 5 информационни страници~Категории, филтри и количка~Настройка на плащания и доставка~Анализи и Google Merchant Center~Обучение и предаване|Интерактивен сайт по мярка~До 5 стандартни страници~Уговорени 3D елементи и анимации~Оптимизация за всеки екран~Опростен вариант за по-стари телефони~Сложните функции се оценяват отделно|Оценка на сегашния ви сайт и проверка на съвместимостта~До 5 стандартни страници на същата платформа~Използваме съдържанието ви~Подобрена адаптивност за всички екрани~Структура, насочена към запитвания~SEO миграция със съответствие на адресите и пренасочвания, където е приложимо~Резервни копия и план за връщане назад' | split: '|'
+    assign CL = 'Наблюдение на сайта~Управлявани обновления на платформа и плъгини~Резервни копия, където е технически възможно~Проверка за неработещи линкове и грешки~До 30 минути редакции на месец|Всичко от Основна поддръжка~До 2 часа редакции на месец общо~Наблюдение на скоростта и уговорена оптимизация~Технически SEO проверки~Месечен отчет за поддръжката~Приоритетна обработка на заявките|Всичко от Бизнес поддръжка~До 4 часа редакции на месец общо~Оптимизация на конверсиите в уговорения обхват~Анализ на поведението на потребителите, когато са налични данни от анализи~Технически SEO подобрения~Месечни препоръки за растеж' | split: '|'
+    assign TS = 'Не търсите отделно фирма за поддръжка~До 30 минути редакции на месец, които извършваме вместо вас~Проверяваме за неработещи линкове и грешки вместо вас|Не търсите отделно фирма за поддръжка~До 2 часа редакции на месец, които извършваме вместо вас~Месечен отчет за поддръжката, вместо сами да проверявате сайта|Не търсите отделно фирма за поддръжка~До 4 часа редакции на месец, които извършваме вместо вас~Месечни препоръки за растеж, за да знаете какво да подобрите' | split: '|'
+    assign SC = 'Стартов сайт: до 3 стандартни страници и 1 кръг корекции.|Фирмен сайт: до 8 стандартни страници и 2 кръга корекции.|Премиум сайт: до 15 стандартни страници и 3 кръга корекции. Писането на текстове и преводът не са включени.|Онлайн магазин: началната цена покрива до 20 стандартни продукта, 5 информационни страници и изброената настройка на магазина. Още продукти, сложни интеграции и по-голям магазин получават писмена оферта.|Интерактивен 3D сайт: началната цена покрива до 5 стандартни страници и 3D елементите, уговорени след технически преглед. Сложните функции се оценяват според сложността им.|Редизайн на сайт: началната цена важи за съществуващ сайт до 5 стандартни страници на същата платформа. По-големи сайтове, онлайн магазини и смяна на платформа получават фиксирана писмена оферта.' | split: '|'
+    assign FQ = 'Наистина ли концепцията е безплатна?~Да. Концепцията на личен линк е безплатна и не ви задължава с нищо. Безплатна е само концепцията: сайтът и месеците поддръжка се плащат по цената във фиксираната писмена оферта.|Как се изчислява икономията?~Събираме редовната цена на пакета за сайт и три месеца от плана за поддръжка и изваждаме пакетната цена. Числата се изчисляват от актуалните цени на страницата с цени.|Това абонамент ли е?~Не. Нищо не се подновява и не се таксува автоматично. След трите месеца решавате дали да продължите, а всеки следващ месец се плаща предварително.|Начислява ли се ДДС?~Не. Не сме регистрирани по ДДС, затова цената в офертата е цената, която плащате.'
+    assign FQX = 'Какво става с цените след 31 декември?~Коледните цени на пакетните решения важат за проекти, потвърдени до 31 декември 2026 г., 23:59 ч. българско време. От 1 януари важат стандартните цени на пакетите. Икономията е сметната спрямо коледните цени на услугите поотделно и нищо не е броено два пъти.'
+    assign FQR = 'Поемате ли сайт, изработен от друга агенция?~Да, ако е технически съвместим. Преди офертата проверяваме достъпа, платформата и хостинга.'
+    assign STP = 'Заявете безплатната концепция с избраното пакетно решение.|Получавате фиксирана писмена оферта с пакетната цена и обхвата.|Предаваме сайта, а поддръжката започва в деня на пускането.' | split: '|'
+    assign t_cat = 'Пакетни решения'
+    assign t_one = 'Пакетно решение'
+    assign t_cta = 'Заявете безплатна концепция'
+    assign t_ask = 'Попитайте за това пакетно решение'
+    assign t_view = 'Вижте пакетното решение'
+    assign t_sep = 'Поотделно'
+    assign t_sep1 = 'Поотделно от 1 януари'
+    assign t_save = 'Спестявате'
+    assign t_sepx = 'Поотделно до 31 декември'
+    assign t_jan = 'от 1 януари'
+    assign t_from = 'от'
+    assign t_mo = '3 месеца'
+    assign t_all = 'Всички пакетни решения'
+else
+    assign NM = 'Digital Start Bundle|Business Growth Bundle|Premium Brand Bundle|E-commerce Growth Bundle|Signature Experience Bundle|Website Revival Bundle' | split: '|'
+    assign WN = 'Launch website|Business website|Premium website|E-commerce website|Signature 3D website|Website redesign' | split: '|'
+    assign CN = 'Essential Care|Business Care|Premium Growth' | split: '|'
+    assign HR = '30 minutes|2 hours|4 hours' | split: '|'
+    assign WHO = 'For a new business that needs a clear first website and someone to look after it.|For an established business that wants more enquiries and a site that keeps up with its offer.|For a brand that needs to stand out, explain more and bring more enquiries every month.|For a business that sells products with Shopify and wants the store looked after from day one.|For a brand that wants a website people remember and share, with growth work after launch.|For a business with a dated or slow website, built by us or by another agency.' | split: '|'
+    assign PB = 'You have no website yet, or only a social media profile~You have no time to learn updates and fixes~Small changes pile up after launch|Your current site does not bring enquiries~Prices, services and news change often~Nobody checks speed and technical SEO after launch|Competitors look alike and price decides~A complex offer needs better structure and copy~Visitors arrive but too few get in touch|You sell only through social media or marketplaces~Product pages and checkout need steady work to sell~Nobody looks at why visitors leave without buying|A standard template does not show what makes you different~Interactive 3D needs regular checks to stay fast on every phone~You need to know which sections bring enquiries|Your site looks dated and loads slowly~It no longer explains what you do~The previous developer is no longer available' | split: '|'
+    assign WL = 'Up to 3 standard pages~Custom visual design~Layout for phones, tablets and computers~Contact form, click-to-call and map~Basic SEO~1 round of changes|Up to 8 standard pages~Design built around your brand~Gallery and blog~Content you can edit yourself~Technical SEO and structured data~Analytics and Search Console setup~2 rounds of changes~Handover and training|Up to 15 standard pages~Everything in Business~Advanced design and animation~Two languages, your translations~Advanced technical SEO~3 rounds of changes|Shopify store design~Up to 20 standard products and 5 content pages~Categories, filters and cart~Payment and shipping setup~Analytics and Google Merchant Center setup~Training and handover|Custom interactive website~Up to 5 standard pages~Agreed 3D elements and animation~Optimised for every screen~Simple fallback for older phones~Advanced features quoted by complexity|Review of your current site and a compatibility check~Up to 5 standard pages on the same platform~Your existing content reused~Better layout on every screen~Structure built around enquiries~SEO migration with URL mapping and redirects where needed~Backups and a rollback plan' | split: '|'
+    assign CL = 'Website monitoring~Supported platform and plugin updates~Backups where technically supported~Broken link and error checks~Up to 30 minutes of edits a month|Everything in Essential Care~Up to 2 hours of edits a month in total~Performance monitoring and agreed optimisation~Technical SEO checks~Monthly maintenance report~Priority handling of requests|Everything in Business Care~Up to 4 hours of edits a month in total~Conversion optimisation within the agreed scope~User behaviour analysis where analytics are available~Technical SEO improvements~Monthly growth recommendations' | split: '|'
+    assign TS = 'No separate search for a maintenance provider~Up to 30 minutes of edits a month done for you~Broken links and errors checked for you|No separate search for a maintenance provider~Up to 2 hours of edits a month done for you~A monthly maintenance report instead of checking the site yourself|No separate search for a maintenance provider~Up to 4 hours of edits a month done for you~Monthly growth recommendations, so you know what to improve next' | split: '|'
+    assign SC = 'Launch website: up to 3 standard pages and 1 round of changes.|Business website: up to 8 standard pages and 2 rounds of changes.|Premium website: up to 15 standard pages and 3 rounds of changes. Copywriting and translation are not included.|E-commerce website: the starting price covers up to 20 standard products, 5 content pages and the store setup listed above. More products, complex integrations and a larger store are quoted in writing.|Signature 3D website: the starting price covers up to 5 standard pages and the 3D elements agreed after a technical review. Advanced features are quoted by complexity.|Website redesign: the starting price covers an existing site of up to 5 standard pages on the same platform. Larger sites, online stores and platform moves get a fixed written quote.' | split: '|'
+    assign FQ = 'Is the personalised concept really free?~Yes. The concept on a private link is free and does not commit you to anything. Only the concept is free: the website and the care months are paid, at the price in your fixed written quote.|How is the saving calculated?~We add the regular price of the website package and three months of the care plan, then subtract the bundle price. The figures are calculated from the current prices on our pricing page.|Is this a subscription?~No. Nothing renews or is charged automatically. After the three months you decide whether to continue, and each further month is paid in advance.|Is VAT added?~No. We are not registered for VAT, so the price in the quote is the price you pay.'
+    assign FQX = 'What happens to the prices after 31 December?~Christmas bundle prices apply to projects confirmed by 31 December 2026, 23:59 Sofia time. Standard bundle prices apply from 1 January. The saving is calculated against the Christmas prices of the services booked separately, and nothing is counted twice.'
+    assign FQR = 'Can you take on a site built by another agency?~Yes, subject to technical compatibility. We check access, the platform and hosting before the quote.'
+    assign STP = 'Request your free concept with this bundle selected.|Get a fixed written quote with the bundle price and scope.|We deliver your site, and care starts on launch day.' | split: '|'
+    assign t_cat = 'Bundles'
+    assign t_one = 'Bundle'
+    assign t_cta = 'Get My Free Website Preview'
+    assign t_ask = 'Ask about this bundle'
+    assign t_view = 'View bundle'
+    assign t_sep = 'Separately'
+    assign t_sep1 = 'Separately from 1 January'
+    assign t_save = 'You save'
+    assign t_sepx = 'Separately until 31 December'
+    assign t_jan = 'from 1 January'
+    assign t_from = 'from'
+    assign t_mo = '3 months'
+    assign t_all = 'All bundles'
+  endif
+  assign cur = -1
+  for row in rows
+    assign f = row | split: '~'
+    assign hh = f[0] | append: '-bundle'
+    if page.handle == hh
+      assign cur = forloop.index0
+    endif
+  endfor
+-%}
+{%- capture ok -%}<svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture arr -%}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<div class="st nc-bd">
+  <div class="st-wrap">
+{%- if cur < 0 -%}
+    <header class="st-pagehead">
+      <p class="st-eyebrow">{{ t_cat }}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Сайт и три месеца поддръжка в едно пакетно решение.{% else %}Your website and three months of care in one bundle.{% endif %}</h1>
+      <p class="st-lead">{% if bg %}Шест пакетни решения, които съчетават пакет за сайт с три месеца месечна поддръжка. Една писмена оферта, ясна икономия спрямо отделните цени и първо безплатна персонализирана концепция.{% else %}Six bundles that pair a website package with three months of monthly care. One written quote, a clear saving against separate prices, and a free personalised concept first.{% endif %}</p>
+      <div class="nc-bd__acts"><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview">{{ t_cta }}</a><a class="st-btn st-btn--line" href="#NcBdGrid">{% if bg %}Сравнете пакетните решения{% else %}Compare bundles{% endif %}</a></div>
+    </header>
+    {%- if xmas -%}<div class="st-xmas" role="note"><p><strong>{% if bg %}Коледни цени до 31 декември.{% else %}Christmas prices until 31 December.{% endif %}</strong> {% if bg %}До 23:59 ч. българско време пакетните решения са на коледни цени и излизат по-изгодно от отделната поръчка на същите услуги. От 1 януари важат стандартните цени.{% else %}Until 23:59 Sofia time the bundles have Christmas prices and cost less than booking the same services separately. Standard prices apply from 1 January.{% endif %}</p></div>{%- endif -%}
+    <div class="nc-bd__grid" id="NcBdGrid">
+    {%- for row in rows -%}
+      {%- liquid
+        assign f = row | split: '~'
+        assign i = forloop.index0
+        assign bp = f[1] | plus: 0
+        assign wr = f[3] | plus: 0
+        assign wx = f[4] | plus: 0
+        assign c3 = f[5] | times: 3
+        assign ti = f[8] | minus: 1
+        assign sep = wr | plus: c3
+        assign save = sep | minus: bp
+        assign sepx = wx | plus: c3
+        if xmas and wx > 0
+          assign save = sepx | minus: bp
+          assign sep = sepx
+        endif
+        assign later = false
+        if xmas and wx > 0 and sepx < bp
+          assign later = true
+        endif
+        assign hh = f[0] | append: '-bundle'
+      -%}
+      <article class="st-pkg nc-bd__card" id="{{ f[0] }}" data-nc-bd="{{ f[0] }}" data-price="{{ bp }}" data-sep="{{ sep }}" data-save="{{ save }}">
+        <p class="nc-bd__mix">{{ WN[i] }} + {{ t_mo }} {{ CN[ti] }}</p>
+        <h2 class="st-h3"><a class="nc-bd__a" href="{{ R }}/pages/{{ hh }}">{{ NM[i] }}</a></h2>
+        <p class="st-pkg__who">{{ WHO[i] }}</p>
+        <p class="st-pr st-pr--big nc-bd__pr"><span class="st-pr__n">{% if f[2] == '1' %}<span class="st-pr__from">{{ t_from }}</span>{% endif %}{% render 'nc-eur', n: bp, bg: bg %}</span><span class="st-pr__note">{% if later %}{{ t_sepx }}: {% if f[2] == '1' %}{{ t_from }} {% endif %}{% render 'nc-eur', n: sepx, bg: bg %}. {{ t_sep1 }}: {% if f[2] == '1' %}{{ t_from }} {% endif %}{% render 'nc-eur', n: sep, bg: bg %}{% else %}{{ t_sep }}: {% if f[2] == '1' %}{{ t_from }} {% endif %}{% render 'nc-eur', n: sep, bg: bg %}{% endif %}</span></p>
+        {%- if save > 0 and later == false -%}<p class="nc-bd__save">{{ t_save }} {% render 'nc-eur', n: save, bg: bg %}{% if later %} {{ t_jan }}{% endif %}</p>{%- endif -%}
+        <div class="st-pkg__cta"><a class="st-btn st-btn--ink st-btn--block" href="{{ R }}/pages/{{ hh }}">{{ t_view }}</a><a class="st-pkg__more" href="{{ R }}/pages/website-preview?bundle={{ f[0] }}">{{ t_cta }}</a></div>
+      </article>
+    {%- endfor -%}
+    </div>
+    <p class="st-fine nc-bd__fine">{% if bg %}Цените са в евро. Не сме регистрирани по ДДС, затова не се начислява ДДС. Домейна, плана в Shopify и приложенията плащате директно, без надценка от нас.{% else %}Prices in euro. We are not registered for VAT, so no VAT is added. Your domain, Shopify plan and apps are paid directly by you, with no markup from us.{% endif %}</p>
+    <section class="nc-bd__sec nc-bd__two" aria-labelledby="NcBdHow">
+      <div><p class="st-eyebrow">{% if bg %}Как работи{% else %}How it works{% endif %}</p><h2 class="st-h2" id="NcBdHow">{% if bg %}Три стъпки до пускането.{% else %}Three steps to launch.{% endif %}</h2>
+        <ol class="nc-bd__steps" role="list">{%- for s in STP -%}<li><span class="nc-bd__n">{{ forloop.index }}</span><span>{{ s }}</span></li>{%- endfor -%}</ol></div>
+      <div class="st-rec nc-bd__after"><p class="st-eyebrow">{% if bg %}След трите месеца{% else %}After the three months{% endif %}</p><p>{% if bg %}След изтичане на включения тримесечен период можете да продължите поддръжката по избрания месечен план. Няма автоматично подновяване. Месечните цени са: Основна поддръжка 49&nbsp;€, Бизнес поддръжка 99&nbsp;€ и Премиум поддръжка и развитие 199&nbsp;€, с плащане предварително за всеки месец.{% else %}When the three months end, care stops unless you choose to continue at the plan's monthly rate: Essential Care €49, Business Care €99, Premium Growth €199. Paid in advance, one month at a time. Nothing renews or is charged automatically.{% endif %}</p><a class="st-link" href="{{ R }}/pages/website-maintenance">{% if bg %}Вижте плановете за поддръжка{% else %}See the care plans{% endif %}{{ arr }}</a></div>
+    </section>
+    {%- assign faq = FQ -%}{%- if xmas -%}{%- assign faq = faq | append: '|' | append: FQX -%}{%- endif -%}{%- assign faq = faq | append: '|' | append: FQR -%}
+{%- else -%}
+    {%- liquid
+      assign f = rows[cur] | split: '~'
+      assign i = cur
+      assign bp = f[1] | plus: 0
+      assign wr = f[3] | plus: 0
+      assign wx = f[4] | plus: 0
+      assign cm = f[5] | plus: 0
+      assign c3 = cm | times: 3
+      assign ti = f[8] | minus: 1
+      assign sep = wr | plus: c3
+      assign save = sep | minus: bp
+      assign sepx = wx | plus: c3
+      if xmas and wx > 0
+        assign save = sepx | minus: bp
+        assign sep = sepx
+      endif
+      assign xm_on = false
+      if xmas and wx > 0
+        assign xm_on = true
+      endif
+      assign later = false
+      if xm_on and sepx < bp
+        assign later = true
+      endif
+      assign fr = false
+      if f[2] == '1'
+        assign fr = true
+      endif
+      assign faq = FQ
+      if xm_on
+        assign faq = faq | append: '|' | append: FQX
+      endif
+      if f[0] == 'website-revival'
+        assign faq = faq | append: '|' | append: FQR
+      endif
+    -%}
+    <nav class="nc-bd__crumb" aria-label="{% if bg %}Навигация{% else %}Breadcrumb{% endif %}"><a href="{{ R }}/pages/bundles">{{ t_all }}</a></nav>
+    <div class="nc-bd__hero">
+      <header>
+        <p class="st-eyebrow">{{ t_one }}</p>
+        <h1 class="st-h1 st-h1--page">{{ NM[i] }}</h1>
+        <p class="nc-bd__mix nc-bd__mix--lg">{{ WN[i] }} + {{ t_mo }} {{ CN[ti] }}</p>
+        <p class="st-lead">{{ WHO[i] }}</p>
+      </header>
+      <aside class="st-pkg nc-bd__price" aria-labelledby="NcBdPr" data-nc-bd="{{ f[0] }}" data-price="{{ bp }}" data-sep="{{ sep }}" data-save="{{ save }}">
+        <p class="st-eyebrow" id="NcBdPr">{% if bg %}Пакетна цена{% else %}Bundle price{% endif %}</p>
+        <p class="st-pr st-pr--big"><span class="st-pr__n">{% if fr %}<span class="st-pr__from">{{ t_from }}</span>{% endif %}{% render 'nc-eur', n: bp, bg: bg %}</span></p>
+        <p class="nc-bd__dlh">{% if later %}{{ t_sep1 }}{% else %}{% if bg %}Същите услуги поотделно{% else %}The same services separately{% endif %}{% endif %}</p>
+        <dl class="nc-bd__dl">
+          <div><dt>{{ WN[i] }}</dt><dd>{% if fr %}{{ t_from }} {% endif %}{% if xmas and wx > 0 %}{% render 'nc-eur', n: wx, bg: bg %}{% else %}{% render 'nc-eur', n: wr, bg: bg %}{% endif %}</dd></div>
+          <div><dt>{{ CN[ti] }}, 3 × {% render 'nc-eur', n: cm, bg: bg %}</dt><dd>{% render 'nc-eur', n: c3, bg: bg %}</dd></div>
+          <div class="nc-bd__tot"><dt>{{ t_sep }}</dt><dd>{% if fr %}{{ t_from }} {% endif %}{% render 'nc-eur', n: sep, bg: bg %}</dd></div>
+          <div class="nc-bd__tot"><dt>{% if bg %}Пакетно решение{% else %}Bundle{% endif %}</dt><dd>{% if fr %}{{ t_from }} {% endif %}{% render 'nc-eur', n: bp, bg: bg %}</dd></div>
+          {%- if save > 0 and later == false -%}<div class="nc-bd__win"><dt>{{ t_save }}{% if later %} {{ t_jan }}{% endif %}</dt><dd>{% render 'nc-eur', n: save, bg: bg %}</dd></div>{%- endif -%}
+        </dl>
+        {%- if xm_on -%}
+        <p class="nc-bd__note">{% if bg %}До 31 декември услугата „{{ WN[i] }}“ се предлага на коледна цена {% if fr %}от {% endif %}{% render 'nc-eur', n: wx, bg: bg %}. Заедно с три месеца поддръжка, заплатени отделно, общата сума е {% if fr %}от {% endif %}{% render 'nc-eur', n: sepx, bg: bg %}{% if later %}, тоест по-малко от пакетното решение. Пакетната цена и икономията важат за проекти, потвърдени от 1 януари нататък.{% else %}.{% endif %}{% else %}Until 31 December the {{ WN[i] }} has a Christmas price of {% if fr %}from {% endif %}{% render 'nc-eur', n: wx, bg: bg %}. Booked separately with three months of care, that is {% if fr %}from {% endif %}{% render 'nc-eur', n: sepx, bg: bg %}{% if later %}, less than the bundle. The bundle price and saving apply to projects confirmed from 1 January.{% else %}.{% endif %}{% endif %}</p>
+        {%- endif -%}
+        {%- if fr -%}<p class="nc-bd__note">{% if bg %}Началните цени са за базовия обхват. По-голям проект получава фиксирана писмена оферта преди началото на работата.{% else %}Starting prices cover the base scope. A larger project gets a fixed written quote before any work starts.{% endif %}</p>{%- endif -%}
+        <div class="st-pkg__cta"><a class="st-btn st-btn--red st-btn--block" href="{{ R }}/pages/website-preview?bundle={{ f[0] }}">{{ t_cta }}</a><a class="st-link st-link--sm" href="{{ R }}/pages/contact?topic={{ f[7] }}&amp;bundle={{ f[0] }}">{{ t_ask }}{{ arr }}</a></div>
+      </aside>
+    </div>
+    <section class="nc-bd__sec nc-bd__two" aria-labelledby="NcBdProb">
+      <div><p class="st-eyebrow">{% if bg %}Какво решава{% else %}Problems it solves{% endif %}</p><h2 class="st-h2" id="NcBdProb">{% if bg %}Кога е подходящо.{% else %}When it fits.{% endif %}</h2></div>
+      <ul class="st-list nc-bd__big" role="list">{%- assign L = PB[i] | split: '~' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul>
+    </section>
+    <section class="nc-bd__sec" aria-labelledby="NcBdInc">
+      <p class="st-eyebrow">{% if bg %}Какво включва{% else %}What is included{% endif %}</p><h2 class="st-h2" id="NcBdInc">{% if bg %}Сайтът и поддръжката, ясно описани.{% else %}The website and the care, spelled out.{% endif %}</h2>
+      <div class="nc-bd__inc">
+        <div class="st-pkg"><h3 class="st-h3">{{ WN[i] }}</h3><p class="nc-bd__sub">{% if bg %}Изработка на сайта{% else %}Website development{% endif %}</p><ul class="st-list" role="list">{%- assign L = WL[i] | split: '~' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul><a class="st-pkg__more" href="{{ R }}/pages/{{ f[6] }}">{% if bg %}Повече за услугата „{{ WN[i] }}“{% else %}More about the {{ WN[i] }}{% endif %}</a></div>
+        <div class="st-pkg"><h3 class="st-h3">{{ CN[ti] }}, {{ t_mo }}</h3><p class="nc-bd__sub">{% if bg %}Поддръжка и оптимизация{% else %}Maintenance and optimisation{% endif %}</p><ul class="st-list" role="list">{%- assign L = CL[ti] | split: '~' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul><a class="st-pkg__more" href="{{ R }}/pages/website-maintenance">{% if bg %}Повече за поддръжката{% else %}More about care{% endif %}</a></div>
+      </div>
+    </section>
+    <section class="nc-bd__sec nc-bd__two" aria-labelledby="NcBdAdd">
+      <div><p class="st-eyebrow">{% if bg %}Какво добавя пакетът{% else %}What the bundle adds{% endif %}</p><h2 class="st-h2" id="NcBdAdd">{% if bg %}Нищо от списъка по-горе не се брои два пъти.{% else %}Nothing listed above is counted twice.{% endif %}</h2></div>
+      <div>
+        <ul class="st-list nc-bd__big" role="list">
+          <li>{{ ok }}<span>{% if bg %}Поддръжката започва в деня на пускането: наблюдението, обновяванията и проверките започват веднага.{% else %}Care starts on launch day: monitoring, updates and checks begin straight away.{% endif %}</span></li>
+          <li>{{ ok }}<span>{% if bg %}Сайтът се поддържа от екипа, който го е изработил, така че нищо не се губи при предаване.{% else %}The same team that works on your site looks after it, so nothing gets lost in a handover.{% endif %}</span></li>
+          <li>{{ ok }}<span>{% if bg %}Една писмена оферта и едно споразумение за изработката и първите три месеца.{% else %}One written quote and one agreement for the build and the first three months.{% endif %}</span></li>
+          {%- if save > 0 and later == false -%}<li>{{ ok }}<span>{% if bg %}Спестявате {% render 'nc-eur', n: save, bg: bg %} спрямо същите услуги, поръчани поотделно{% if later %}, за проекти, потвърдени от 1 януари{% endif %}.{% else %}You save {% render 'nc-eur', n: save, bg: bg %} compared with booking the same services separately{% if later %}, for projects confirmed from 1 January{% endif %}.{% endif %}</span></li>{%- endif -%}
+        </ul>
+        <h3 class="st-h3 nc-bd__h3">{% if bg %}Време, което спестявате{% else %}Time you save{% endif %}</h3>
+        <ul class="st-list" role="list">{%- assign L = TS[ti] | split: '~' -%}{%- for x in L -%}<li>{{ ok }}<span>{{ x }}</span></li>{%- endfor -%}</ul>
+      </div>
+    </section>
+    <section class="nc-bd__sec nc-bd__two" aria-labelledby="NcBdScope">
+      <div><p class="st-eyebrow">{% if bg %}Обхват и изключения{% else %}Scope and exclusions{% endif %}</p><h2 class="st-h2" id="NcBdScope">{% if bg %}Какво не е включено.{% else %}What is not included.{% endif %}</h2></div>
+      <ul class="st-svcp__l nc-bd__lim" role="list">
+        <li>{{ SC[i] }}</li>
+        <li>{% if bg %}Поддръжка: три месеца от деня на пускането, с до {{ HR[ti] }} редакции на месец.{% else %}Care: three months from launch day, with up to {{ HR[ti] }} of edits a month.{% endif %}</li>
+        <li>{% if bg %}Промени след включените кръгове или месечното време за редакции се таксуват като допълнителни промени по сайта.{% else %}Changes after the included rounds or the monthly edit time are priced as extra website changes.{% endif %}</li>
+        <li>{% if bg %}Всичко, което не е изброено, се договаря с отделна оферта преди началото на работата.{% else %}Anything not listed is quoted separately before work starts.{% endif %}</li>
+        <li>{% if bg %}Домейна, плана в Shopify, приложенията и лицензите за плъгини плащате директно, без надценка от нас.{% else %}Domain, Shopify plan, apps and plugin licences are paid by you directly, with no markup from us.{% endif %}</li>
+        <li>{% if bg %}Не обещаваме позиции в Google, трафик или продажби.{% else %}We do not promise rankings, traffic or sales figures.{% endif %}</li>
+      </ul>
+    </section>
+    {%- if f[0] == 'website-revival' -%}
+    <section class="nc-bd__sec st-rec nc-bd__ext" aria-labelledby="NcBdExt">
+      <div><p class="st-eyebrow">{% if bg %}Сайт от друга агенция{% else %}Built by another agency{% endif %}</p><h2 class="st-h3" id="NcBdExt">{% if bg %}Подходящо и за сайтове, които не сме изработвали ние.{% else %}It works for sites we did not build, too.{% endif %}</h2></div>
+      <p>{% if bg %}Правим редизайн и поддръжка на Shopify, WordPress и сайтове по поръчка. Преди офертата проверяваме достъпа, платформата и хостинга. Ако нещо не може да бъде преработено или поддържано безопасно, писмената оферта го казва преди началото на работата.{% else %}We redesign and look after Shopify, WordPress and custom sites. Before the quote we check access, the platform and hosting. If something cannot be redesigned or maintained safely, the written quote says so before any work starts.{% endif %}</p>
+    </section>
+    {%- endif -%}
+    <section class="nc-bd__sec st-rec nc-bd__after" aria-labelledby="NcBdAfter">
+      <div><p class="st-eyebrow">{% if bg %}След трите месеца{% else %}After the three months{% endif %}</p><h2 class="st-h3" id="NcBdAfter">{% if bg %}Продължавате само ако искате.{% else %}You continue only if you want to.{% endif %}</h2></div>
+      <p>{% if bg %}След изтичане на включения тримесечен период можете да продължите поддръжката по избрания месечен план. Няма автоматично подновяване. Планът „{{ CN[ti] }}“ струва {% render 'nc-eur', n: cm, bg: bg %} на месец с плащане предварително за всеки месец. Можете да изберете и друг план.{% else %}After the included three months, you can continue on your chosen monthly plan. There is no automatic renewal. You can keep {{ CN[ti] }} at {% render 'nc-eur', n: cm, bg: bg %} a month, paid in advance one month at a time, or pick another plan. Nothing renews or is charged automatically.{% endif %}</p>
+    </section>
+    <section class="nc-bd__sec nc-bd__two" aria-labelledby="NcBdNext">
+      <div><p class="st-eyebrow">{% if bg %}Следващи стъпки{% else %}Next steps{% endif %}</p><h2 class="st-h2" id="NcBdNext">{% if bg %}Започнете с безплатна концепция.{% else %}Start with a free concept.{% endif %}</h2></div>
+      <div><ol class="nc-bd__steps" role="list">{%- for s in STP -%}<li><span class="nc-bd__n">{{ forloop.index }}</span><span>{{ s }}</span></li>{%- endfor -%}</ol>
+        <div class="nc-bd__acts"><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview?bundle={{ f[0] }}">{{ t_cta }}</a><a class="st-btn st-btn--line" href="{{ R }}/pages/contact?topic={{ f[7] }}&amp;bundle={{ f[0] }}">{{ t_ask }}</a></div></div>
+    </section>
+{%- endif -%}
+    <section class="nc-bd__sec" aria-labelledby="NcBdFaq">
+      <p class="st-eyebrow">{% if bg %}Въпроси{% else %}Questions{% endif %}</p><h2 class="st-h2" id="NcBdFaq">{% if bg %}Добре е да знаете.{% else %}Good to know.{% endif %}</h2>
+      <div class="nc-bd__faq">{%- assign L = faq | split: '|' -%}{%- for x in L -%}{%- assign p = x | split: '~' -%}<details class="st-qa"><summary><span>{{ p[0] }}</span><i aria-hidden="true"></i></summary><div class="st-qa__a"><p>{{ p[1] }}</p></div></details>{%- endfor -%}</div>
+    </section>
+    {%- if cur >= 0 -%}
+    <nav class="nc-bd__sec nc-bd__more" aria-labelledby="NcBdMore"><h2 class="st-h3" id="NcBdMore">{% if bg %}Други пакетни решения{% else %}Other bundles{% endif %}</h2>
+      <ul role="list">{%- for row in rows -%}{%- unless forloop.index0 == cur -%}{%- assign g = row | split: '~' -%}<li><a href="{{ R }}/pages/{{ g[0] }}-bundle">{{ NM[forloop.index0] }}</a></li>{%- endunless -%}{%- endfor -%}<li><a href="{{ R }}/pages/bundles">{{ t_all }}</a></li></ul>
+    </nav>
+    {%- endif -%}
+  </div>
+</div>
+{%- if page.handle contains '-bundle' -%}{% render 'nc-service-schema' %}{%- endif -%}
+{% schema %}
+{ "name": "NEONCUT bundles", "tag": "section", "class": "nc-bd-sec", "settings": [] }
+{% endschema %}

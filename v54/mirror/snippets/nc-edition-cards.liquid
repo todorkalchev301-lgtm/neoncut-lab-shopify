@@ -1,0 +1,46 @@
+{%- doc -%}
+  NEONCUT: extra catalog cards, one for each further edition of a product (for example "Pro"),
+  so every edition is visible in the catalog. Used by sections/main-collection.liquid.
+
+  @param {product} product - The product in the grid
+  @param {string} [option_name] - Name of the option that holds the editions (default: Edition)
+  @param {string} section_id - The section id, for unique element ids
+{%- enddoc -%}
+{%- liquid
+  assign opt_name = option_name | default: 'Edition' | downcase
+  assign has_editions = false
+  for o in product.options_with_values
+    assign n = o.name | downcase
+    if n == opt_name and o.values.size > 1
+      assign has_editions = true
+    endif
+  endfor
+  assign first_v = product.selected_or_first_available_variant
+  assign base_title = product.title | split: ' — ' | first
+-%}
+{%- if has_editions -%}
+  {%- for v in product.variants -%}
+    {%- if v.id != first_v.id and v.available -%}
+      {%- assign img = v.featured_media.preview_image | default: product.featured_image -%}
+      <li class="product-grid__item nc-edition-item" id="{{ section_id }}-{{ product.id }}-{{ v.id }}" data-product-id="{{ product.id }}">
+        <a class="nc-edition-card" href="{{ v.url }}">
+          {%- if img != blank -%}
+            <span class="nc-edition-card__media">{{ img | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 450, 600, 800, 1200', sizes: '(min-width: 750px) 25vw, 50vw', alt: img.alt }}</span>
+          {%- endif -%}
+          <span class="nc-edition-card__title">{{ base_title | escape }} — {{ v.title | escape }} edition</span>
+          <span class="nc-edition-card__price">{{ v.price | money }}</span>
+        </a>
+        <style>
+          .nc-edition-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-decoration: none; color: inherit; }
+          .nc-edition-card__media { display: block; width: 100%; overflow: hidden; }
+          .nc-edition-card__media img { display: block; width: 100%; height: auto; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+          .nc-edition-card__title { display: block; margin-top: 10px; color: #00e5ff; line-height: 1.4; }
+          .nc-edition-card__price { display: block; font-size: 0.875em; font-weight: 500; color: #f5f4fa; }
+          .nc-edition-card:focus-visible { outline: 3px solid #00e5ff; outline-offset: 4px; }
+          @media (max-width: 749px) { .nc-edition-card__title, .nc-edition-card__price { padding-inline: 8px; } }
+          @media (hover: hover) and (prefers-reduced-motion: no-preference) { .nc-edition-card:hover .nc-edition-card__media img { transform: scale(1.03); } }
+        </style>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

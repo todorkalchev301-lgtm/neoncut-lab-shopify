@@ -1,0 +1,18 @@
+{%- doc -%}
+  Speed: preloads the first-screen video poster (the largest thing on the first screen) from the head.
+  It reads the poster that snippets/nc-video.liquid printed with priority, so the preload always matches the image tag.
+  @param {string} html - content_for_layout
+{%- enddoc -%}
+{%- liquid
+  assign nc_pa = html | split: 'class="nc-video__poster" sizes="'
+  if nc_pa.size > 1
+    assign nc_tail = nc_pa[1] | split: '>' | first
+    if nc_tail contains 'fetchpriority="high"'
+      assign nc_set = nc_pa[0] | split: 'srcset="' | last | split: '"' | first
+      assign nc_sz = nc_pa[1] | split: '"' | first
+      if nc_set contains ' 360w'
+        echo '<link rel="preload" as="image" imagesrcset="' | append: nc_set | append: '" imagesizes="' | append: nc_sz | append: '" fetchpriority="high">'
+      endif
+    endif
+  endif
+-%}

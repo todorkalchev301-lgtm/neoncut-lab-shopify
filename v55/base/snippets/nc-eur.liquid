@@ -1,0 +1,20 @@
+{%- comment -%} Euro price shown in the visitor's currency. In dollars it goes through nc-fx, the single price source. @param n euro number, @param bg boolean, @param conv see nc-fx {%- endcomment -%}
+{%- liquid
+  if cart.currency.iso_code == 'USD'
+    capture u
+      render 'nc-fx', n: n, conv: conv
+    endcapture
+    capture x
+      render 'nc-fx', n: n, mode: 'exact'
+    endcapture
+    assign u = u | strip | plus: 0
+    assign x = x | strip
+    if x == '1' and conv != true
+      render 'nc-amt', n: u, bg: bg, ex: true
+    else
+      render 'nc-amt', n: u, bg: bg
+    endif
+  else
+    render 'nc-amt', n: n, bg: bg
+  endif
+-%}

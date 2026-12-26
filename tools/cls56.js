@@ -1,0 +1,7 @@
+// layout shift with slowed pictures: every demo, home and the first inner links, phone and desktop
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const D=(process.argv[2]||'origin,torq,solvara,aurel,estora,elorisse,revive,care,optimize,nexora').split(',');let bad=0;
+for(const d of D)for(const w of [390,768,1366]){const c=await b.newContext({viewport:{width:w,height:w<700?844:800},isMobile:w<700});const p=await c.newPage();await p.route('**/*.webp',async r=>{await new Promise(z=>setTimeout(z,600));r.continue()});
+await p.addInitScript(()=>{window.__c=0;window.__s=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>{if(e.hadRecentInput)return;window.__c+=e.value;if(e.value>.01)window.__s.push(e.value.toFixed(3)+':'+e.sources.map(s=>s.node&&(s.node.className||s.node.nodeName)).join())})).observe({type:'layout-shift',buffered:true})});
+const u=`file:///home/user/neoncut-lab-shopify/dist/local/${d}.bg.html`;await p.goto(u,{waitUntil:'commit'});await p.waitForTimeout(1900);
+const H=await p.evaluate(()=>[...new Set([...document.querySelectorAll('a[href^="#/"]')].map(a=>a.getAttribute('href')))].slice(0,14));
+for(const h of ['',...H]){if(h){await p.evaluate(()=>{window.__c=0;window.__s=[]});await p.goto('about:blank');await p.goto(u+h,{waitUntil:'commit'});await p.waitForTimeout(1500)}const r=await p.evaluate(()=>[window.__c,window.__s.slice(0,2)]);if(r[0]>.05){bad++;console.log(d,w,h||'home',r[0].toFixed(3),r[1].join(' | '))}}await c.close()}console.log('done, over 0.05:',bad);await b.close()})()

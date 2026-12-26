@@ -1,0 +1,43 @@
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="process" aria-labelledby="NcProcessTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <{{ hx }} class="nc-h2" id="NcProcessTitle-{{ section.id }}">{{ section.settings.heading | escape }}</{{ hx }}>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <ol class="nc-steps" role="list" style="--nc-steps: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <li class="nc-step" {{ block.shopify_attributes }}>
+          {%- if block.settings.time != blank -%}<span class="nc-step__when">{{ block.settings.time | escape }}</span>{%- endif -%}
+          <h3 class="nc-h3">{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · How it works",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How an order works" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>No calls, no contracts. Order online, send your brief, get your video.</p>" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "time", "label": "When", "default": "Day 1" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Pick a package" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Choose a one-off package or a monthly plan and pay securely online." }
+    ] }
+  ],
+  "presets": [ { "name": "NC · How it works", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] } ]
+}
+{% endschema %}

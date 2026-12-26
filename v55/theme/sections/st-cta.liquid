@@ -1,0 +1,30 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-cta">
+  <div class="st-wrap">
+    <div class="st-cta__box" data-st-reveal>
+      <p class="st-eyebrow">{% if bg %}Следващата ви стъпка{% else %}Your next step{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Всеки успешен сайт започва с правилната стратегия.{% else %}A successful website starts with the right strategy.{% endif %}</h2>
+      <p class="st-lead">{% if bg %}Разкажете ни за бизнеса си в три кратки стъпки. Изпращаме ви индивидуален план и структура за сайта по имейл от info@neoncutlab.com. Планът е безплатен, а дизайнът и разработката са платени услуги.{% else %}Tell us about your business in three short steps. We send you a personalised plan and structure for your website by email from info@neoncutlab.com. The blueprint is free, while design and development are paid services.{% endif %}</p>
+      <div class="st-actions"><a class="st-btn st-btn--red" href="{{ R }}/pages/website-blueprint">{% if bg %}Получете безплатен план за вашия сайт{% else %}Get Your Free Website Blueprint{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="st-btn st-btn--line" href="{{ R }}/pages/contact">{% if bg %}Задайте въпрос{% else %}Ask a question{% endif %}</a></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Call to action",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

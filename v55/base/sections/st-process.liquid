@@ -1,0 +1,62 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+{%- assign mode = section.settings.mode -%}
+{%- if mode == 'full' -%}
+<div class="st st-proc st-proc--full">
+  <div class="st-wrap">
+    <header class="st-pagehead">
+      <p class="st-eyebrow">{% if bg %}Как работим{% else %}Our process{% endif %}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Десет стъпки. Без изненади.{% else %}Ten steps. No surprises.{% endif %}</h1>
+      <p class="st-lead">{% if bg %}Винаги знаете какво следва, кой го прави и колко струва. Графика договаряме с вас в писмената оферта.{% else %}You always know what happens next, who does it and what it costs. We agree the schedule with you in the written quote.{% endif %}</p>
+    </header>
+    <ol class="st-tl" role="list"><li class="st-tl__i" data-st-reveal><span class="st-num">01</span><div><h2 class="st-h3">{% if bg %}Първо запитване{% else %}Initial inquiry{% endif %}</h2><p>{% if bg %}Разказвате ни за бизнеса, целите, бюджета и предпочитанията си в четири кратки стъпки.{% else %}You tell us about your business, goals, budget and taste in four short steps.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: попълвате формата. Ние: преглеждаме и отговаряме.{% else %}You: answer the form. Us: review it and reply.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">02</span><div><h2 class="st-h3">{% if bg %}Безплатна концепция{% else %}Complimentary preview{% endif %}</h2><p>{% if bg %}Ако проектът е подходящ, изготвяме концепция на началната ви страница и ви пращаме личен линк.{% else %}If it is a good fit, we design a concept of your homepage and send you a private link.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: разглеждате я на телефон и компютър. Ние: отговаряме на въпросите ви.{% else %}You: look at it on your phone and computer. Us: answer your questions.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">03</span><div><h2 class="st-h3">{% if bg %}Одобряване на обхвата{% else %}Scope approval{% endif %}</h2><p>{% if bg %}Заедно уточняваме страниците, функциите и съдържанието. Нищо не се добавя без вашето „да“.{% else %}Together we fix the pages, features and content. Nothing is added without your yes.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: казвате какво да остане и какво да се промени. Ние: описваме уговорения обхват.{% else %}You: tell us what to keep and what to change. Us: write down the agreed scope.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">04</span><div><h2 class="st-h3">{% if bg %}Писмена оферта{% else %}Written quotation{% endif %}</h2><p>{% if bg %}Фиксирана цена с описание какво е включено и какво не, броя кръгове корекции и разходите към външни доставчици.{% else %}A fixed price with what is included, what is not, the revision rounds and any third-party costs.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: одобрявате или питате. Нищо не започва без вашето „да“.{% else %}You: approve it or ask questions. Nothing starts without your yes.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">05</span><div><h2 class="st-h3">{% if bg %}Договаряне на плащането{% else %}Payment agreement{% endif %}</h2><p>{% if bg %}Уговаряме как плащате, например 50% при старт и 50% преди пускането, чрез защитен линк за плащане в Shopify.{% else %}We agree how you pay, for example 50% to start and 50% before launch, through a secure Shopify link.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: плащате първата част чрез защитен линк. Ние: потвърждаваме и планираме проекта.{% else %}You: pay the first part through a secure link. Us: confirm and plan your project.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">06</span><div><h2 class="st-h3">{% if bg %}Изработка{% else %}Development{% endif %}</h2><p>{% if bg %}Изработваме сайта по индивидуален график, който започва, щом получим съдържанието, достъпите и одобренията ви.{% else %}We build on a personal schedule that starts once we have your content, access and approvals.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: пращате съдържание, достъпи и одобрения. Ние: изработваме и ви държим в течение.{% else %}You: send content, access and approvals. Us: build and keep you updated.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">07</span><div><h2 class="st-h3">{% if bg %}Вашата обратна връзка{% else %}Customer feedback{% endif %}</h2><p>{% if bg %}Преглеждате работещ сайт на телефона си и изпращате корекциите в общ списък за всеки кръг.{% else %}You review a working preview on your phone and send your changes in one list per revision round.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: изпращате общ списък с корекции за всеки кръг. Ние: правим уговорените промени.{% else %}You: send one list per round. Us: make the agreed changes.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">08</span><div><h2 class="st-h3">{% if bg %}Контрол на качеството{% else %}Quality assurance{% endif %}</h2><p>{% if bg %}Тестваме всяка страница на телефон, таблет и компютър, на всеки език, за скорост, форми и достъпност.{% else %}We test every page on phones, tablets and computers, in each language, for speed, forms and accessibility.{% endif %}</p><p class="st-tl__who">{% if bg %}Ние: тестваме и поправяме. Вие: тук няма нужда да правите нищо.{% else %}Us: test and fix. You: nothing to do here.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">09</span><div><h2 class="st-h3">{% if bg %}Финално одобрение{% else %}Final acceptance{% endif %}</h2><p>{% if bg %}Одобрявате готовия сайт, преди да го пуснем. Нищо не излиза онлайн без вашето одобрение.{% else %}You approve the finished site before it goes live. Nothing launches without your sign-off.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: одобрявате сайта и плащате останалата част. Ние: го пускаме онлайн.{% else %}You: approve the site and pay the remaining part. Us: put it live.{% endif %}</p></div></li><li class="st-tl__i" data-st-reveal><span class="st-num">10</span><div><h2 class="st-h3">{% if bg %}Предаване и поддръжка{% else %}Handover and support{% endif %}</h2><p>{% if bg %}Получавате всички достъпи, файлове, писмено ръководство за сайта и кратко лично обучение, както и уговорените условия за поддръжка.{% else %}You get all logins, files, a written website guide and a short personal training session, plus the care terms we agreed.{% endif %}</p><p class="st-tl__who">{% if bg %}Вие: притежавате всичко. Ние: отстраняваме дефекти за уговорения срок и предлагаме поддръжка, ако я искате.{% else %}You: own everything. Us: correct defects for the agreed period and offer care if you want it.{% endif %}</p></div></li></ol>
+    <div class="st-actions" data-st-reveal><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get My Free Website Preview{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</div>
+{%- else -%}
+<div class="st st-tint st-proc">
+  <div class="st-wrap">
+    <div class="st-head st-head--split" data-st-reveal>
+      <div><p class="st-eyebrow">{% if bg %}Как работим{% else %}Our process{% endif %}</p><h2 class="st-h2">{% if bg %}От първия поглед до пускането.{% else %}From first look to launch.{% endif %}</h2></div>
+      <p class="st-lead">{% if bg %}Три ясни стъпки. Нищо не започва без вашето одобрение.{% else %}Three clear steps. Nothing starts without your yes.{% endif %}</p>
+    </div>
+    <ol class="st-grid6" role="list"><li data-st-reveal style="--i:0"><span class="st-num">01</span><h3 class="st-h4">{% if bg %}Разкажете ни за бизнеса си{% else %}Tell us about your business{% endif %}</h3><p>{% if bg %}Кратка заявка в четири стъпки. Ако проектът е подходящ, изработваме безплатна концепция на началната ви страница. Безплатна е концепцията, а не целият сайт.{% else %}A short application in four steps. If the project is a fit, we design a free concept of your homepage. The concept is free, the full website is not.{% endif %}</p></li><li data-st-reveal style="--i:1"><span class="st-num">02</span><h3 class="st-h4">{% if bg %}Одобрете писмената оферта{% else %}Approve a written quote{% endif %}</h3><p>{% if bg %}Фиксирана цена, обхват, график и кръгове корекции. Започваме само след вашето одобрение.{% else %}Fixed price, scope, schedule and revision rounds. Work starts only with your yes.{% endif %}</p></li><li data-st-reveal style="--i:2"><span class="st-num">03</span><h3 class="st-h4">{% if bg %}Изработваме, тестваме и предаваме{% else %}We build, test and hand over{% endif %}</h3><p>{% if bg %}Преглеждате сайта на телефона си, ние тестваме всяка страница и ви показваме как да го управлявате.{% else %}You review it on your phone, we test every page and show you how to manage it.{% endif %}</p></li></ol>
+    <div class="st-actions" data-st-reveal><a class="st-btn st-btn--line" href="{{ R }}/pages/how-it-works">{% if bg %}Вижте целия процес{% else %}See the full process{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ST · Process",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Layout",
+      "default": "teaser",
+      "options": [
+        {
+          "value": "teaser",
+          "label": "Teaser (home)"
+        },
+        {
+          "value": "full",
+          "label": "Full (process page)"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

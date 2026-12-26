@@ -1,0 +1,382 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nc_compare": {
+      "type": "nc-compare",
+      "blocks": {
+        "r_price": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "us": "Fixed, shown before you pay",
+            "col_2": "Quoted after a call",
+            "col_3": "Set by each seller, extras on top",
+            "col_4": "Per video or monthly, often plus fees",
+            "col_5": "App subscriptions plus your time"
+          }
+        },
+        "r_speed": {
+          "type": "row",
+          "settings": {
+            "label": "First draft",
+            "us": "Within 72 hours",
+            "col_2": "Often several weeks",
+            "col_3": "Depends on the seller",
+            "col_4": "Often 1 to 2 weeks after your product reaches the creator",
+            "col_5": "As soon as you've learned the tools"
+          }
+        },
+        "r_idea": {
+          "type": "row",
+          "settings": {
+            "label": "Who comes up with the idea",
+            "us": "A person on our side, from your brief",
+            "col_2": "A creative team",
+            "col_3": "Usually you",
+            "col_4": "The creator, from your brief",
+            "col_5": "You"
+          }
+        },
+        "r_ship": {
+          "type": "row",
+          "settings": {
+            "label": "Do you have to ship a product?",
+            "us": "No. Photos and a link are enough",
+            "col_2": "Often, for the shoot",
+            "col_3": "Depends on the job",
+            "col_4": "Yes, to every creator",
+            "col_5": "No"
+          }
+        },
+        "r_rev": {
+          "type": "row",
+          "settings": {
+            "label": "Revisions",
+            "us": "One round on the free first video, two on everything else",
+            "col_2": "Set in the contract",
+            "col_3": "Depends on the package you buy",
+            "col_4": "Varies by platform",
+            "col_5": "As many as you have time for"
+          }
+        },
+        "r_rights": {
+          "type": "row",
+          "settings": {
+            "label": "Using it in paid ads",
+            "us": "Included in every order",
+            "col_2": "Usually included, check the contract",
+            "col_3": "Sometimes an extra",
+            "col_4": "Paid ad rights often cost extra",
+            "col_5": "Check each app's licence"
+          }
+        },
+        "r_risk": {
+          "type": "row",
+          "settings": {
+            "label": "If you don't like the result",
+            "us": "We remake it or refund 100% within 7 days of the first draft",
+            "col_2": "Depends on the contract",
+            "col_3": "The platform's dispute process",
+            "col_4": "Depends on the platform",
+            "col_5": "You start again"
+          }
+        }
+      },
+      "block_order": [
+        "r_price",
+        "r_speed",
+        "r_idea",
+        "r_ship",
+        "r_rev",
+        "r_rights",
+        "r_risk"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Short videos: us, an agency, a freelancer or AI apps",
+        "intro": "<p>There are a few usual ways to get short videos made. This is how they differ on the things people ask us about most: price, speed, who does the work and what happens if you don't like it.</p>",
+        "col_us": "NEONCUT LAB",
+        "col_2": "Video agency",
+        "col_3": "Freelance marketplace",
+        "col_4": "UGC creator platform",
+        "col_5": "Doing it yourself with AI apps",
+        "footnote": "The other columns describe what is typical for each kind of provider, based on public price lists and terms we read in December 2026. Every provider is different, so check the details before you buy."
+      }
+    },
+    "nc_fit": {
+      "type": "nc-proscons",
+      "blocks": {
+        "p_week": {
+          "type": "pro",
+          "settings": {
+            "title": "You need videos this week",
+            "text": "First drafts arrive within 72 hours, so a campaign can start on the date you planned."
+          }
+        },
+        "p_price": {
+          "type": "pro",
+          "settings": {
+            "title": "You want to know the price up front",
+            "text": "Every package has a fixed price on the site. You see it before you pay, and it doesn't change afterwards."
+          }
+        },
+        "p_crew": {
+          "type": "pro",
+          "settings": {
+            "title": "You have no footage and no crew",
+            "text": "We work from your product photos, your website and a short brief."
+          }
+        },
+        "p_test": {
+          "type": "pro",
+          "settings": {
+            "title": "You'd like to try us first",
+            "text": "Get your first video free, in any type you like. You pay only when you order more."
+          }
+        },
+        "p_team": {
+          "type": "pro",
+          "settings": {
+            "title": "You want one team for video and social",
+            "text": "The same people can make the videos, post them, answer comments and run your ads."
+          }
+        },
+        "c_shoot": {
+          "type": "con",
+          "settings": {
+            "title": "You need a crew filming on location",
+            "text": "We don't send camera crews or cast actors. For a shoot at your premises, an agency or a local videographer will serve you better."
+          }
+        },
+        "c_real": {
+          "type": "con",
+          "settings": {
+            "title": "You want real customers on camera",
+            "text": "Our presenters are digital, or a digital twin of you made with your written consent. For reviews filmed by real buyers, a UGC creator platform is the right place."
+          }
+        },
+        "c_long": {
+          "type": "con",
+          "settings": {
+            "title": "You need long videos",
+            "text": "Everything we make is up to 60 seconds long. Documentaries, courses and long YouTube videos are not what we do."
+          }
+        },
+        "c_diy": {
+          "type": "con",
+          "settings": {
+            "title": "You enjoy making videos yourself",
+            "text": "If you have the time and like the craft, a phone and a few AI apps will cost you less than we do."
+          }
+        }
+      },
+      "block_order": [
+        "p_week",
+        "p_price",
+        "p_crew",
+        "p_test",
+        "p_team",
+        "c_shoot",
+        "c_real",
+        "c_long",
+        "c_diy"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "For videos: when we are a good fit, and when we are not",
+        "intro": "<p>We would rather lose an order than sell you the wrong thing. If a point in the second list sounds like you, another option will probably work better.</p>",
+        "pros_title": "We're a good fit if",
+        "cons_title": "Look elsewhere if"
+      }
+    },
+    "nc_faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "w_ai": {
+          "type": "faq",
+          "settings": {
+            "question": "Will the videos look AI-generated?",
+            "answer": "<p>We use AI models for some scenes, voices and clean-up, and a person decides what stays. Pacing, cuts, sound and subtitles are edited by hand. Anything that looks off is fixed or cut before the draft reaches you.</p>"
+          }
+        },
+        "w_who": {
+          "type": "faq",
+          "settings": {
+            "question": "Who actually makes my video?",
+            "answer": "<p>A person writes the idea and script from your brief, edits the video and checks it before you see it. When you have a question, you write to the people working on your order, not a ticket queue.</p>"
+          }
+        },
+        "w_price": {
+          "type": "faq",
+          "settings": {
+            "question": "Why do you cost less than an agency?",
+            "answer": "<p>We don't film on location, rent studios or hire actors. AI tools handle the slow parts, such as rough scenes, voices and translation, and our time goes into the idea and the edit. That is where the difference in price comes from.</p>"
+          }
+        },
+        "w_bad": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I don't like the first draft?",
+            "answer": "<p>Tell us within 7 days. We remake it from your feedback or refund the full amount, whichever you prefer. <a href=\"/pages/guarantee\">Read the guarantee</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "w_ai",
+        "w_who",
+        "w_price",
+        "w_bad"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "What people ask before ordering",
+        "intro": "<p>More answers on the <a href=\"/pages/faq\">FAQ page</a>.</p>"
+      }
+    },
+    "nc_cta": {
+      "type": "nc-cta",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Let's build your site.",
+        "text": "<p>Start with a landing page, or tell us about a bigger project. We reply within one working day.</p>",
+        "product": "landing-page",
+        "primary_label": "Order a landing page",
+        "secondary_label": "Write to us",
+        "secondary_link": "/pages/contact"
+      }
+    },
+    "web_compare": {
+      "type": "nc-compare",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Your website: us, a web agency, a freelancer or a site builder",
+        "intro": "<p>There are a few usual ways to get a business website. This is how they differ on the things people ask us about most: price, speed, who does the work and what happens after launch.</p>",
+        "col_us": "NEONCUT LAB",
+        "col_2": "Web agency",
+        "col_3": "Freelancer",
+        "col_4": "Site builder, doing it yourself",
+        "col_5": "",
+        "footnote": "The other columns describe what is typical for each kind of provider. Every provider is different, so check the details before you buy.",
+        "extra": "web"
+      },
+      "blocks": {
+        "w_price": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "us": "Fixed, from €349, shown before you pay",
+            "col_2": "Quoted after a call",
+            "col_3": "Set by each freelancer, often by the hour",
+            "col_4": "A monthly plan plus paid apps and themes",
+            "col_5": ""
+          }
+        },
+        "w_speed": {
+          "type": "row",
+          "settings": {
+            "label": "First version",
+            "us": "5 working days for a landing page, 10 for a website",
+            "col_2": "Often several weeks",
+            "col_3": "Depends on their workload",
+            "col_4": "As soon as you have learned the builder",
+            "col_5": ""
+          }
+        },
+        "w_who": {
+          "type": "row",
+          "settings": {
+            "label": "Who does the work",
+            "us": "A designer on our side, from your brief",
+            "col_2": "A team with a project manager",
+            "col_3": "One person does everything",
+            "col_4": "You",
+            "col_5": ""
+          }
+        },
+        "w_rev": {
+          "type": "row",
+          "settings": {
+            "label": "Revisions",
+            "us": "Two rounds included",
+            "col_2": "Set in the contract",
+            "col_3": "Depends on the offer",
+            "col_4": "As many as you have time for",
+            "col_5": ""
+          }
+        },
+        "w_own": {
+          "type": "row",
+          "settings": {
+            "label": "Who owns the site",
+            "us": "You. The site, domain and content are in your name",
+            "col_2": "Usually you, check the contract",
+            "col_3": "Usually you, check the agreement",
+            "col_4": "You, on the builder platform",
+            "col_5": ""
+          }
+        },
+        "w_after": {
+          "type": "row",
+          "settings": {
+            "label": "After launch",
+            "us": "Monthly care, or extra changes only when you need them",
+            "col_2": "A separate support contract",
+            "col_3": "Depends on whether they are free",
+            "col_4": "You keep it up to date",
+            "col_5": ""
+          }
+        },
+        "w_risk": {
+          "type": "row",
+          "settings": {
+            "label": "If you do not like the result",
+            "us": "We remake it or refund 100% within 7 days of the first preview",
+            "col_2": "Depends on the contract",
+            "col_3": "Depends on the agreement or platform",
+            "col_4": "You start again",
+            "col_5": ""
+          }
+        }
+      },
+      "block_order": [
+        "w_price",
+        "w_speed",
+        "w_who",
+        "w_rev",
+        "w_own",
+        "w_after",
+        "w_risk"
+      ]
+    },
+    "versus": {
+      "type": "nc-versus",
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "advisor": {
+      "type": "nc-advisor",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "code": "START20"
+      }
+    }
+  },
+  "order": [
+    "versus",
+    "advisor",
+    "web_compare",
+    "nc_compare",
+    "nc_fit",
+    "nc_faq",
+    "nc_cta"
+  ]
+}

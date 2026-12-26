@@ -1,0 +1,249 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "nc-service-hero",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "text": "Translation checked by a person"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "text": "Voice that keeps your tone"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "text": "Lip-sync"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "text": "Translated subtitles"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "crumb": "Dubbing & translation",
+        "title_1": "One video.",
+        "title_2": "Every market.",
+        "text": "<p>Take a video that works to a new country. We translate the script, check it with a person and re-voice it in a tone that matches the original, with lip-sync.</p>",
+        "from_product": "dubbing-translation",
+        "primary_label": "See packages",
+        "primary_link": "#packages",
+        "test_product": "free-first-video",
+        "secondary_label": "Get your free first video",
+        "art_image": "shopify://shop_images/neoncut-service-dubbing.png"
+      }
+    },
+    "included": {
+      "type": "nc-included",
+      "blocks": {
+        "i0": {
+          "type": "item",
+          "settings": {
+            "title": "Translation, checked",
+            "text": "The script is translated and checked by a person before any voicing."
+          }
+        },
+        "i1": {
+          "type": "item",
+          "settings": {
+            "title": "A voice that sounds like you",
+            "text": "A natural voice that keeps the original tone and energy."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "title": "Lip-sync",
+            "text": "Lip movements matched on talking-head footage."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "title": "Subtitles",
+            "text": "Translated subtitles, timed to the new voice."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "title": "Two revision rounds",
+            "text": "Two rounds of changes after the first draft."
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "What's <em>included</em>",
+        "intro": "<p>Everything below is part of the price. No hidden extras.</p>",
+        "note_label": "How we use AI",
+        "note": "<p>AI is one of our tools, not the product. It drafts, cleans up and speeds up production, so you pay less and wait less. A person writes the idea, makes the edit and checks every frame before you see it.</p>"
+      }
+    },
+    "packages": {
+      "type": "nc-packages",
+      "blocks": {
+        "k0": {
+          "type": "package",
+          "settings": {
+            "product": "dubbing-translation",
+            "featured": true,
+            "badge": "Best value"
+          }
+        }
+      },
+      "block_order": [
+        "k0"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "anchor": "packages",
+        "heading": "The <em>price</em>",
+        "intro": "<p>Fixed prices in euro or dollars. Every order is covered by our money-back guarantee.</p>",
+        "footnote": ""
+      }
+    },
+    "process": {
+      "type": "nc-process",
+      "blocks": {
+        "s0": {
+          "type": "step",
+          "settings": {
+            "time": "Day 1",
+            "title": "Pick a package",
+            "text": "Choose a one-off package or a monthly plan and pay securely in euro or dollars."
+          }
+        },
+        "s1": {
+          "type": "step",
+          "settings": {
+            "time": "Day 1",
+            "title": "Send your brief",
+            "text": "Tell us what you sell, who it's for and where it will run. Add photos or links if you have them."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "time": "Up to 72 hours later",
+            "title": "Review the first draft",
+            "text": "We plan, produce and edit, then add voice, music and subtitles. You get a first draft to review."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "time": "After your review",
+            "title": "Revise & download",
+            "text": "Two revision rounds are included. Then download every format you need."
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "How it works",
+        "intro": "<p>No sales calls, no contracts. Order online and we take it from there.</p>"
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q0": {
+          "type": "faq",
+          "settings": {
+            "question": "Which languages?",
+            "answer": "<p>Most major languages. Tell us the target language in your brief.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Questions",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a> and we'll reply within one working day.</p>"
+      }
+    },
+    "more": {
+      "type": "nc-more-services",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "More from the <em>studio</em>",
+        "menu": "main-menu"
+      }
+    },
+    "cta": {
+      "type": "nc-cta",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Try us with one video.",
+        "text": "<p>Start with a free first video or pick a package. Every paid package comes with the money-back guarantee.</p>",
+        "product": "free-first-video",
+        "primary_label": "Get your free first video",
+        "secondary_label": "All prices",
+        "secondary_link": "/pages/pricing"
+      }
+    },
+    "sample": {
+      "type": "nc-sample",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "label": "Sample edit",
+        "heading": "One video in three languages",
+        "text": "<p>The same video with subtitles in English, Bulgarian and German. With dubbing you also get a voice track in each language and a separate file for every market.</p>",
+        "specs": "13 seconds, 16:9, EN/BG/DE subtitles",
+        "video": "shopify://files/videos/nc-sample-dubbing-en.mp4",
+        "caption": "Pharmacy video: sample translation",
+        "note": "Concept ad for an invented pharmacy, translated and subtitled by our team."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "sample",
+    "included",
+    "packages",
+    "process",
+    "faq",
+    "more",
+    "cta"
+  ]
+}

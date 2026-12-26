@@ -1,0 +1,55 @@
+{%- liquid
+  assign v = section.settings.video
+  assign tall = false
+  if v != blank and v.aspect_ratio < 1
+    assign tall = true
+  endif
+-%}
+{{ 'nc-sample.css' | asset_url | stylesheet_tag }}
+<section class="nc nc-section nc-sample color-{{ section.settings.color_scheme }}" id="sample" aria-labelledby="NcSampleTitle-{{ section.id }}">
+  <div class="nc-wrap nc-sample__grid{% if tall %} nc-sample__grid--tall{% endif %}">
+    <div class="nc-sample__copy">
+      {%- if section.settings.label != blank -%}
+        <p class="nc-sample__label"><span class="nc-sample__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <h2 class="nc-h2" id="NcSampleTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="nc-lead">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.specs != blank -%}
+        {%- assign specs = section.settings.specs | split: ',' -%}
+        <ul class="nc-sample__specs" role="list">
+          {%- for spec in specs -%}{%- assign spec = spec | strip -%}{%- if spec != blank -%}<li>{{ spec | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}<p class="nc-sample__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+    </div>
+    {%- if v != blank -%}
+      <figure class="nc-sample__media" data-nc-sample{% if section.settings.voice %} data-nc-voice{% endif %}>
+        <div class="nc-sample__frame" style="--nc-ar: {{ v.aspect_ratio }};">
+          {{ v | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, preload: 'none', image_size: '1200x' }}
+        </div>
+        {%- if section.settings.voice -%}<p class="nc-sample__hint" data-on="{{ 'nc.sample.tap_sound' | t | escape }}" data-off="{{ 'nc.sample.tap_mute' | t | escape }}">{{ 'nc.sample.tap_sound' | t }}</p>{%- endif -%}
+        {%- if section.settings.caption != blank -%}<figcaption class="nc-sample__caption">{{ section.settings.caption | escape }}</figcaption>{%- endif -%}
+      </figure>
+    {%- endif -%}
+  </div>
+</section>
+<script src="{{ 'nc-sample.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "NC · Sample video",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "label", "label": "Small label", "default": "Sample edit" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What a finished video looks like" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "specs", "label": "Format line", "info": "Separate items with commas, for example: 15 seconds, 9:16, captions" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted and on a loop while it is on screen. Visitors who prefer reduced motion press play themselves." },
+    { "type": "checkbox", "id": "voice", "label": "Video has a voiceover", "info": "A tap on the video turns the sound on. The video always starts muted.", "default": false },
+    { "type": "text", "id": "caption", "label": "Caption under the video" },
+    { "type": "text", "id": "note", "label": "Small print", "default": "Fictional brand. Licensed stock footage, edited by our team." }
+  ],
+  "presets": [ { "name": "NC · Sample video" } ]
+}
+{% endschema %}

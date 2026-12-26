@@ -1,0 +1,66 @@
+{%- comment -%}NEONCUT: Standard vs Pro comparison for the Creator Pack. Params: p (product), heading, show_links.{%- endcomment -%}
+{%- liquid
+  assign std_v = blank
+  assign pro_v = blank
+  if p != blank
+    for v in p.variants
+      if v.title == 'Pro'
+        assign pro_v = v
+      elsif v.title == 'Standard'
+        assign std_v = v
+      endif
+    endfor
+  endif
+-%}
+{%- if std_v != blank and pro_v != blank -%}
+<div class="nc-compare" id="nc-compare">
+  <div class="nc-compare-head">
+    <p class="nc-compare-kicker">STANDARD VS PRO</p>
+    <h3>{{ heading | default: 'Pick your edition.' | escape }}</h3>
+  </div>
+  <div class="nc-compare-wrap">
+    <table class="nc-compare-table">
+      <caption class="visually-hidden">What the Standard and Pro editions of the NEONCUT Creator Pack include</caption>
+      <thead><tr><th scope="col"><span class="visually-hidden">Included</span></th><th scope="col">Standard</th><th scope="col" class="nc-col-pro">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CapCut desktop projects (Windows)</th><td>20</td><td class="nc-col-pro">20</td></tr>
+        <tr><th scope="row">Canva thumbnails &amp; Shorts covers</th><td>30</td><td class="nc-col-pro">30</td></tr>
+        <tr><th scope="row">Animated effects</th><td>10</td><td class="nc-col-pro">20</td></tr>
+        <tr><th scope="row">OBS scenes</th><td>5 widescreen</td><td class="nc-col-pro">5 widescreen + 5 vertical</td></tr>
+        <tr><th scope="row">English video ideas</th><td>50</td><td class="nc-col-pro">100</td></tr>
+        <tr><th scope="row">Editors per licence</th><td>1</td><td class="nc-col-pro">Up to 5</td></tr>
+        <tr><th scope="row">Give a client the files you customized for them</th><td><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td><td class="nc-col-pro"><span aria-hidden="true" class="nc-yes">✓</span><span class="visually-hidden">Included</span></td></tr>
+        <tr><th scope="row">Paid ads &amp; sponsored content</th><td><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td><td class="nc-col-pro"><span aria-hidden="true" class="nc-yes">✓</span><span class="visually-hidden">Included</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Price</th><td>{{ std_v.price | money }}</td><td class="nc-col-pro">{{ pro_v.price | money }}</td></tr>
+        {%- if show_links -%}
+        <tr class="nc-compare-links"><td></td><td><a class="nc-compare-btn" href="{{ std_v.url }}">Get Standard</a></td><td class="nc-col-pro"><a class="nc-compare-btn nc-compare-btn-pro" href="{{ pro_v.url }}">Get Pro</a></td></tr>
+        {%- endif -%}
+      </tfoot>
+    </table>
+  </div>
+  <p class="nc-compare-note">Both editions include the START HERE guide, a 5-minute tutorial, an example finished Short and email support. Licence details: <a href="/pages/digital-product-license">Digital Product Licence</a>.</p>
+</div>
+<style>
+.nc-compare{margin-top:56px;padding:36px;border:1px solid #3e354e;border-radius:22px;background:#100e1c;color:#f5f4fa}
+.nc-compare-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+.nc-compare-kicker{font-size:12px;letter-spacing:.19em;font-weight:750;color:#00e5ff;margin:0}
+.nc-compare h3{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.04em;font-weight:760;color:#f5f4fa}
+.nc-compare-wrap{overflow-x:auto}
+.nc-compare-table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.nc-compare-table th,.nc-compare-table td{padding:13px 12px;border-bottom:1px solid #2c2639;text-align:center;vertical-align:middle;line-height:1.35;color:#e9e6f2}
+.nc-compare-table tbody th,.nc-compare-table tfoot th,.nc-compare-table thead th:first-child{text-align:left;font-weight:600;color:#d3cde0;width:46%}
+.nc-compare-table thead th{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b6b1c5;font-weight:750}
+.nc-compare-table .nc-col-pro{background:#ff2e970f;color:#fff}
+.nc-compare-table thead .nc-col-pro{color:#ff2e97}
+.nc-compare-table .nc-yes{color:#00e5ff;font-weight:800}
+.nc-compare-table tfoot th,.nc-compare-table tfoot td{font-weight:800;font-size:17px;border-bottom:0}
+.nc-compare-links td{padding-top:4px}
+.nc-compare-btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 16px;border-radius:9px;border:1px solid #00e5ff;color:#00e5ff!important;font-size:13px;font-weight:800;text-decoration:none!important}
+.nc-compare-btn-pro{background:#00e5ff;color:#060810!important}
+.nc-compare-note{color:#b6b1c5;font-size:14px;line-height:1.55;margin:18px 0 0}
+.nc-compare-note a{color:#00e5ff;text-decoration:underline}
+@media(max-width:650px){.nc-compare{padding:22px 12px;margin-top:40px;border-radius:18px}.nc-compare-table{font-size:13.5px}.nc-compare-table th,.nc-compare-table td{padding:11px 6px}.nc-compare-table thead th{font-size:11px;letter-spacing:.08em}.nc-compare-table tfoot th,.nc-compare-table tfoot td{font-size:15px}.nc-compare-btn{padding:8px 10px;font-size:12px}}
+</style>
+{%- endif -%}

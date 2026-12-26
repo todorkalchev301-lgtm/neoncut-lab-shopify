@@ -1,0 +1,20 @@
+{%- comment -%}
+  Browsers that support speculation rules fetch a page as soon as the visitor shows interest in its link
+  (pointer on it, or a touch), so the next page opens almost at once. Cart, checkout, account and app pages are left out.
+{%- endcomment -%}
+<script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/cart", "/cart/*", "/*/cart", "/*/cart/*", "/checkout*", "/checkouts/*", "/account*", "/*/account*", "/apps/*", "/*/apps/*", "/search*", "/*/search*"] } },
+            { "not": { "selector_matches": "[target=_blank], [download], [data-no-prefetch]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>

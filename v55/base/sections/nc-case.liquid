@@ -1,0 +1,52 @@
+{%- comment -%} Real client case study (21.12.2026). Shows nothing until "Client approved publication" is ticked. Only facts the client confirmed. VERTEX is a fictional demo, never a case study. {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign s = section.settings
+-%}
+{%- if s.approved -%}
+<div class="st st-case">
+  <div class="st-wrap">
+    <p class="st-eyebrow">{% if bg %}Проект на клиент{% else %}Client project{% endif %}{% if s.industry != blank %}: {{ s.industry }}{% endif %}</p>
+    <h2 class="st-h2">{{ s.client }}</h2>
+    <div class="nc-cs">
+      {%- if s.problem != blank -%}<div><h3 class="st-h4">{% if bg %}Отправна точка{% else %}The starting point{% endif %}</h3>{{ s.problem }}</div>{%- endif -%}
+      {%- if s.solution != blank -%}<div><h3 class="st-h4">{% if bg %}Какво направихме{% else %}What we delivered{% endif %}</h3>{{ s.solution }}</div>{%- endif -%}
+      {%- if s.features != blank -%}<div><h3 class="st-h4">{% if bg %}Функционалност{% else %}Functionality{% endif %}</h3>{{ s.features }}</div>{%- endif -%}
+      {%- if s.results != blank -%}<div><h3 class="st-h4">{% if bg %}Проверени резултати{% else %}Verified results{% endif %}</h3>{{ s.results }}{% if s.source != blank %}<p class="nc-cs__src">{{ s.source }}</p>{% endif %}</div>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}<div class="nc-cs__shots">{%- for b in section.blocks -%}{%- if b.settings.image -%}<figure>{{ b.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 900px) 50vw, 100vw', alt: b.settings.caption }}{% if b.settings.caption != blank %}<figcaption>{{ b.settings.caption }}</figcaption>{% endif %}</figure>{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+    {%- if s.quote != blank and s.quote_ok -%}<blockquote class="nc-cs__q"><p>{{ s.quote }}</p>{% if s.author != blank %}<cite>{{ s.author }}</cite>{% endif %}</blockquote>{%- endif -%}
+  </div>
+</div>
+<style>.nc-cs{display:grid;gap:24px;margin-top:24px}@media(min-width:900px){.nc-cs{grid-template-columns:1fr 1fr}}.nc-cs__src{font-size:14px;opacity:.8}.nc-cs__shots{display:grid;gap:16px;margin-top:32px}@media(min-width:900px){.nc-cs__shots{grid-template-columns:1fr 1fr}}.nc-cs__shots img{width:100%;height:auto;display:block}.nc-cs__q{margin:32px 0 0;padding-left:20px;border-left:3px solid #c4341b}</style>
+{%- endif -%}
+{% schema %}
+{
+  "name": "NC Case study",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": [
+    { "type": "checkbox", "id": "approved", "label": "Client approved publication in writing", "default": false },
+    { "type": "text", "id": "client", "label": "Client name, or: A [industry] business in [city]" },
+    { "type": "text", "id": "industry", "label": "Industry" },
+    { "type": "richtext", "id": "problem", "label": "Initial business problem" },
+    { "type": "richtext", "id": "solution", "label": "Delivered solution" },
+    { "type": "richtext", "id": "features", "label": "Functionality" },
+    { "type": "richtext", "id": "results", "label": "Verified results (measured facts only)" },
+    { "type": "text", "id": "source", "label": "Results source and date" },
+    { "type": "textarea", "id": "quote", "label": "Client feedback, verbatim" },
+    { "type": "text", "id": "author", "label": "Feedback author" },
+    { "type": "checkbox", "id": "quote_ok", "label": "Client approved this quote", "default": false }
+  ],
+  "blocks": [
+    { "type": "shot", "name": "Screenshot", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Screenshot" },
+      { "type": "text", "id": "caption", "label": "Caption and alt text" }
+    ] }
+  ],
+  "presets": [{ "name": "NC Case study" }]
+}
+{% endschema %}

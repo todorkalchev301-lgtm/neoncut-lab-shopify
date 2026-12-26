@@ -1,0 +1,42 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-about">
+  <div class="st-wrap">
+    <header class="st-pagehead">
+      <p class="st-eyebrow">{% if bg %}За нас{% else %}About{% endif %}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Независимо уеб студио, което съзнателно остава малко.{% else %}An independent web studio. Small on purpose.{% endif %}</h1>
+    </header>
+    <div class="st-about__grid">
+      <div class="st-about__text" data-st-reveal>
+        <p class="st-lead">{% if bg %}NEONCUT LAB проектира, изгражда и поддържа сайтове и онлайн магазини за фирми в България и чужбина.{% else %}NEONCUT LAB designs, builds and looks after websites and online stores for businesses in Bulgaria and abroad.{% endif %}</p>
+        <p>{% if bg %}Дизайна, текстовете и проверките ги правят хора. Добрите инструменти поемат повтарящата се работа, така че получавате повече внимание там, където има значение, и цена, която знаете, преди да започнем.{% else %}People do the design, the writing and the checks. Good tools take the repetitive work, so you get more attention on the parts that matter and a price you know before we start.{% endif %}</p>
+        <p>{% if bg %}Говорите директно с нас, по имейл, в чата или в кратък разговор. Без посредници.{% else %}You deal with us directly, by email, chat or a short call. No account managers, no hand-offs.{% endif %}</p>
+        <p class="st-fine">{% if bg %}NEONCUT LAB се управлява от ЛУВЕОРИЯ ЕООД, дружество, регистрирано в България.{% else %}NEONCUT LAB is run by LUVEORIA EOOD, a company registered in Bulgaria.{% endif %} <a href="{{ R }}/pages/contact-information">{% if bg %}Данни за фирмата{% else %}Company details{% endif %}</a></p>
+      </div>
+      <dl class="st-about__facts" data-st-reveal style="--i:1">
+        <div><dt>{% if bg %}Мисия{% else %}Mission{% endif %}</dt><dd>{% if bg %}Сайт, който работи за бизнеса ви, на цена, която знаете, преди да започнем.{% else %}A website that works for your business, at a price you know before we start.{% endif %}</dd></div>
+        <div><dt>{% if bg %}Езици{% else %}Languages{% endif %}</dt><dd>{% if bg %}Английски и български{% else %}English and Bulgarian{% endif %}</dd></div>
+        <div><dt>{% if bg %}Работим с{% else %}We build with{% endif %}</dt><dd>{% if bg %}Shopify, ръчно написан HTML, CSS и JavaScript, Three.js за 3D и Blender за 3D визуализации.{% else %}Shopify, hand-written HTML, CSS and JavaScript, Three.js for 3D and Blender for 3D renders.{% endif %}</dd></div>
+        <div><dt>{% if bg %}Контакт{% else %}Contact{% endif %}</dt><dd><a href="mailto:info@neoncutlab.com">info@neoncutlab.com</a><br><a href="tel:+359894200838">+359 89 420 0838</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · About",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

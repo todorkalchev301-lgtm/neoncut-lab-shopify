@@ -1,0 +1,52 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-work">
+  <div class="st-wrap">
+    <header class="st-pagehead">
+      <p class="st-eyebrow">{% if bg %}Нашата работа{% else %}Our work{% endif %}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Отворете го. Разгледайте го. Преценете сами.{% else %}Open it. Click it. Judge for yourself.{% endif %}</h1>
+      <p class="st-lead">{% if bg %}Сайтът по-долу е реален и работещ. Това е демонстрационен сайт за измислена фирма, създаден, за да покаже какво изграждаме. Клиентски проекти показваме тук само с разрешение на клиента.{% else %}The website below is live and working. It is a concept site for a fictional company, made to show what we build. Client projects appear here only with the client’s permission.{% endif %}</p>
+    </header>
+    <h2 class="st-h3 st-work__grp">{% if bg %}Демонстрационни проекти{% else %}Demonstration projects{% endif %}</h2><p class="st-fine st-work__note">{% if bg %}Измислени фирми, създадени от NEONCUT LAB, за да покажат какво изграждаме. Резервациите, поръчките и плащанията в тях са симулирани.{% else %}Fictional companies built by NEONCUT LAB to show what we make. Bookings, orders and payments in them are simulated.{% endif %}</p><article class="st-case" data-st-reveal>
+      <div class="st-case__media">
+        <a class="st-browser" href="{{ R }}/pages/construction-demo" tabindex="-1" aria-hidden="true"><span class="st-browser__bar"><i></i><i></i><i></i><span class="st-browser__url"><b class="st-live"></b>{% if bg %}Работещ демо сайт{% else %}Live concept{% endif %}</span></span><span class="st-browser__view">{%- if images['st-vertex-desktop.jpg'] -%}{{ images['st-vertex-desktop.jpg'] | image_url: width: 2000 | image_tag: widths: '480, 720, 960, 1280, 1600, 2000', sizes: '(min-width: 990px) 60vw, 92vw', alt: 'Vertex Construction Group, concept website', loading: 'eager', fetchpriority: 'high' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span></a>
+        <a class="st-phone st-case__phone" href="{{ R }}/pages/construction-demo" tabindex="-1" aria-hidden="true"><span class="st-phone__view">{%- if images['st-vertex-phone.jpg'] -%}{{ images['st-vertex-phone.jpg'] | image_url: width: 2000 | image_tag: widths: '240, 360, 480', sizes: '(min-width: 990px) 14vw, 30vw', alt: 'Vertex concept on a phone', loading: 'lazy' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span></a>
+      </div>
+      <div class="st-case__body">
+        <p class="st-tagline">{% if bg %}Строителна фирма{% else %}Construction company{% endif %}</p>
+        <h2 class="st-h2" translate="no">Vertex Construction Group</h2>
+        <p>{% if bg %}Сайт с 13 страници за строителна фирма. Създаден да печели по-големи проекти: реализирани проекти на преден план, ясни услуги и лесен начин за запитване.{% else %}A 13-page website for a general contractor. Built to win bigger projects: proof of work up front, clear services and an easy way to ask for a quote.{% endif %}</p>
+        <ul class="st-list" role="list">
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}3D изглед на сграда в четири етапа на строеж{% else %}3D view of a building in four construction stages{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Проекти с филтър по сектор и шест подробно описани проекта{% else %}Projects filtered by sector, with six case studies{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Слайдер „преди и след“ и калкулатор на цена{% else %}Before and after slider and a cost estimator{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Форма за оферта в четири стъпки, която проверява всеки отговор (демо, не изпраща нищо){% else %}Four-step quote form that checks every answer (a demo, it sends nothing){% endif %}</li>
+        </ul>
+        <div class="st-actions"><a class="st-btn st-btn--ink" href="{{ R }}/pages/construction-demo">{% if bg %}Отворете сайта{% else %}Open the live site{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="st-link" href="{{ R }}/pages/vertex-case-study">{% if bg %}Прочетете техническия разбор{% else %}Read the technical case study{% endif %}</a><a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview?industry=construction">{% if bg %}Искам подобен сайт{% else %}Get a website like this{% endif %}</a></div>
+      </div>
+    </article><h2 class="st-h3 st-work__grp">{% if bg %}Клиентски проекти{% else %}Client projects{% endif %}</h2><p class="st-work__note">{% if bg %}Публикуваме клиентски проекти само с писменото съгласие на клиента. Първите ще се появят тук.{% else %}We publish client projects only with the client's written permission. The first ones will appear here.{% endif %}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Our work",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

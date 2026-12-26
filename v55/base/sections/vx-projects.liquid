@@ -1,0 +1,71 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-grid-lines" aria-hidden="true"><div class="vx-wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="vx-wrap" style="position:relative">
+<p class="vx-mono vx-eyebrow">{% if bg %}Проекти{% else %}Projects{% endif %}</p>
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}Работа, която издържа{% else %}Work that stands{% endif %}</span></span><span class="l"><span>{% if bg %}проверката на времето.{% else %}the test of time.{% endif %}</span></span></h1>
+<p class="vx-lead" style="color:#c9cdd1">{% if bg %}Шест скорошни проекта в пет сектора. Филтрирайте по вид и отворете проект, за да видите цялата история.{% else %}Six recent projects across five sectors. Filter by type, then open any project for the full story.{% endif %}</p>
+</div>
+</section>
+<section class="vx-sec--tight" aria-label="{% if bg %}Списък с проекти{% else %}Project list{% endif %}">
+<div class="vx-wrap">
+<div class="vx-filter" role="group" aria-label="{% if bg %}Филтрирайте проектите по сектор{% else %}Filter projects by sector{% endif %}" data-filter>
+<button class="vx-chip" type="button" aria-pressed="true" data-f="all">{% if bg %}Всички{% else %}All{% endif %}<sup>6</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="residential">{% if bg %}Жилищни{% else %}Residential{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="commercial">{% if bg %}Търговски{% else %}Commercial{% endif %}<sup>2</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="industrial">{% if bg %}Индустриални{% else %}Industrial{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="renovation">{% if bg %}Реновация{% else %}Renovation{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="infrastructure">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}<sup>1</sup></button>
+</div>
+<p class="vx-count vx-mono" aria-live="polite" data-count-out>{% if bg %}Проекти: 6{% else %}Showing 6 projects{% endif %}</p>
+<div class="vx-pgrid" data-grid>
+<article class="vx-card is-wide" data-cat="commercial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-meridian" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-meridian.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Meridian Office Campus" %}{% else %}{% assign vxa = "Meridian Office Campus visualisation" %}{% endif %}{{ images['vx-meridian.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Meridian Office Campus{% else %}Meridian Office Campus visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Търговски{% else %}Commercial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Meridian Office Campus</h2><span class="vx-mono">2026</span></div>
+<p>{% if bg %}Три офис сгради около озеленен двор, построени на две фази, докато първите наематели се нанасят.{% else %}Three office buildings around a planted courtyard, built in two phases while the first tenants moved in.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="residential" data-reveal>
+<a href="{{ r }}/pages/construction-demo-linden" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-linden.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Linden Residences" %}{% else %}{% assign vxa = "Linden Residences visualisation" %}{% endif %}{{ images['vx-linden.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Linden Residences{% else %}Linden Residences visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Жилищни{% else %}Residential{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Linden Residences</h2><span class="vx-mono">2025</span></div>
+<p>{% if bg %}112 жилища над партер с магазини и просторни балкони към всеки апартамент.{% else %}112 homes over a ground floor of shops, with deep balconies on every apartment.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="industrial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-northgate" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-northgate.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Northgate Logistics Hub" %}{% else %}{% assign vxa = "Northgate Logistics Hub visualisation" %}{% endif %}{{ images['vx-northgate.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Northgate Logistics Hub{% else %}Northgate Logistics Hub visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Индустриални{% else %}Industrial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Northgate Logistics Hub</h2><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Дистрибуторски център от 26 400 m² с 30 товарни рампи и изцяло соларен покрив.{% else %}A 26,400 m² distribution centre with 30 dock doors and a full solar roof.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="renovation" data-reveal>
+<a href="{{ r }}/pages/construction-demo-foundry" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-foundry_after.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Foundry Lane Lofts" %}{% else %}{% assign vxa = "Foundry Lane Lofts visualisation" %}{% endif %}{{ images['vx-foundry_after.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Foundry Lane Lofts{% else %}Foundry Lane Lofts visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Реновация{% else %}Renovation{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Foundry Lane Lofts</h2><span class="vx-mono">2025</span></div>
+<p>{% if bg %}Изоставена леярна от 20-те години на XX век, превърната в 64 лофта с нов стъклен покривен етаж.{% else %}A derelict 1920s foundry turned into 64 lofts with a new glass rooftop level.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card is-wide" data-cat="infrastructure" data-reveal>
+<a href="{{ r }}/pages/construction-demo-kestrel" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-kestrel.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Kestrel Footbridge" %}{% else %}{% assign vxa = "Kestrel Footbridge visualisation" %}{% endif %}{{ images['vx-kestrel.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Kestrel Footbridge{% else %}Kestrel Footbridge visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Kestrel Footbridge</h2><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Наклонен дъгов мост от 140 м за пешеходци и велосипедисти, монтиран за една нощ.{% else %}A 140 m inclined arch bridge for walking and cycling, lifted into place in one night.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="commercial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-aster" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-aster.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Aster Medical Centre" %}{% else %}{% assign vxa = "Aster Medical Centre visualisation" %}{% endif %}{{ images['vx-aster.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Aster Medical Centre{% else %}Aster Medical Centre visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Търговски{% else %}Commercial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Aster Medical Centre</h2><span class="vx-mono">2026</span></div>
+<p>{% if bg %}Четириетажен амбулаторен център с фасада от дървени ламели и изцяло остъклен обществен партер.{% else %}A four storey outpatient centre with a timber fin facade and a fully glazed public ground floor.{% endif %}</p>
+</a>
+</article>
+</div>
+</div>
+</section>
+
+{% schema %}
+{"name": "VX projects", "settings": []}
+{% endschema %}

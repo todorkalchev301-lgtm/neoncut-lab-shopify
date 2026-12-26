@@ -1,0 +1,48 @@
+{%- comment -%} Structured data for search engines: who we are (home page only). FAQ, service and product data live in their sections. Company details come from the nc.legal locale keys. {%- endcomment -%}
+{%- if request.page_type == 'index' -%}
+  {%- liquid
+    assign org_name = settings.nc_brand_name | default: shop.name | strip
+    assign origin = request.origin
+    assign search_target = origin | append: routes.search_url | append: '?q={search_term_string}'
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": {{ origin | append: '/#organization' | json }},
+          "name": {{ org_name | json }},
+          "legalName": {{ 'nc.legal.name' | t | json }},
+          "url": {{ origin | append: '/' | json }},
+          {%- if settings.favicon != blank %}
+          "logo": {{ settings.favicon | image_url: width: 512 | prepend: 'https:' | json }},
+          {%- endif %}
+          "description": {{ 'nc.seo.home_description' | t | json }},
+          "areaServed": "Worldwide", "telephone": "+359894200838", "email": "info@neoncutlab.com", "founder": { "@type": "Person", "name": "Todor Kalchev", "jobTitle": "Founder" },
+          "identifier": { "@type": "PropertyValue", "propertyID": "UIC", "value": {{ 'nc.legal.uic' | t | json }} },
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": {{ 'nc.legal.street' | t | json }},
+            "addressLocality": {{ 'nc.legal.city' | t | json }},
+            "postalCode": {{ 'nc.legal.zip' | t | json }},
+            "addressCountry": "BG"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ origin | append: '/#website' | json }},
+          "url": {{ origin | append: '/' | json }},
+          "name": {{ org_name | json }},
+          "inLanguage": {{ request.locale.iso_code | json }},
+          "publisher": { "@id": {{ origin | append: '/#organization' | json }} },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {{ search_target | json }},
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}

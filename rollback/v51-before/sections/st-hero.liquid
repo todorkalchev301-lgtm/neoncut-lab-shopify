@@ -1,0 +1,47 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-hero">
+  <div class="st-wrap st-hero__grid">
+    <div class="st-hero__copy">
+      <h1 class="st-eyebrow">{% if bg %}Студио за уеб дизайн и разработка: сайтове, редизайн, поддръжка{% else %}Web Design &amp; Development Studio: websites, redesign, maintenance{% endif %}</h1>
+      <p class="st-h1">{% if bg %}Вашият бизнес заслужава <span class="st-h1__b">професионален сайт.</span>{% else %}Your business deserves <span class="st-h1__b">a professional website.</span>{% endif %}</p>
+      <p class="st-lead">{% if bg %}Професионални сайтове от 299 €. Вижте персонална концепция, преди да платите.{% else %}Professional websites from €299. See a personalised concept before you pay.{% endif %}</p>
+      <div class="st-actions">
+        <a class="st-btn st-btn--red" href="{{ R }}/pages/price-calculator">{% if bg %}Изчислете цената си{% else %}Calculate Your Price{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get a Free Website Concept{% endif %}</a>
+      </div>
+      {% render "nc-proof", bg: bg %}
+      <ul class="st-hero__facts" role="list">
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Ясни цени на сайта{% else %}Transparent prices{% endif %}</li>
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Безплатна концепция без ангажимент{% else %}Free concept, no obligation{% endif %}</li>
+        <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Фиксирана писмена оферта{% else %}Fixed written quote{% endif %}</li><li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Сайтът е на ваше име{% else %}Your site, in your name{% endif %}</li>
+      </ul><p class="st-hero__fd">{% if bg %}Говорете директно с основателя Тодор Калчев:{% else %}Talk directly to Todor Kalchev, the founder:{% endif %} <a href="tel:+359894200838" translate="no">+359 89 420 0838</a></p>
+    </div>
+    <div class="st-hero__visual">
+      {% render 'nc-hero-sites', bg: bg %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Home hero",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nc-service-product",
+      "settings": {
+        "back_collection": "website-services",
+        "show_dynamic_checkout": true,
+        "guarantee_title": "Money-back guarantee",
+        "guarantee_text": "Not happy with the first draft? Tell us within 7 days and we remake it or refund you in full.",
+        "next_heading": "What happens next",
+        "step_1": "Pay securely. You get an order confirmation by email.",
+        "step_2": "We read your brief and ask if anything is missing.",
+        "step_3": "Your first draft arrives within 72 hours.",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-2",
+        "card_label": "NEONCUT LAB",
+        "card_note": "9:16, 1:1 and 16:9. First draft within 72 hours.",
+        "web_card_note": "Landing pages, websites and Shopify stores. Reply within one working day.",
+        "web_step_3": "We confirm the scope and the date, then send you a preview link."
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to send you?",
+            "answer": "<p>A short brief: what you sell, who it's for and where the video will run. Add product photos, a logo or links to videos you like if you have them.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How fast will I get my video?",
+            "answer": "<p>The first draft arrives within 72 hours after we receive your brief.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I don't like it?",
+            "answer": "<p>Revision rounds are included. And if you don't love the first draft, tell us within 7 days: we remake it or refund you in full.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use the videos in paid ads?",
+            "answer": "<p>Yes. Commercial usage rights are included for your brand's ads, social media and website.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Before you order",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a>.</p>",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

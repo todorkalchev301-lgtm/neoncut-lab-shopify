@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nc_request": {
+      "type": "nc-request",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "anchor": "request",
+        "label": "Free video idea",
+        "heading": "Get a free idea for your next video",
+        "text": "<p>Tell us what you sell. Within one working day you get three opening hooks and a short script outline for a 15-second video. Free, with no obligation.</p>",
+        "note": "One free idea per business. We do not add you to a mailing list.",
+        "form_name": "Free video idea",
+        "form_title": "Your business",
+        "company_label": "",
+        "show_website": true,
+        "select_label": "Where will the video run?",
+        "select_options": "Not sure yet, TikTok, Instagram Reels, Facebook and Instagram ads, YouTube, My website",
+        "body_label": "What do you sell, and who buys it?",
+        "body_placeholder": "For example: handmade candles, bought as gifts by women aged 25 to 45",
+        "submit_label": "Send me an idea",
+        "success_title": "Thanks, your idea is on its way.",
+        "success_text": "You get three hooks and a script outline by email within one working day."
+      },
+      "blocks": {
+        "p1": { "type": "point", "settings": { "title": "Three hooks", "text": "Three ways to open the video in the first two seconds, written for your product and your buyers." } },
+        "p2": { "type": "point", "settings": { "title": "A script outline", "text": "What is shown and what is said, scene by scene, for a 15-second video." } },
+        "p3": { "type": "point", "settings": { "title": "No obligation", "text": "Use the idea yourself or have us make the video. No sales calls." } }
+      },
+      "block_order": ["p1", "p2", "p3"]
+    },
+    "nc_faq": {
+      "type": "nc-faq",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "About the free idea",
+        "intro": "<p>Want to see finished videos first? <a href=\"/pages/work\">Browse our sample work</a>.</p>"
+      },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "Is it really free?", "answer": "<p>Yes. You get three hooks and a script outline by email. There is nothing to pay and nobody calls you.</p>" } },
+        "q2": { "type": "faq", "settings": { "question": "What do you need from me?", "answer": "<p>What you sell, who buys it and where the video will run. A link to your website or profile helps us write for your style.</p>" } },
+        "q3": { "type": "faq", "settings": { "question": "What happens after I get the idea?", "answer": "<p>If you like it, we make it as your free first video. If not, the idea is yours to use.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["nc_request", "nc_faq"]
+}

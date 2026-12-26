@@ -1,0 +1,174 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+{%- capture minus -%}<span aria-hidden="true">&minus;</span>{%- endcapture -%}
+<div class="st nc-cx" id="NcPc" data-lang="{% if bg %}bg{% else %}en{% endif %}">
+  <div class="st-wrap">
+    <header class="st-pagehead">
+      <p class="st-eyebrow">{% if bg %}Калкулатор на цена{% else %}Price calculator{% endif %}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Изчислете цената на сайта си.{% else %}Calculate your website price.{% endif %}</h1>
+      <p class="st-lead">{% if bg %}Изберете само това, което ви трябва, и вижте цената веднага. Калкулаторът дава ориентировъчна цена, а не обвързваща оферта. Преди да платите, получавате фиксирана писмена оферта.{% else %}Choose only what you need and see the price straight away. The calculator gives an estimate, not a binding quote. You get a fixed written quote before you pay.{% endif %}</p>
+    </header>
+    <div class="nc-cx__grid">
+      <form class="nc-cx__cfg" id="NcPcCfg" onsubmit="return false" aria-label="{% if bg %}Конфигурация на сайта{% else %}Website configuration{% endif %}">
+        <fieldset class="nc-cx__step">
+          <legend><span class="nc-cx__n">1</span>{% if bg %}Какво ви трябва?{% else %}What do you need?{% endif %}</legend>
+          <div class="nc-cx__bases">
+            <label class="nc-cx__base"><input type="radio" name="b" value="new" checked><span class="nc-cx__bt">{% if bg %}Нов сайт{% else %}New website{% endif %}</span><span class="nc-cx__bp">{% render 'nc-eur', n: 299, bg: bg %}</span><span class="nc-cx__bd">{% if bg %}1 стандартна страница е включена. Добавяте страници, колкото ви трябват.{% else %}1 standard page included. Add as many pages as you need.{% endif %}</span></label>
+            <label class="nc-cx__base"><input type="radio" name="b" value="redesign"><span class="nc-cx__bt">{% if bg %}Редизайн{% else %}Redesign{% endif %}</span><span class="nc-cx__bp">{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 449, bg: bg %}</span><span class="nc-cx__bd">{% if bg %}До 5 стандартни страници на сегашната ви платформа.{% else %}Up to 5 standard pages on your current platform.{% endif %}</span></label>
+            <label class="nc-cx__base"><input type="radio" name="b" value="shop"><span class="nc-cx__bt">{% if bg %}Онлайн магазин{% else %}Online store{% endif %}</span><span class="nc-cx__bp">{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 1399, bg: bg %}</span><span class="nc-cx__bd">{% if bg %}Shopify, 5 информационни страници и 20 продукта.{% else %}Shopify, 5 content pages and 20 products.{% endif %}</span></label>
+            <label class="nc-cx__base"><input type="radio" name="b" value="3d"><span class="nc-cx__bt">{% if bg %}Интерактивен 3D сайт{% else %}Interactive 3D website{% endif %}</span><span class="nc-cx__bp">{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 2199, bg: bg %}</span><span class="nc-cx__bd">{% if bg %}До 5 стандартни страници, след технически преглед.{% else %}Up to 5 standard pages, after a technical review.{% endif %}</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="nc-cx__step">
+          <legend><span class="nc-cx__n">2</span>{% if bg %}Размер{% else %}Size{% endif %}</legend>
+          <div class="nc-cx__row"><label for="NcPcPages">{% if bg %}Стандартни страници{% else %}Standard pages{% endif %}</label><div class="nc-cx__num"><button type="button" data-step="-1" data-for="NcPcPages" aria-label="{% if bg %}Една страница по-малко{% else %}One page less{% endif %}">{{ minus }}</button><input id="NcPcPages" type="number" min="1" max="40" value="1" inputmode="numeric" aria-describedby="NcPcPagesHint"><button type="button" data-step="1" data-for="NcPcPages" aria-label="{% if bg %}Една страница повече{% else %}One page more{% endif %}">+</button></div><p class="nc-cx__hint" id="NcPcPagesHint">{% if bg %}Включена: 1. Всяка допълнителна: 45 €.{% else %}Included: 1. Each extra page: €45.{% endif %}</p></div>
+          <div class="nc-cx__row" data-only="shop" hidden><label for="NcPcProd">{% if bg %}Продукти{% else %}Products{% endif %}</label><div class="nc-cx__num"><button type="button" data-step="-10" data-for="NcPcProd" aria-label="{% if bg %}10 продукта по-малко{% else %}10 products less{% endif %}">{{ minus }}</button><input id="NcPcProd" type="number" min="1" max="500" value="20" inputmode="numeric" aria-describedby="NcPcProdHint"><button type="button" data-step="10" data-for="NcPcProd" aria-label="{% if bg %}10 продукта повече{% else %}10 products more{% endif %}">+</button></div><p class="nc-cx__hint" id="NcPcProdHint">{% if bg %}Включени са 20. Всеки следващи 10: 49 €.{% else %}20 included. Each 10 more: €49.{% endif %}</p></div>
+          <div class="nc-cx__row"><label for="NcPcLangs">{% if bg %}Езици{% else %}Languages{% endif %}</label><div class="nc-cx__num"><button type="button" data-step="-1" data-for="NcPcLangs" aria-label="{% if bg %}Един език по-малко{% else %}One language less{% endif %}">{{ minus }}</button><input id="NcPcLangs" type="number" min="1" max="4" value="1" inputmode="numeric" aria-describedby="NcPcLangHint"><button type="button" data-step="1" data-for="NcPcLangs" aria-label="{% if bg %}Един език повече{% else %}One language more{% endif %}">+</button></div><p class="nc-cx__hint" id="NcPcLangHint">{% if bg %}Включен е 1 език. Всеки допълнителен: 99 € за всеки 5 стандартни страници, с преводи, които ни дадете.{% else %}1 language included. Each extra language: €99 for every 5 standard pages, using translations you supply.{% endif %}</p></div>
+        </fieldset>
+        <fieldset class="nc-cx__step">
+          <legend><span class="nc-cx__n">3</span>{% if bg %}Допълнения{% else %}Extras{% endif %}</legend>
+          <ul class="nc-cx__adds" role="list">
+            <li><label><input type="checkbox" data-add="an"><span>{% if bg %}Google Analytics и Search Console{% else %}Analytics and Search Console setup{% endif %}<small>{% if bg %}Виждате откъде идват посетителите.{% else %}See where your visitors come from.{% endif %}</small></span><b>{% render 'nc-eur', n: 39, bg: bg %}</b></label><em data-inc="an" hidden>{% if bg %}Включено в онлайн магазина.{% else %}Included in the online store.{% endif %}</em></li>
+            <li><label><input type="checkbox" data-add="gbp"><span>{% if bg %}Настройка на Google Business Profile{% else %}Google Business Profile setup{% endif %}<small>{% if bg %}За да ви намират в Google Maps.{% else %}So people find you on Google Maps.{% endif %}</small></span><b>{% render 'nc-eur', n: 49, bg: bg %}</b></label></li>
+            <li><label><input type="checkbox" data-add="form"><span>{% if bg %}Разширена форма за контакт{% else %}Advanced contact form{% endif %}<small>{% if bg %}Допълнителни полета, прикачени файлове или условни въпроси.{% else %}Extra fields, file upload or conditional questions.{% endif %}</small></span><b>{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 59, bg: bg %}</b></label></li>
+            <li><label><input type="checkbox" data-add="anim"><span>{% if bg %}Сложни анимации{% else %}Advanced animations{% endif %}<small>{% if bg %}Анимации по мярка в ключовите секции.{% else %}Custom motion on key sections.{% endif %}</small></span><b>{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 129, bg: bg %}</b></label><em data-inc="anim" hidden>{% if bg %}Включено в 3D сайта.{% else %}Included in the 3D website.{% endif %}</em></li>
+            <li><label><input type="checkbox" data-add="seo"><span>{% if bg %}Разширено SEO{% else %}Extended SEO{% endif %}<small>{% if bg %}По-задълбочена SEO работа, цена за всеки 5 стандартни страници.{% else %}Deeper SEO work, priced for every 5 standard pages.{% endif %}</small></span><b>{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 129, bg: bg %}</b></label></li>
+            <li><label><input type="checkbox" data-add="book"><span>{% if bg %}Интеграция за резервации{% else %}Booking integration{% endif %}<small>{% if bg %}Свързваме стандартен инструмент за резервации, който използвате.{% else %}We connect a standard booking tool you use.{% endif %}</small></span><b>{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 149, bg: bg %}</b></label></li>
+            <li><label><input type="checkbox" data-add="copy"><span>{% if bg %}Писане на текстове{% else %}Copywriting{% endif %}<small>{% if bg %}Пишем текстовете, цена за всеки 3 стандартни страници.{% else %}We write your texts, priced for every 3 standard pages.{% endif %}</small></span><b>{% if bg %}от{% else %}from{% endif %} {% render 'nc-eur', n: 149, bg: bg %}</b></label>
+              <div class="nc-cx__row nc-cx__sub" id="NcPcCopyRow" hidden><label for="NcPcCopyN">{% if bg %}Страници с нови текстове{% else %}Pages to write{% endif %}</label><div class="nc-cx__num"><button type="button" data-step="-1" data-for="NcPcCopyN" aria-label="{% if bg %}Една страница по-малко{% else %}One page less{% endif %}">{{ minus }}</button><input id="NcPcCopyN" type="number" min="1" max="40" value="1" inputmode="numeric"><button type="button" data-step="1" data-for="NcPcCopyN" aria-label="{% if bg %}Една страница повече{% else %}One page more{% endif %}">+</button></div></div></li>
+            <li><label><input type="checkbox" data-add="custom"><span>{% if bg %}Нещо по поръчка{% else %}Something custom{% endif %}<small>{% if bg %}Интеграция, приложение, калкулатор или специална логика.{% else %}An integration, an app, a calculator or special logic.{% endif %}</small></span><b>{% if bg %}Оферта{% else %}Quoted{% endif %}</b></label></li>
+          </ul>
+        </fieldset>
+        <fieldset class="nc-cx__step">
+          <legend><span class="nc-cx__n">4</span>{% if bg %}Поддръжка след старта, по желание{% else %}Care after launch, optional{% endif %}</legend>
+          <div class="nc-cx__care">
+            <label><input type="radio" name="c" value="0" checked><span><b>{% if bg %}Без поддръжка{% else %}No care plan{% endif %}</b><small>{% if bg %}Може да я добавите по-късно.{% else %}You can add it later.{% endif %}</small></span></label>
+            <label><input type="radio" name="c" value="1"><span><b>{% if bg %}Основна поддръжка{% else %}Essential Care{% endif %}, {% render 'nc-eur', n: 49, bg: bg %}</b><small>{% if bg %}До 30 минути редакции на месец.{% else %}Up to 30 minutes of edits a month.{% endif %}</small></span></label>
+            <label><input type="radio" name="c" value="2"><span><b>{% if bg %}Бизнес поддръжка{% else %}Business Care{% endif %}, {% render 'nc-eur', n: 99, bg: bg %}</b><small>{% if bg %}До 2 часа редакции на месец.{% else %}Up to 2 hours of edits a month.{% endif %}</small></span></label>
+            <label><input type="radio" name="c" value="3"><span><b>{% if bg %}Премиум поддръжка{% else %}Premium Growth{% endif %}, {% render 'nc-eur', n: 199, bg: bg %}</b><small>{% if bg %}До 4 часа редакции на месец.{% else %}Up to 4 hours of edits a month.{% endif %}</small></span></label>
+          </div>
+          <p class="nc-cx__hint">{% if bg %}Цените са на месец. Плаща се месец по месец, без автоматично подновяване.{% else %}Prices are per month. Paid month by month, with no automatic renewal.{% endif %}</p>
+        </fieldset>
+        <label class="nc-cx__tog"><input type="checkbox" id="NcPc3pOn">{% if bg %}Покажете разходите, които плащате на други{% else %}Show the costs you pay to others{% endif %}</label>
+      </form>
+      <aside class="nc-cx__sum" aria-labelledby="NcPcSumH">
+        <div class="nc-cx__box">
+          <h2 class="st-h3" id="NcPcSumH">{% if bg %}Вашата ориентировъчна цена{% else %}Your estimate{% endif %}</h2>
+          <ul class="nc-cx__lines" id="NcPcLines" role="list"><li><span>{% if bg %}Нов сайт, 1 стандартна страница{% else %}New website, 1 standard page{% endif %}</span><span>{% render 'nc-eur', n: 299, bg: bg %}</span></li></ul>
+          <dl class="nc-cx__tot" aria-live="polite"><div><dt>{% if bg %}Еднократно{% else %}One-time{% endif %}</dt><dd id="NcPcOne">{% render 'nc-eur', n: 299, bg: bg %}</dd></div><div><dt>{% if bg %}Месечно{% else %}Monthly{% endif %}</dt><dd id="NcPcMon">{% if bg %}Без поддръжка{% else %}No care plan{% endif %}</dd></div><div><dt>{% if bg %}Първа година, ориентировъчно{% else %}First year estimate{% endif %}</dt><dd id="NcPcYear">{% render 'nc-eur', n: 299, bg: bg %}</dd></div></dl>
+          <p class="nc-cx__rec" id="NcPcRec" hidden></p>
+          <p class="nc-cx__bun" id="NcPcBun" hidden></p>
+          <div class="nc-cx__flags" id="NcPcFlags" hidden></div>
+          <div class="nc-cx__3p" id="NcPc3p" hidden></div>
+          <a class="st-btn st-btn--red st-btn--block" href="#NcPcReq" id="NcPcGo">{% if bg %}Заявете безплатна концепция с тази конфигурация{% else %}Request a Free Concept With This Configuration{% endif %}</a>
+          <p class="st-fine">{% if bg %}Ориентировъчна цена, а не обвързваща оферта. Цените са в евро, без ДДС, защото не сме регистрирани по ДДС. Сумата за първата година включва 12 месеца от избрания план, а всеки месец се плаща отделно.{% else %}An estimate, not a binding quote. Prices in euro, with no VAT added because we are not VAT registered. The first-year figure includes 12 months of the chosen plan, and each month is paid separately.{% endif %}</p>
+        </div>
+      </aside>
+    </div>
+    <div class="nc-cx__bar"><span>{% if bg %}Еднократно{% else %}One-time{% endif %}</span><b id="NcPcBar">{% render 'nc-eur', n: 299, bg: bg %}</b><a href="#NcPcSumH">{% if bg %}Разбивка{% else %}Breakdown{% endif %}</a></div>
+    <noscript><p class="st-fine">{% if bg %}Калкулаторът има нужда от JavaScript. Всички цени са на{% else %}The calculator needs JavaScript. Every price is on the{% endif %} <a href="{{ R }}/pages/pricing">{% if bg %}страницата с цени{% else %}pricing page{% endif %}</a>.</p></noscript>
+    <section class="nc-cx__req" id="NcPcReq" aria-labelledby="NcPcReqH">
+      <h2 class="st-h2" id="NcPcReqH">{% if bg %}Заявете безплатна концепция{% else %}Request your free concept{% endif %}</h2>
+      <p class="st-lead">{% if bg %}Конфигурацията и ориентировъчната цена се прикачват към заявката. Проверяваме я ръчно, уточняваме обхвата и изпращаме фиксирана писмена оферта преди всяко плащане. Безплатна концепция правим за подходящи проекти, по една на бизнес.{% else %}Your configuration and estimate are attached to this request. We check it by hand, confirm the scope and send a fixed written quote before any payment. We make free concepts for projects that are a good fit, one per business.{% endif %}</p>
+      {%- form 'contact', id: 'NcCalcForm', class: 'nc-cx__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="st-ok" role="status" tabindex="-1"><h3 class="st-h3">{% if bg %}Благодарим, заявката ви е получена.{% else %}Thank you, your request is in.{% endif %}</h3><p>{% if bg %}Отговаряме от info@neoncutlab.com. Сумите от калкулатора са ориентировъчни, окончателна е писмената оферта.{% else %}We reply from info@neoncutlab.com. The calculator figures are an estimate, and the written quote is final.{% endif %}</p></div>
+        {%- else -%}
+          {%- if form.errors -%}<p class="nc-cx__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <input type="hidden" name="contact[Form]" value="Price calculator">
+          <input type="hidden" name="contact[Language]" value="{{ request.locale.iso_code }}">
+          <input type="hidden" name="contact[Page]" value="{{ request.path }}">
+          <input type="hidden" name="contact[Configuration]" id="NcPcFCfg" value="">
+          <input type="hidden" name="contact[Estimate one-time EUR]" id="NcPcFOne" value="">
+          <input type="hidden" name="contact[Care monthly EUR]" id="NcPcFMon" value="">
+          <input type="hidden" name="contact[First year EUR]" id="NcPcFYear" value="">
+          <input type="hidden" name="contact[Recommended package]" id="NcPcFRec" value="">
+          <input type="hidden" name="contact[Needs manual quote]" id="NcPcFQuote" value="">
+          <input type="hidden" name="contact[Configuration code]" id="NcPcFCode" value="">
+          <div class="nc-cx__hp" aria-hidden="true"><label>Fax<input type="text" name="contact[Fax]" tabindex="-1" autocomplete="off"></label></div>
+          <div class="nc-cx__fields">
+            <label>{% if bg %}Име{% else %}Name{% endif %}<input type="text" name="contact[name]" required autocomplete="name"></label>
+            <label>{% if bg %}Имейл{% else %}Email{% endif %}<input type="email" name="contact[email]" required autocomplete="email"></label>
+            <label>{% if bg %}Телефон{% else %}Phone{% endif %} <small>{% if bg %}по желание{% else %}optional{% endif %}</small><input type="tel" name="contact[Phone]" autocomplete="tel"></label>
+            <label>{% if bg %}Фирма или сайт{% else %}Business name or website{% endif %} <small>{% if bg %}по желание{% else %}optional{% endif %}</small><input type="text" name="contact[Business]"></label>
+            <label class="is-wide">{% if bg %}Нещо друго, което да знаем?{% else %}Anything else we should know?{% endif %} <small>{% if bg %}по желание{% else %}optional{% endif %}</small><textarea name="contact[body]" rows="4"></textarea></label>
+          </div>
+          <p class="nc-cx__note">{% if bg %}С изпращането се съгласявате да използваме данните ви, за да отговорим на заявката.{% else %}By sending, you agree that we use your details to answer this request.{% endif %} <a href="{{ R }}/pages/privacy-policy">{% if bg %}Политика за поверителност{% else %}Privacy policy{% endif %}</a>.</p>
+          <button class="st-btn st-btn--red" type="submit">{% if bg %}Заявете безплатна концепция с тази конфигурация{% else %}Request a Free Concept With This Configuration{% endif %}</button>
+        {%- endif -%}
+      {%- endform -%}
+    </section>
+  </div>
+</div>
+<style>
+.nc-cx [hidden]{display:none!important}.nc-cx__grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:990px){.nc-cx__grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}.nc-cx__sum{position:sticky;top:96px}}
+.nc-cx__step{border:0;margin:0 0 30px;padding:0;min-width:0}
+.nc-cx__step legend{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.08rem;margin:0 0 14px;padding:0}
+.nc-cx__n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--nc-ink,#141414);color:#fff;font-size:.8rem;flex:none}
+.nc-cx__bases{display:grid;gap:10px}
+@media(min-width:600px){.nc-cx__bases,.nc-cx__care{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nc-cx__base{position:relative;display:grid;gap:3px;padding:16px 16px 16px 46px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;cursor:pointer;transition:border-color .16s cubic-bezier(.2,.7,.2,1),box-shadow .16s cubic-bezier(.2,.7,.2,1)}
+.nc-cx__base input{position:absolute;left:16px;top:19px;width:18px;height:18px;margin:0;accent-color:#c4341b}
+.nc-cx__base:has(input:checked),.nc-cx__care label:has(input:checked){border-color:#c4341b;box-shadow:inset 0 0 0 1px #c4341b}
+.nc-cx__bt{font-weight:600}
+.nc-cx__bp{font-weight:600;color:color-mix(in srgb,#c4341b 86%,#141414)}
+.nc-cx__bd,.nc-cx__hint{font-size:.88rem;opacity:.8;margin:0}
+.nc-cx__row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.nc-cx__row .nc-cx__hint{grid-column:1/-1}
+.nc-cx__row>label{font-weight:600}
+.nc-cx__num{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;overflow:hidden}
+.nc-cx__num button{width:44px;height:44px;border:0;background:transparent;font-size:1.2rem;line-height:1;cursor:pointer;color:inherit}
+.nc-cx__num button:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.nc-cx__num input{width:56px;height:44px;border:0;text-align:center;font:inherit;font-weight:600;background:transparent;color:inherit;-moz-appearance:textfield;appearance:textfield}
+.nc-cx__num input::-webkit-inner-spin-button,.nc-cx__num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nc-cx__adds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nc-cx__adds>li{border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:12px;padding:12px 14px}
+.nc-cx__adds label{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;cursor:pointer}
+.nc-cx__adds input[type=checkbox],.nc-cx__tog input,.nc-cx__care input{width:18px;height:18px;margin:2px 0 0;accent-color:#c4341b;flex:none}
+.nc-cx__adds b{font-weight:600;white-space:nowrap}
+.nc-cx__adds small,.nc-cx__care small{display:block;opacity:.75;font-size:.85rem}
+.nc-cx__adds input:disabled+span{opacity:.55}
+.nc-cx__adds em{display:block;font-style:normal;font-size:.85rem;margin:6px 0 0 30px;color:color-mix(in srgb,#c4341b 86%,#141414)}
+.nc-cx__sub{margin:8px 0 0 30px;border-bottom:0;padding-bottom:0}
+.nc-cx__care{display:grid;gap:8px;margin-bottom:8px}
+.nc-cx__care label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:12px;cursor:pointer}
+.nc-cx__tog{display:flex;gap:10px;align-items:center;cursor:pointer}
+.nc-cx__box{border-radius:18px;padding:24px;background:var(--nc-ink,#141414);color:#f4f1ea}
+.nc-cx__box .st-fine{color:inherit;opacity:.75;margin:14px 0 0}
+.nc-cx__box .st-h3{color:inherit}
+.nc-cx__lines{list-style:none;margin:14px 0;padding:0;font-size:.93rem}
+.nc-cx__lines li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14)}
+.nc-cx__lines li span:last-child{white-space:nowrap;font-weight:600}
+.nc-cx__tot{margin:0 0 16px;display:grid;gap:6px}
+.nc-cx__tot div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.nc-cx__tot dt{opacity:.8}
+.nc-cx__tot dd{margin:0;font-weight:700;white-space:nowrap}
+.nc-cx__tot div:first-child dd{font-size:1.6rem}
+.nc-cx__rec,.nc-cx__bun{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:rgba(244,241,234,.1);font-size:.92rem}
+.nc-cx__rec{border-left:3px solid #e0573d}
+.nc-cx__flags p,.nc-cx__3p p{margin:0 0 8px;font-size:.88rem;opacity:.85}
+.nc-cx__bar{display:none}
+@media(max-width:989px){.nc-cx.is-js .nc-cx__bar{display:flex;position:sticky;bottom:0;z-index:5;align-items:center;gap:12px;padding:12px 88px 12px 16px;margin:16px 0 0;border-radius:14px 14px 0 0;background:var(--nc-ink,#141414);color:#f4f1ea;font-size:.92rem}.nc-cx__bar b{font-size:1.1rem}.nc-cx__bar a{margin-left:auto;color:inherit;text-decoration:underline}}
+.nc-cx__req .st-h2{margin:0 0 18px;line-height:1.1}.nc-cx__req{margin-top:56px;max-width:760px;scroll-margin-top:90px}
+.nc-cx__fields{display:grid;gap:14px;margin:18px 0}
+@media(min-width:600px){.nc-cx__fields{grid-template-columns:1fr 1fr}.nc-cx__fields .is-wide{grid-column:1/-1}}
+.nc-cx__fields label{display:grid;gap:6px;font-weight:600;font-size:.93rem}
+.nc-cx__fields small{font-weight:400;opacity:.7}
+.nc-cx__fields input,.nc-cx__fields textarea{font:inherit;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:10px;background:transparent;color:inherit;min-height:46px}
+.nc-cx__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nc-cx__note{font-size:.88rem;opacity:.8}
+.nc-cx__err{color:#b3261e}
+</style>
+<script src="{{ 'nc-pcalc.js' | asset_url }}" defer></script>
+{% schema %}
+{"name":"NC Price calculator","tag":"section","class":"st-sec","settings":[]}
+{% endschema %}

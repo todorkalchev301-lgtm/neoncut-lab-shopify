@@ -1,0 +1,115 @@
+{%- comment -%} Service and Offer structured data for service pages. Bundle prices come from nc-bundle-data, the single price source. {%- endcomment -%}
+{%- if request.page_type == 'page' -%}
+{%- liquid
+  assign org_name = settings.nc_brand_name | default: shop.name | strip
+  assign bgl = false
+  if request.locale.iso_code == 'bg'
+    assign bgl = true
+  endif
+  assign kind = ''
+  case page.handle
+    when 'launch-website'
+      assign kind = 'one'
+      assign p = '349'
+      assign px = '349'
+    when 'business-website'
+      assign kind = 'one'
+      assign p = '649'
+      assign px = '649'
+    when 'premium-website'
+      assign kind = 'one'
+      assign p = '1199'
+      assign px = '1199'
+    when 'ecommerce-website'
+      assign kind = 'from'
+      assign p = '1399'
+      assign px = '1399'
+    when 'signature-3d-website'
+      assign kind = 'from'
+      assign p = '2199'
+      assign px = '2199'
+    when 'website-redesign'
+      assign kind = 'from'
+      assign p = '449'
+      assign px = '449'
+    when 'website-maintenance'
+      assign kind = 'month'
+    when 'website-editing'
+      assign kind = 'edit'
+    when 'digital-start-bundle'
+      assign kind = 'one'
+      assign p = '699'
+      assign px = '699'
+    when 'business-growth-bundle'
+      assign kind = 'one'
+      assign p = '1449'
+      assign px = '1449'
+    when 'premium-brand-bundle'
+      assign kind = 'one'
+      assign p = '2599'
+      assign px = '2599'
+    when 'ecommerce-growth-bundle'
+      assign kind = 'from'
+      assign p = '3199'
+      assign px = '3199'
+    when 'signature-experience-bundle'
+      assign kind = 'from'
+      assign p = '4399'
+      assign px = '4399'
+    when 'website-revival-bundle'
+      assign kind = 'from'
+      assign p = '749'
+      assign px = '749'
+  endcase
+  assign cur = p
+  if page.handle contains '-bundle'
+    capture nc_bd
+      render 'nc-bundle-data'
+    endcapture
+    assign nc_rows = nc_bd | strip | split: '#'
+    for r in nc_rows
+      assign g = r | split: '~'
+      assign gk = g[0] | append: '-bundle'
+      if gk == page.handle
+        assign cur = g[1]
+        assign p = g[9]
+        assign px = g[1]
+      endif
+    endfor
+  endif
+-%}
+{%- if kind != '' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ page.title | json }},
+  "serviceType": {{ page.title | json }},
+  {%- if page_description != blank %}
+  "description": {{ page_description | json }},
+  {%- endif %}
+  "url": {{ canonical_url | json }},
+  "areaServed": "Worldwide",
+  "availableLanguage": ["en", "bg"],
+  "provider": { "@type": "Organization", "@id": {{ request.origin | append: '/#organization' | json }}, "name": {{ org_name | json }}, "url": {{ request.origin | append: '/' | json }} },
+  {%- if kind == 'one' %}
+  "offers": { "@type": "Offer", "price": {{ cur | json }}, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": {{ canonical_url | json }} }
+  {%- elsif kind == 'from' %}
+  "offers": { "@type": "Offer", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": {{ canonical_url | json }}, "priceSpecification": { "@type": "PriceSpecification", "minPrice": {{ cur }}, "priceCurrency": "EUR" } }
+  {%- elsif kind == 'month' %}
+  "offers": [
+    { "@type": "Offer", "name": {% if bgl %}"Основна поддръжка"{% else %}"Essential Care"{% endif %}, "price": "49", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 49, "priceCurrency": "EUR", "unitText": "MONTH" } },
+    { "@type": "Offer", "name": {% if bgl %}"Бизнес поддръжка"{% else %}"Business Care"{% endif %}, "price": "99", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 99, "priceCurrency": "EUR", "unitText": "MONTH" } },
+    { "@type": "Offer", "name": {% if bgl %}"Премиум поддръжка и развитие"{% else %}"Premium Growth"{% endif %}, "price": "199", "priceCurrency": "EUR", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 199, "priceCurrency": "EUR", "unitText": "MONTH" } }
+  ]
+  {%- else %}
+  "offers": [
+    { "@type": "Offer", "name": {% if bgl %}"Малка промяна"{% else %}"Small change"{% endif %}, "price": "18", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": {% if bgl %}"Средна промяна"{% else %}"Medium change"{% endif %}, "price": "54", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": {% if bgl %}"Голяма промяна"{% else %}"Large change"{% endif %}, "price": "119", "priceCurrency": "EUR" }
+  ]
+  {%- endif %}
+}
+</script>
+{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,156 @@
+{%- liquid
+  assign cards = section.blocks | where: 'type', 'prompt'
+  assign facts = section.blocks | where: 'type', 'fact'
+  assign test = section.settings.test_product
+  assign cols = ''
+  assign cols_m = ''
+  assign nw = 0
+  for b in cards
+    case b.settings.format
+      when 'tall'
+        assign r = '0.5625fr'
+      when 'square'
+        assign r = '1fr'
+      when 'portrait'
+        assign r = '0.8fr'
+      else
+        assign r = '1.7778fr'
+    endcase
+    assign cols = cols | append: ' minmax(0, ' | append: r | append: ')'
+    if b.settings.format != 'wide'
+      assign nw = nw | plus: 1
+      if nw <= 2
+        assign cols_m = cols_m | append: ' minmax(0, ' | append: r | append: ')'
+      endif
+    endif
+  endfor
+  if cols_m == ''
+    assign cols_m = ' minmax(0, 1fr)'
+  endif
+  assign nw = 0
+-%}
+<section class="nc nc-hero color-{{ section.settings.color_scheme }}" aria-labelledby="NcHeroTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <h1 class="nc-hero__title" id="NcHeroTitle-{{ section.id }}">
+      <span>{{ section.settings.headline_1 | escape }}</span>
+      {% if section.settings.headline_2 != blank %}<em>{{ section.settings.headline_2 | escape }}</em>{% endif %}
+    </h1>
+    <div class="nc-hero__intro">
+      <div class="nc-hero__copy">
+        <div class="nc-lead">{{ section.settings.subheading }}</div>
+        {%- if section.settings.price_products != blank -%}
+          <ul class="nc-hero__prices" role="list">
+            {%- for p in section.settings.price_products -%}
+              {%- assign pk = 'nc.hero_p.' | append: p.handle | replace: '-', '_' -%}
+              {%- capture pl -%}{{ pk | t }}{%- endcapture -%}
+              {%- if pl contains 'translation missing' -%}{%- assign pl = p.title -%}{%- endif -%}
+              <li><a class="nc-hero__price" href="{{ p.url }}"><span>{{ pl }}</span> <span class="nc-hero__pp"><small>{{ 'nc.from' | t }}</small> <b>{% render 'nc-sale', mode: 'money', h: p.handle, amount: p.price_min %}</b></span></a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="nc-hero__cta">
+      <div class="nc-actions">
+        {%- if section.settings.primary_label != blank -%}
+          <a class="nc-btn nc-btn--primary" href="{% render 'nc-url', url: section.settings.primary_link, fallback: '/pages/pricing' %}">{{ section.settings.primary_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_link != blank and section.settings.secondary_label != blank -%}
+          <a class="nc-btn nc-btn--ghost" href="{% render 'nc-url', url: section.settings.secondary_link, fallback: '/pages/contact' %}">{{ section.settings.secondary_label | escape }}</a>
+        {%- elsif test != blank and section.settings.secondary_label != blank -%}
+          <a class="nc-btn nc-btn--ghost" href="{{ test.url }}">{% if test.price == 0 %}{{ 'nc.free_cta' | t }}{% else %}{{ section.settings.secondary_label | escape }} <span class="nc-btn__meta">{% render 'nc-money', amount: test.price %}</span>{% endif %}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.finder_label != blank -%}
+        <a class="nc-hero__finder" href="{% render 'nc-url', url: section.settings.finder_link, fallback: '/pages/who-its-for#finder' %}">{{ section.settings.finder_label | escape }}<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      {%- endif -%}
+      </div>
+    </div>
+
+    {%- if cards.size > 0 -%}
+      <ul class="nc-reel" role="list" style="--nc-reel-cols:{{ cols }}; --nc-reel-cols-m:{{ cols_m }};">
+        {%- for b in cards -%}
+          {%- liquid
+            assign has_media = false
+            if b.settings.video != blank or b.settings.image != blank
+              assign has_media = true
+            endif
+          -%}
+          <li class="nc-reel__item nc-reel__item--{{ b.settings.format }}{% if b.settings.format != 'wide' %}{% assign nw = nw | plus: 1 %}{% if nw > 2 %} nc-reel__item--m-hide{% endif %}{% endif %}" {{ b.shopify_attributes }}>
+            <div class="nc nc-reel__frame nc-reel__frame--{{ b.settings.format }} color-{{ b.settings.color_scheme }}{% if has_media %} nc-reel__frame--media{% endif %}" data-nc-tilt="6">
+              {%- if b.settings.video != blank -%}
+                {%- liquid
+                  assign m_hide = false
+                  if b.settings.format != 'wide' and nw > 2
+                    assign m_hide = true
+                  endif
+                -%}
+                {% render 'nc-video', video: b.settings.video, desktop_only: m_hide, lazy: true, poster_img: true, priority: forloop.first, sizes: '(min-width: 990px) 30vw, 44vw' %}
+              {%- elsif b.settings.image != blank -%}
+                {{ b.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: b.settings.image.alt }}
+              {%- endif -%}
+              {%- if b.settings.label != blank -%}
+                <span class="nc-reel__format">{% if forloop.first %}<span class="nc-rec" aria-hidden="true"></span>{% endif %}{{ b.settings.label | escape }}</span>
+              {%- endif -%}
+              {%- if b.settings.caption != blank -%}
+                <p class="nc-reel__caption">{{ b.settings.caption | escape }}</p>
+              {%- endif -%}
+            </div>
+            {%- if b.settings.prompt != blank -%}
+              <p class="nc-reel__brief"><strong>{{ 'nc.brief' | t }}</strong><q>{{ b.settings.prompt | escape }}</q></p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if facts.size > 0 -%}
+      <ul class="nc-facts" role="list">
+        {%- for b in facts -%}
+          <li class="nc-fact" {{ b.shopify_attributes }}><span class="nc-fact__value">{{ b.settings.value | escape }}</span><span class="nc-label">{{ b.settings.label | escape }}</span></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Hero",
+  "tag": "div",
+  "class": "nc-section-wrapper",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "headline_1", "label": "Headline", "default": "Video and social media, handled." },
+    { "type": "text", "id": "headline_2", "label": "Headline, second line (accent)", "default": "Made by people. Sped up by smart tools." },
+    { "type": "richtext", "id": "subheading", "label": "Intro", "default": "<p>We turn your idea, product or script into ready-to-post videos: ads, commercials, presenter videos and more. First draft within 72 hours.</p>" },
+    { "type": "text", "id": "primary_label", "label": "Primary button", "default": "See prices" },
+    { "type": "text", "id": "primary_link", "label": "Primary button link", "info": "A link such as /pages/pricing", "default": "/pages/pricing" },
+    { "type": "product", "id": "test_product", "label": "Test video product (second button)" },
+    { "type": "text", "id": "secondary_label", "label": "Second button", "default": "Order a test video" },
+    { "type": "text", "id": "secondary_link", "label": "Second button link", "info": "Leave empty to link to the free first video" },
+    { "type": "text", "id": "finder_label", "label": "Small link under the buttons", "default": "Not sure which service fits? Answer 3 questions" },
+    { "type": "text", "id": "finder_link", "label": "Small link URL", "default": "/pages/who-its-for#finder" },
+    { "type": "product_list", "id": "price_products", "label": "Starting prices under the intro", "limit": 4 }
+  ],
+  "blocks": [
+    { "type": "prompt", "name": "Format card", "settings": [
+      { "type": "select", "id": "format", "label": "Format", "default": "tall", "options": [
+        { "value": "portrait", "label": "4:5 portrait" }, { "value": "tall", "label": "9:16 vertical" }, { "value": "square", "label": "1:1 square" }, { "value": "wide", "label": "16:9 wide" }
+      ] },
+      { "type": "text", "id": "label", "label": "Format label", "default": "9:16 for TikTok, Reels and Shorts" },
+      { "type": "text", "id": "caption", "label": "Title on the card", "default": "This could be your product." },
+      { "type": "textarea", "id": "prompt", "label": "Client brief under the card", "default": "Our new sneaker on wet asphalt at night. Make it feel premium." },
+      { "type": "color_scheme", "id": "color_scheme", "label": "Card color scheme", "default": "scheme-4" },
+      { "type": "header", "content": "Media" },
+      { "type": "paragraph", "content": "A still or a clip from one of your videos replaces the colour card." },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "video", "id": "video", "label": "Video" }
+    ] },
+    { "type": "fact", "name": "Fact", "settings": [
+      { "type": "text", "id": "value", "label": "Value", "default": "72 hours" },
+      { "type": "text", "id": "label", "label": "Label", "default": "First draft" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Hero", "blocks": [ { "type": "prompt" }, { "type": "fact" } ] } ]
+}
+{% endschema %}

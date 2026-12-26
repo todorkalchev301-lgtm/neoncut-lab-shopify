@@ -1,0 +1,68 @@
+{%- doc -%}
+  Christmas sale panel: the four discount levels from the shop metafield nc_sale.xmas, the days left and links to the prices.
+  Shows only while the sale runs (see snippets/nc-sale.liquid).
+{%- enddoc -%}
+{%- capture xs_live -%}{% render 'nc-sale', mode: 'live' %}{%- endcapture -%}
+{%- if xs_live != blank -%}
+{%- liquid
+  assign xs = shop.metafields.nc_sale.xmas.value
+  assign xs_end = xs['end'] | plus: 0
+  assign xs_now = 'now' | date: '%s' | plus: 0
+  assign xs_days = xs_end | minus: xs_now | divided_by: 86400.0 | ceil
+  assign xs_many = 'nc.sale.days' | t
+  if xs_days > 1
+    assign xs_left = xs_many | replace: '[n]', xs_days
+  else
+    assign xs_left = 'nc.sale.day1' | t
+  endif
+  assign tiers = '30,20,15,10' | split: ','
+-%}
+<div class="nc nc-xs" data-nc-xs>
+  <div class="nc-wrap">
+    <div class="nc-xs__box">
+      <div class="nc-xs__head">
+        <p class="nc-xs__kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>{{ 'nc.sale.sec_kicker' | t }}</p>
+        <h2 class="nc-xs__title">{{ 'nc.sale.sec_title' | t: max: xs.max }}</h2>
+        <p class="nc-xs__text">{{ 'nc.sale.sec_text' | t }}</p>
+        <p class="nc-xs__days" data-nc-xs-days data-end="{{ xs_end }}" data-one="{{ 'nc.sale.day1' | t | escape }}" data-many="{{ xs_many | escape }}">{{ xs_left }}</p>
+        <div class="nc-xs__actions">
+          {%- if section.settings.show_primary -%}<a class="nc-btn nc-btn--primary" href="{% render 'nc-url', url: '/pages/pricing' %}">{{ 'nc.sale.cta' | t }} <span aria-hidden="true">→</span></a>{%- endif -%}
+          <a class="nc-btn nc-btn--ghost" href="{% render 'nc-url', url: '/pages/pricing#bundles' %}">{{ 'nc.sale.cta_bundles' | t }}</a>
+        </div>
+      </div>
+      <ul class="nc-xs__tiers" role="list">
+        {%- for tr in tiers -%}
+          {%- liquid
+            assign k_t = 'nc.sale.t' | append: tr | append: '_title'
+            assign k_x = 'nc.sale.t' | append: tr | append: '_text'
+          -%}
+          <li class="nc-xs__tier nc-xs__tier--{{ tr }}">
+            <span class="nc-xs__pct">−{{ tr }}%</span>
+            <strong class="nc-xs__tt">{{ k_t | t }}</strong>
+            <span class="nc-xs__tx">{{ k_x | t }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Christmas sale",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_primary",
+      "label": "Show the button to the price list",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas sale"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="rv-ctl" aria-label="{% if bg %}Управление на сравнението{% else %}Comparison controls{% endif %}">
+  <a class="rv-ctl-h" href="#/">{% if bg %}Преди и след{% else %}Before and after{% endif %}</a>
+  <div class="rv-sw" role="group" aria-label="{% if bg %}Коя версия{% else %}Which version{% endif %}">
+    <button type="button" data-act="ver" data-arg="old" aria-pressed="false">{% if bg %}Стар сайт{% else %}Old site{% endif %}</button>
+    <button type="button" data-act="ver" data-arg="new" aria-pressed="false">{% if bg %}Нов сайт{% else %}New site{% endif %}</button>
+  </div>
+  <button type="button" class="rv-ph" data-act="phone" aria-pressed="false" hidden>{% if bg %}Покажете като на телефон{% else %}Show as on a phone{% endif %}</button>
+  <a class="rv-ctl-w" href="#/changes" data-nav="changes">{% if bg %}Какво се промени{% else %}What changed{% endif %}</a>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="rv-intro">
+    <div class="rv-intro-t"><h1>{% if bg %}Една фирма за градини, два сайта{% else %}One garden company, two websites{% endif %}</h1>
+    <p>{% if bg %}Revive Gardens е измислена семейна фирма. Вляво е сайтът, който би могла да има от 2009 година. Вдясно е какво прави един редизайн със същите текстове, цени и снимки. И двата работят, разгледайте ги.{% else %}Revive Gardens is a fictional family business. On the left is the site it could have had since 2009. On the right is what a redesign makes of the same words, prices and photographs. Both work, so walk through each of them.{% endif %}</p>
+    <p class="rv-go"><a class="rv-b" href="#/new">{% if bg %}Отворете новия сайт{% else %}Open the new site{% endif %}</a><a class="rv-b rv-b2" href="#/old">{% if bg %}Отворете стария сайт{% else %}Open the old site{% endif %}</a></p></div>
+    <div class="rv-cmp" data-cmp style="--x:50%">
+      <img {% if bg %}src="{{ 'nd-rv-shot-new-bg.webp' | asset_url }}" srcset="{{ 'nd-rv-shot-new-bg-s.webp' | asset_url }} 720w, {{ 'nd-rv-shot-new-bg.webp' | asset_url }} 1440w" sizes="100vw"{% else %}src="{{ 'nd-rv-shot-new-en.webp' | asset_url }}" srcset="{{ 'nd-rv-shot-new-en-s.webp' | asset_url }} 720w, {{ 'nd-rv-shot-new-en.webp' | asset_url }} 1440w" sizes="100vw"{% endif %} width="1440" height="830" fetchpriority="high" alt="{% if bg %}Начална страница на новия сайт на Revive Gardens{% else %}Home page of the new Revive Gardens site{% endif %}">
+      <img class="o" {% if bg %}src="{{ 'nd-rv-shot-old-bg.webp' | asset_url }}" srcset="{{ 'nd-rv-shot-old-bg-s.webp' | asset_url }} 720w, {{ 'nd-rv-shot-old-bg.webp' | asset_url }} 1440w" sizes="100vw"{% else %}src="{{ 'nd-rv-shot-old-en.webp' | asset_url }}" srcset="{{ 'nd-rv-shot-old-en-s.webp' | asset_url }} 720w, {{ 'nd-rv-shot-old-en.webp' | asset_url }} 1440w" sizes="100vw"{% endif %} width="1440" height="830" alt="{% if bg %}Начална страница на стария сайт на Revive Gardens{% else %}Home page of the old Revive Gardens site{% endif %}">
+      <span class="rv-tag l" aria-hidden="true">{% if bg %}стар{% else %}old{% endif %}</span><span class="rv-tag r" aria-hidden="true">{% if bg %}нов{% else %}new{% endif %}</span>
+      <input type="range" min="0" max="100" value="50" data-input="cmp" aria-label="{% if bg %}Плъзнете между стария и новия сайт{% else %}Slide between the old and the new site{% endif %}">
+    </div>
+  </section>
+  <section class="rv-list" aria-labelledby="rv-lh"><h2 id="rv-lh">{% if bg %}Преброено, не обещано{% else %}Counted, not promised{% endif %}</h2><p>{% if bg %}Това са числа от двата сайта в тази демонстрация. Те не говорят за продажби, защото измислена фирма няма такива.{% else %}These are numbers from the two sites in this demo. They say nothing about sales, because a fictional company has none.{% endif %}</p><div data-facts></div><p><a class="rv-l" href="#/changes">{% if bg %}Вижте всичките осем промени една до друга{% else %}See all eight changes side by side{% endif %}</a></p></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer hidden></footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=redesign&amp;industry=services&amp;demo=revive">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo REVIVE"}
+{% endschema %}

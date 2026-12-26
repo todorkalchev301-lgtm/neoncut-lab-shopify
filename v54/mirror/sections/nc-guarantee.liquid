@@ -1,0 +1,40 @@
+{%- liquid
+  assign big = section.settings.big | strip
+-%}
+<section class="nc nc-section nc-section--tight color-{{ section.settings.color_scheme }}" id="guarantee" aria-labelledby="NcGuaranteeTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc nc-coupon{% if big == blank %} nc-coupon--plain{% endif %} color-{{ section.settings.card_color_scheme }}">
+      {%- if big != blank -%}
+        <p class="nc-coupon__big" aria-hidden="true">{{ big | escape }}</p>
+      {%- else -%}
+        <h2 class="nc-h2" id="NcGuaranteeTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="nc-coupon__body">
+        {%- if big != blank -%}
+          <h2 class="nc-h2" id="NcGuaranteeTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        <div class="nc-lead">{{ section.settings.text }}</div>
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <a class="nc-btn nc-btn--ghost" href="{% render 'nc-url', url: section.settings.link %}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Guarantee",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Text color scheme", "default": "scheme-3" },
+    { "type": "text", "id": "big", "label": "Big number (optional)", "info": "Leave empty for a plain heading and text layout." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our commitments" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>A defined scope, a written quotation and agreed revision rounds before any work starts.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our commitments" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [ { "name": "NC · Guarantee" } ]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{%- comment -%}
+  NEONCUT LAB — page curtain colours, logo and flag. Runs before first paint, so a page reached through a link opens
+  from under the curtain (assets/nc-motion.css). The flag is set by assets/nc-motion.js when a link is followed.
+  The logo (snippets/nc-curtain-logo.liquid) goes in as a data URI, so it is on screen in the new page's first frame
+  with no font or file to wait for. With the logo turned off in theme settings, the curtain shows the text label.
+  Under reduced motion the same flag gives a soft cross-fade instead. Off in the theme editor.
+{%- endcomment -%}
+{%- liquid
+  assign nc_cs = settings.color_schemes['scheme-1'].settings
+  assign nc_label = settings.nc_curtain_label | default: shop.name | strip | replace: '"', '' | replace: '\', '' | replace: '<', ''
+-%}
+<style>
+  :root {
+    --nc-curtain-ink: {{ nc_cs.foreground_heading | default: '#161513' }};
+    --nc-curtain-paper: {{ nc_cs.background | default: '#f6f4ef' }};
+    --nc-curtain-red: {{ nc_cs.primary | default: '#c4341b' }};
+    {%- if settings.nc_curtain_logo == false %}
+    --nc-curtain-label: "{{ nc_label }}";
+    --nc-curtain-logo: none;
+    {%- else -%}
+      {%- capture nc_logo -%}{%- render 'nc-curtain-logo' -%}{%- endcapture %}
+    --nc-curtain-label: "";
+    --nc-curtain-logo: url("data:image/svg+xml;base64,{{ nc_logo | strip | base64_encode }}");
+    {%- endif %}
+  }
+</style>
+<script>
+  (function (d) {
+    if (d.classList.contains('shopify-design-mode')) return;
+    try {
+      var t = Number(sessionStorage.getItem('nc-nav'));
+      sessionStorage.removeItem('nc-nav');
+      if (t && Date.now() - t < 6000) d.classList.add('nc-cin');
+    } catch (e) {}
+  })(document.documentElement);
+</script>

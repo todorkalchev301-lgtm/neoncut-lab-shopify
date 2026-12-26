@@ -1,0 +1,72 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="or-top">
+  <a class="or-logo" href="#/" aria-label="ORIGIN, {% if bg %}начало{% else %}home{% endif %}">origin</a>
+  <nav class="or-nav" aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/coffee" data-nav="coffee">{% if bg %}Кафе{% else %}Coffee{% endif %}</a>
+    <a href="#roastery">{% if bg %}Пекарната{% else %}The roastery{% endif %}</a>
+    <a href="#/contact" data-nav="contact">{% if bg %}Контакти{% else %}Contact{% endif %}</a>
+  </nav>
+  <a class="or-listbtn" href="#/order" data-nav="order">{% if bg %}Поръчка{% else %}Order{% endif %} <b data-n hidden></b></a>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="or-hero">
+    <div class="or-hero-t">
+      <h1>{% if bg %}Кафе, в което още личи вкусът на плода.{% else %}Coffee that still tastes of the fruit it grew in.{% endif %}</h1>
+      <div class="or-hero-s">
+        <p>{% if bg %}Шест кафета, изпечени на малки партиди всеки вторник и петък. Вие казвате какъв вкус обичате, ние изпращаме пакета.{% else %}Six coffees, roasted in small batches every Tuesday and Friday. You tell us what you like in a cup, we send the bag.{% endif %}</p>
+        <p class="or-roast" data-last></p>
+        <a class="or-btn" href="#taste">{% if bg %}Изберете по вкус{% else %}Choose by taste{% endif %}</a>
+      </div>
+    </div>
+    <div class="or-line"><img src="{{ 'nd-or-line.webp' | asset_url }}" srcset="{{ 'nd-or-line-s.webp' | asset_url }} 1000w, {{ 'nd-or-line-m.webp' | asset_url }} 960w, {{ 'nd-or-line.webp' | asset_url }} 2200w" sizes="(max-width:700px) 88vw, 100vw" width="2200" height="710" fetchpriority="high" alt="{% if bg %}Шест пакета кафе Origin в редица с рисунки на лешник, боровинки, череши, грейпфрут, ябълка и шоколад{% else %}Six Origin coffee bags in a row with drawings of a hazelnut, blueberries, cherries, grapefruit, an apple and chocolate{% endif %}"><ul data-line></ul></div>
+  </section>
+  <section class="or-taste" id="taste" aria-labelledby="or-th">
+    <h2 id="or-th">{% if bg %}Какво обичате в чашата?{% else %}What do you like in the cup?{% endif %}</h2>
+    <div data-taste></div>
+  </section>
+  <section class="or-why" id="roastery">
+    <img src="{{ 'nd-or-pour.webp' | asset_url }}" srcset="{{ 'nd-or-pour-s.webp' | asset_url }} 640w, {{ 'nd-or-pour-m.webp' | asset_url }} 960w, {{ 'nd-or-pour.webp' | asset_url }} 2000w" sizes="(max-width:700px) 88vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="{% if bg %}Ръце наливат вода от меден чайник върху филтърно кафе{% else %}Hands pour water from a copper kettle over a filter coffee{% endif %}">
+    <div class="or-why-t">
+      <h2>{% if bg %}По дванайсет килограма наведнъж{% else %}Twelve kilos at a time{% endif %}</h2>
+      <p>{% if bg %}Малкият барабан ни позволява да спрем изпичането точно когато плодът още се усеща, а тревистият вкус вече го няма. Десет секунди повече и всички кафета на света стават еднакви.{% else %}A small drum lets us stop the roast on the second when the fruit is still there and the grassy taste is gone. Ten seconds more and every coffee in the world tastes the same.{% endif %}</p>
+      <p>{% if bg %}Опитваме всяка партида на следващата сутрин. Ако не е както трябва, не влиза в пакет.{% else %}We drink every batch the next morning. If it is not right, it does not go in a bag.{% endif %}</p>
+      <dl><div><dt>{% if bg %}Следващо изпичане{% else %}Next roast{% endif %}</dt><dd data-next></dd></div><div><dt>{% if bg %}В пакета{% else %}In the bag{% endif %}</dt><dd>{% if bg %}на другата сутрин{% else %}the next morning{% endif %}</dd></div><div><dt>{% if bg %}Най-добро{% else %}Best from{% endif %}</dt><dd>{% if bg %}от 5-ия до 40-ия ден{% else %}day 5 to day 40{% endif %}</dd></div></dl>
+    </div>
+  </section>
+  <section class="or-how" aria-labelledby="or-hh">
+    <h2 id="or-hh">{% if bg %}Как се поръчва{% else %}How to order{% endif %}</h2>
+    <ol>
+      <li><h3>{% if bg %}Изберете{% else %}Choose{% endif %}</h3><p>{% if bg %}Добавете пакетите, които искате, и кажете как приготвяте кафето. Ще го смелим или ще оставим зърната цели.{% else %}Add the bags you want and say how you make your coffee. We grind it for you or leave the beans whole.{% endif %}</p></li>
+      <li><h3>{% if bg %}Изпратете{% else %}Send{% endif %}</h3><p>{% if bg %}Получавате отговор с общата сума и датата на изпичане. Плащате при вземане или при доставка.{% else %}You get an answer with the total and the roast date. You pay when you collect or on delivery.{% endif %}</p></li>
+      <li><h3>{% if bg %}Пийте{% else %}Drink{% endif %}</h3><p>{% if bg %}Оставете го пет дни да почине и отворете пакета. Първият аромат си струва чакането.{% else %}Give it five days to rest, then open the bag. The first smell is worth the wait.{% endif %}</p></li>
+    </ol>
+  </section>
+  <section class="or-cafe">
+    <div><h2>{% if bg %}Имате заведение?{% else %}Do you run a café?{% endif %}</h2><p>{% if bg %}Носим две мостри, настройваме мелачката заедно с вашия барист и доставяме същото кафе всяка седмица.{% else %}We bring two samples, set the grinder with your barista and deliver the same coffee every week.{% endif %}</p><a class="or-btn or-btn-w" href="#/contact/cafe">{% if bg %}Поискайте мостра{% else %}Ask for a sample{% endif %}</a></div>
+    <img src="{{ 'nd-or-espresso.webp' | asset_url }}" srcset="{{ 'nd-or-espresso-s.webp' | asset_url }} 640w, {{ 'nd-or-espresso-m.webp' | asset_url }} 960w, {{ 'nd-or-espresso.webp' | asset_url }} 1000w" sizes="(max-width:700px) 88vw, 1200px" width="1000" height="1250" loading="lazy" decoding="async" alt="{% if bg %}Еспресо машина с дървена дръжка на приглушена светлина{% else %}Espresso machine with a wooden handle in dark light{% endif %}">
+  </section>
+  <section class="or-visit" aria-labelledby="or-vh">
+    <img src="{{ 'nd-or-table.webp' | asset_url }}" srcset="{{ 'nd-or-table-s.webp' | asset_url }} 640w, {{ 'nd-or-table-m.webp' | asset_url }} 960w, {{ 'nd-or-table.webp' | asset_url }} 1600w" sizes="(max-width:700px) 88vw, 1200px" width="1600" height="1100" loading="lazy" decoding="async" alt="{% if bg %}Прясно кафе, което се налива на маса, покрита със зърна{% else %}Fresh coffee being poured on a table covered with beans{% endif %}">
+    <div><h2 id="or-vh">{% if bg %}Елате, докато е топло{% else %}Come in while it is hot{% endif %}</h2><p>{% if bg %}В дните за печене вратата е отворена и винаги има нещо във филтъра. Деца и кучета са добре дошли, въпроси също.{% else %}On roasting days the door is open and there is always something in the filter. Children and dogs are welcome, questions too.{% endif %}</p>
+    <p class="or-addr"><strong>{% if bg %}Старото трамвайно депо, цех 4{% else %}Old Tram Depot, workshop 4{% endif %}</strong><br>{% if bg %}Вторник до петък, 9:00 до 18:00{% else %}Tuesday to Friday, 9:00 to 18:00{% endif %}<br>{% if bg %}Събота, 10:00 до 14:00{% else %}Saturday, 10:00 to 14:00{% endif %}</p><a class="or-link" href="#/contact">{% if bg %}Планирайте посещение{% else %}Plan a visit{% endif %}</a></div>
+  </section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="or-foot">
+  <p class="or-mark" aria-hidden="true">origin</p>
+  <div><p><a href="#/coffee">{% if bg %}Кафе{% else %}Coffee{% endif %}</a><a href="#roastery">{% if bg %}Пекарната{% else %}The roastery{% endif %}</a><a href="#/order">{% if bg %}Поръчка{% else %}Order{% endif %}</a><a href="#/contact/cafe">{% if bg %}За заведения{% else %}For cafés{% endif %}</a><a href="#/contact">{% if bg %}Контакти{% else %}Contact{% endif %}</a></p><p>{% if bg %}Старото трамвайно депо, цех 4{% else %}Old Tram Depot, workshop 4{% endif %}<br>hello@origin.example</p></div>
+</footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=launch&amp;industry=cafe&amp;demo=origin">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo ORIGIN"}
+{% endschema %}

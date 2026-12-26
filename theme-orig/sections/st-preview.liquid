@@ -1,0 +1,59 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-prev" id="free-preview">
+  <div class="st-wrap">
+    <div class="st-head" data-st-reveal>
+      <p class="st-eyebrow">{% if bg %}Безплатният преглед{% else %}The free preview{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Първо я вижте. После решете.{% else %}See it first. Then decide.{% endif %}</h2>
+    </div>
+    <ol class="st-steps" role="list">
+      <li data-st-reveal><span class="st-num">01</span><h3 class="st-h4">{% if bg %}Кандидатствайте{% else %}Apply{% endif %}</h3><p>{% if bg %}Четири кратки стъпки за бизнеса, целите и бюджета ви.{% else %}Four short steps about your business, your goals and your budget.{% endif %}</p></li>
+      <li data-st-reveal style="--i:1"><span class="st-num">02</span><h3 class="st-h4">{% if bg %}Преглеждаме я{% else %}We review it{% endif %}</h3><p>{% if bg %}Казваме ви честно дали сме подходящият екип за проекта.{% else %}We tell you honestly if we are the right fit. If we are not, we say so.{% endif %}</p></li>
+      <li data-st-reveal style="--i:2"><span class="st-num">03</span><h3 class="st-h4">{% if bg %}Получавате личен линк{% else %}You get a private link{% endif %}</h3><p>{% if bg %}Концепция на началната ви страница, създадена за вашия бизнес. Линкът е активен 30 дни.{% else %}A concept of your homepage, made for your business. The link works for 30 days.{% endif %}</p></li>
+      <li data-st-reveal style="--i:3"><span class="st-num">04</span><h3 class="st-h4">{% if bg %}Вие решавате{% else %}You decide{% endif %}</h3><p>{% if bg %}Одобрете я, поискайте промени, заявете пълна оферта или се откажете. Без ангажимент.{% else %}Approve it, ask for changes, get a full quote or walk away. No obligation.{% endif %}</p></li>
+    </ol>
+    <div class="st-incl" data-st-reveal>
+      <div>
+        <h3 class="st-h4">{% if bg %}Какво включва концепцията{% else %}What the preview includes{% endif %}</h3>
+        <ul class="st-list" role="list">
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Концепция на начална страница с вашето име, услуги и стил{% else %}A homepage concept with your name, services and style{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Изглед за компютър и телефон на личен линк{% else %}Desktop and phone view on a private link{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Бутони за отговор или за оферта{% else %}Buttons to give feedback or ask for a quote{% endif %}</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="st-h4">{% if bg %}Какво не включва{% else %}What it does not include{% endif %}</h3>
+        <ul class="st-list st-list--no" role="list">
+          <li><svg class="st-ico st-ico--no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{% if bg %}Готов сайт, програмен код или хостинг{% else %}A finished website, source code or hosting{% endif %}</li>
+          <li><svg class="st-ico st-ico--no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{% if bg %}Пълен онлайн магазин или сложно 3D{% else %}A full online store or extensive 3D{% endif %}</li>
+          <li><svg class="st-ico st-ico--no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{% if bg %}Неограничени промени или прехвърляне на домейн{% else %}Unlimited changes or a domain transfer{% endif %}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="st-actions st-actions--center" data-st-reveal><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get My Free Website Preview{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="st-fine st-fine--center">{% if bg %}По една концепция за бизнес. Изготвяме концепция, когато проектът е подходящ за нас.{% else %}One preview per business. We make previews when a project looks like a good fit.{% endif %}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Free preview steps",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

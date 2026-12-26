@@ -1,0 +1,70 @@
+{
+ "pages": {
+  "work": {
+   "en": [
+    "Website Design Portfolio: Six Working Demo Sites",
+    "Open six websites we designed and built for a hotel, a shop, a car service, an estate agency, a beauty studio and a construction company. All fictional, all working."
+   ],
+   "bg": [
+    "Портфолио: изработка на сайтове за шест бранша",
+    "Шест сайта, които проектирахме и изработихме: хотел, магазин, автосервиз, имоти, студио за красота и строителна фирма. Измислени фирми, работещи сайтове."
+   ]
+  },
+  "websites": {
+   "en": [
+    "Custom Website Design & Development Services",
+    "Custom website design and development for businesses in the UK and Europe: new websites, Shopify stores, redesigns and monthly care, with clear prices in euro."
+   ],
+   "bg": null
+  },
+  "website-redesign": {
+   "en": [
+    "Website Redesign Services from €449",
+    "Redesign your Shopify, WordPress or custom website. Free redesign concept first, SEO-safe migration with redirects, from €449 for up to 5 pages."
+   ],
+   "bg": [
+    "Редизайн на сайт от 449 €",
+    "Редизайн на сайт в Shopify, WordPress или изработен по поръчка. Първо безплатна концепция, SEO миграция с пренасочвания, от 449 € за до 5 страници."
+   ]
+  },
+  "for-real-estate": {
+   "en": [
+    "Real Estate Website Design & Development",
+    null
+   ],
+   "bg": null
+  },
+  "for-online-stores": {
+   "en": [
+    "Online Store Design & Development on Shopify",
+    null
+   ],
+   "bg": null
+  },
+  "for-hotels": {
+   "en": [
+    "Hotel & Guesthouse Website Design",
+    null
+   ],
+   "bg": null
+  },
+  "for-beauty-salons": {
+   "en": [
+    "Beauty Salon Website Design",
+    null
+   ],
+   "bg": null
+  },
+  "price-calculator": {
+   "en": [
+    "Website Price Calculator",
+    "Choose pages, languages and features and see the price of your website at once. An estimate in euro, followed by a written quote."
+   ],
+   "bg": [
+    "Калкулатор: цена за изработка на сайт",
+    "Изберете страници, езици и функции и вижте веднага ориентировъчна цена за вашия сайт в евро. След това получавате писмена оферта."
+   ]
+  }
+ },
+ "note": "Only when V5 is published. All other titles and descriptions already match the services and stay as they are. Demo pages are noindex and get their titles from their own layouts."
+}

@@ -1,0 +1,67 @@
+{%- comment -%}
+  How we work from A to Z: eleven steps from the first message to care after launch, and how we keep in
+  touch. Texts come from the language files (nc.how).
+{%- endcomment -%}
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+  assign cta_link = section.settings.cta_link | default: '#advisor'
+  assign contact_url = routes.root_url | append: '/pages/contact' | replace: '//', '/'
+-%}
+{{ 'nc-convert.css' | asset_url | stylesheet_tag }}
+<section class="nc nc-section nc-jr color-{{ section.settings.color_scheme }}" aria-labelledby="NcJrTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-jr__head">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.how.kicker' | t }}</p>
+      <{{ hx }} class="nc-h2" id="NcJrTitle-{{ section.id }}">{{ 'nc.how.heading' | t }}</{{ hx }}>
+      <p class="nc-jr__intro">{{ 'nc.how.intro' | t }}</p>
+    </div>
+    <div class="nc-jr__grid">
+      <ol class="nc-jr__steps" role="list">
+        {%- for n in (1..11) -%}
+          {%- liquid
+            assign wk = 'nc.how.s' | append: n | append: '_when'
+            assign tk = 'nc.how.s' | append: n | append: '_title'
+            assign xk = 'nc.how.s' | append: n | append: '_text'
+          -%}
+          <li class="nc-jr__step">
+            <span class="nc-jr__num" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+            <div class="nc-jr__body">
+              <p class="nc-jr__when">{{ wk | t }}</p>
+              <h3 class="nc-jr__title" data-no-split>{{ tk | t }}</h3>
+              <p class="nc-jr__text">{{ xk | t }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <aside class="nc-jr__side" aria-labelledby="NcJrTouch-{{ section.id }}">
+        <div class="nc-jr__box">
+          <h3 class="nc-jr__bt" id="NcJrTouch-{{ section.id }}" data-no-split>{{ 'nc.how.c_title' | t }}</h3>
+          <ul class="nc-jr__list" role="list">
+            <li>{{ 'nc.how.c1' | t }}</li>
+            <li>{{ 'nc.how.c2' | t }}</li>
+            <li>{{ 'nc.how.c3' | t }}</li>
+            <li>{{ 'nc.how.c4' | t }}</li>
+          </ul>
+          <a class="nc-btn nc-btn--primary nc-btn--block" href="{{ cta_link }}">{{ 'nc.how.cta' | t }}</a>
+          <a class="nc-btn nc-btn--ghost nc-btn--block" href="{{ contact_url }}">{{ 'nc.how.cta2' | t }}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · How we work A to Z",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "url", "id": "cta_link", "label": "Main button link", "info": "Empty: goes to the business check on the same page (#advisor)." },
+    { "type": "paragraph", "content": "Steps and texts come from the language files (nc.how)." }
+  ],
+  "presets": [ { "name": "NC · How we work A to Z" } ]
+}
+{% endschema %}

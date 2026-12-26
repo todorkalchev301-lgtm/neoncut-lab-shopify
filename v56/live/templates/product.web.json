@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nc-service-product",
+      "settings": {
+        "back_collection": "website-services",
+        "show_dynamic_checkout": true,
+        "guarantee_title": "Our commitments",
+        "guarantee_text": "A defined scope and a written quotation before work starts, agreed revision rounds, and defect correction for the period set in your project agreement.",
+        "next_heading": "What happens next",
+        "step_1": "Pay securely. You get an order confirmation by email.",
+        "step_2": "We read your brief and ask if anything is missing.",
+        "step_3": "We confirm the scope and the date, then send you a preview link.",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-2",
+        "card_label": "NEONCUT LAB",
+        "card_note": "Landing pages, websites and Shopify stores. Get instant AI assistance, 24/7. For complex requests, our team will follow up as soon as possible."
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q0": {
+          "type": "faq",
+          "settings": {
+            "question": "Who pays for the domain and hosting?",
+            "answer": "<p>You do, directly to the provider, so the domain and the account stay in your name. We help you choose a plan that fits and set everything up.</p>"
+          }
+        },
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Which platform do you build on?",
+            "answer": "<p>Online stores on Shopify. Landing pages and business websites on Shopify or WordPress, whichever suits you better. This site runs on Shopify, built by our team.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I edit the site myself?",
+            "answer": "<p>Yes. At handover you get a short guide that shows you how to change texts, photos and prices. If you would rather not, we can make the changes for you as <a href=\"/products/website-changes\">extra website changes</a>.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I need my texts and photos ready?",
+            "answer": "<p>No. Send what you have and we help you write the rest. We can also use licensed stock photos.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "I already have a site. Will I lose my Google rankings?",
+            "answer": "<p>No. With Website redesign we keep your address and the pages Google already knows, and add redirects for any links that change.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "What if I need more changes than my plan covers?",
+            "answer": "<p>Order <a href=\"/products/website-changes\">extra website changes</a> in any month you need them. Pick the size, small up to 30 minutes, medium up to 2 hours or large up to 5 hours, and pay only for that.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q3",
+        "q1",
+        "q0",
+        "q2",
+        "q5",
+        "q4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Before you order",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a>. Get instant AI assistance, 24/7. For complex requests, our team will follow up as soon as possible.</p>",
+        "extra": "web"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

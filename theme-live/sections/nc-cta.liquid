@@ -1,0 +1,30 @@
+{%- assign p = section.settings.product -%}
+<section class="nc nc-section nc-cta color-{{ section.settings.color_scheme }}" aria-labelledby="NcCtaTitle-{{ section.id }}">
+  <div class="nc-wrap nc-cta__inner">
+    <h2 class="nc-h2" id="NcCtaTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <div class="nc-cta__side">
+      {%- if section.settings.text != blank -%}<div class="nc-lead">{{ section.settings.text }}</div>{%- endif -%}
+      <div class="nc-actions">
+        {%- if p != blank and section.settings.primary_label != blank -%}<a class="nc-btn nc-btn--primary" href="{{ p.url }}">{% if p.price == 0 %}{{ 'nc.free_cta' | t }}{% else %}{{ section.settings.primary_label | escape }} <span class="nc-btn__meta">{% render 'nc-sale', mode: 'money', h: p.handle, amount: p.price %}</span>{% endif %}</a>{%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}<a class="nc-btn nc-btn--ghost" href="{% render 'nc-url', url: section.settings.secondary_link, fallback: '/pages/pricing' %}">{{ section.settings.secondary_label | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Final CTA",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your first video, ready within 72 hours." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Start small with a test video, or go straight to a package. Either way, the money-back guarantee has you covered.</p>" },
+    { "type": "product", "id": "product", "label": "Primary product" },
+    { "type": "text", "id": "primary_label", "label": "Primary button", "default": "Order a test video" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button", "default": "See all prices" },
+    { "type": "text", "id": "secondary_link", "label": "Secondary link", "default": "/pages/pricing" }
+  ],
+  "presets": [ { "name": "NC · Final CTA" } ]
+}
+{% endschema %}

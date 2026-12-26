@@ -1,0 +1,194 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-hero" aria-labelledby="hero-h">
+<div class="vx-hero__media"><img src="{{ 'vx-p-hero.webp' | asset_url }}" srcset="{{ 'vx-p-hero-s.webp' | asset_url }} 900w, {{ 'vx-p-hero.webp' | asset_url }} 2200w" sizes="100vw" width="2200" height="1467" alt="{% if bg %}Кулокран над покривите на града по залез{% else %}A tower crane above city rooftops at sunset{% endif %}" fetchpriority="high" decoding="async"></div>
+<div class="vx-grid-lines" aria-hidden="true"><div class="vx-wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="vx-hero__body"><div class="vx-wrap">
+<p class="vx-mono vx-eyebrow vx-hero__kick">{% if bg %}Генерален изпълнител от 1998 г.{% else %}General contractor since 1998{% endif %}</p>
+<h1 class="vx-h1 vx-lines vx-hero__h" id="hero-h"><span class="l"><span>{% if bg %}Един екип{% else %}One team{% endif %}</span></span><span class="l"><span>{% if bg %}за целия{% else %}for the whole{% endif %}</span></span><span class="l"><span>{% if bg %}строеж.{% else %}build.{% endif %}</span></span></h1>
+<p class="vx-hero__sub">{% if bg %}От първия чертеж до ключа, с един ръководител на проекта, на когото можете да се обадите, и писмен отчет всяка седмица.{% else %}From the first drawing to the keys, with one project lead you can call and a written report every week.{% endif %}</p>
+<div class="vx-hero__ctas"><a class="vx-btn" href="{{ r }}/pages/construction-demo-projects">{% if bg %}Разгледайте проектите{% else %}Explore Our Projects{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="vx-btn vx-btn--ghost" href="{{ r }}/pages/construction-demo-quote">{% if bg %}Поискайте оферта{% else %}Request a Quote{% endif %}</a></div>
+<div class="vx-hero__meta vx-mono">
+<p>{% if bg %}В момента на обекта{% else %}Now on site{% endif %}<strong>{% if bg %}Meridian Campus, фаза 2{% else %}Meridian Campus, phase 2{% endif %}</strong></p>
+<p>{% if bg %}Сектори{% else %}Sectors{% endif %}<strong>{% if bg %}От жилища до мостове{% else %}Homes to bridges{% endif %}</strong></p>
+<p>{% if bg %}Договори{% else %}Contracts{% endif %}<strong>{% if bg %}Генерално изпълнение, проектиране и изпълнение, управление{% else %}GC, design and build, CM{% endif %}</strong></p>
+<p>{% if bg %}Първи отговор{% else %}First reply{% endif %}<strong>{% if bg %}До 2 работни дни{% else %}Within 2 working days{% endif %}</strong></p>
+</div>
+</div></div>
+</section>
+
+<section class="vx-sec" aria-labelledby="intro-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Кои сме ние{% else %}Who we are{% endif %}</p><h2 class="vx-h2 vx-lines" id="intro-h"><span class="l"><span>{% if bg %}Сложни сгради с един отговорен екип.{% else %}Complex buildings, run by one accountable team.{% endif %}</span></span></h2><p class="vx-lead vx-muted" data-reveal>{% if bg %}Vertex планира, проектира и изгражда търговски, жилищни и инфраструктурни обекти за клиенти, които не могат да си позволят изненади. Един отговорен екип от първата скица до финалното предаване.{% else %}Vertex plans, engineers and builds commercial, residential and civil projects for clients who cannot afford surprises. One accountable team, from the first sketch to the final handover.{% endif %}</p></header>
+<div class="vx-figs" data-reveal>
+<div class="vx-fig"><b><span data-count="28">28</span></b><span>{% if bg %}години на обектите{% else %}years on site{% endif %}</span></div>
+<div class="vx-fig"><b><span data-count="214">214</span></b><span>{% if bg %}предадени проекта{% else %}projects handed over{% endif %}</span></div>
+<div class="vx-fig"><b><span data-count="1.9" data-dec="1">{% if bg %}1,9{% else %}1.9{% endif %}</span><sup>{% if bg %} млн. m²{% else %}M m²{% endif %}</sup></b><span>{% if bg %}построени в пет сектора{% else %}built across five sectors{% endif %}</span></div>
+<div class="vx-fig"><b><span data-count="86">86</span><sup>%</sup></b><span>{% if bg %}от работата е от постоянни клиенти{% else %}of work from repeat clients{% endif %}</span></div>
+</div>
+<p class="vx-note vx-mono">{% if bg %}Всички цифри в този демонстрационен сайт са примерни.{% else %}All figures on this concept site are illustrative.{% endif %}</p>
+</div>
+</section>
+
+<section class="vx-onsite" aria-labelledby="site-h">
+<div class="vx-wrap">
+<h2 class="vx-h2" id="site-h">{% if bg %}Един ден на обекта{% else %}A day on site{% endif %}</h2>
+<div class="vx-onsite__grid">
+<figure class="is-big"><img src="{{ 'vx-p-site.webp' | asset_url }}" srcset="{{ 'vx-p-site-s.webp' | asset_url }} 900w, {{ 'vx-p-site.webp' | asset_url }} 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1067" alt="{% if bg %}Технически ръководител с бяла каска наблюдава стоманобетонната конструкция{% else %}A site manager in a white helmet watching a concrete frame go up{% endif %}" loading="lazy" decoding="async"><figcaption>{% if bg %}Един технически ръководител отговаря за работата през деня и я записва в дневника.{% else %}One site manager answers for the day's work and writes it into the site diary.{% endif %}</figcaption></figure>
+<figure><img src="{{ 'vx-p-plans.webp' | asset_url }}" srcset="{{ 'vx-p-plans-s.webp' | asset_url }} 900w, {{ 'vx-p-plans.webp' | asset_url }} 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="1200" height="800" alt="{% if bg %}Ръце записват бележки върху чертежите{% else %}Hands writing notes on a clipboard over drawings{% endif %}" loading="lazy" decoding="async"><figcaption>{% if bg %}Всяка промяна се описва и остойностява, преди да се изпълни.{% else %}Every change is written down and priced before it is built.{% endif %}</figcaption></figure>
+<figure><img src="{{ 'vx-p-team.webp' | asset_url }}" srcset="{{ 'vx-p-team-s.webp' | asset_url }} 900w, {{ 'vx-p-team.webp' | asset_url }} 1200w" sizes="(max-width: 900px) 100vw, 36vw" width="1200" height="800" alt="{% if bg %}Екип с каски и светлоотразителни жилетки на инструктаж{% else %}A crew in helmets and high visibility vests gathered for a briefing{% endif %}" loading="lazy" decoding="async"><figcaption>{% if bg %}Екипите се събират сутрин, за да знае всеки какво следва.{% else %}The crews meet in the morning so everyone knows what comes next.{% endif %}</figcaption></figure>
+</div>
+<p class="vx-mono vx-onsite__note">{% if bg %}Снимките са илюстративни. Vertex е измислена компания.{% else %}The photos are illustrative. Vertex is a fictional company.{% endif %}</p>
+</div>
+</section>
+
+<section class="vx-sec vx-dark" aria-labelledby="stages-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Етапи на строежа{% else %}Build sequence{% endif %}</p><h2 class="vx-h2 vx-lines" id="stages-h"><span class="l"><span>{% if bg %}Вижте как се изгражда една сграда.{% else %}Watch a building come together.{% endif %}</span></span></h2><p class="vx-lead vx-muted" data-reveal>{% if bg %}Изберете етап или завъртете модела. Това е жива 3D сцена във вашия браузър, а не видео.{% else %}Pick a stage or drag the model to look around. This is a live 3D scene running in your browser, not a video.{% endif %}</p></header>
+<div class="vx-stages" data-stages data-module="{{ 'vx-3d.js' | asset_url }}">
+<div class="vx-stages__list" role="group" aria-label="{% if bg %}Етапи на строителството{% else %}Construction stages{% endif %}">
+<button class="vx-stage" type="button" aria-pressed="true" data-stage="0"><span class="vx-mono"><b>{% if bg %}Етап 01{% else %}Stage 01{% endif %}</b><span>1/4</span></span><strong>{% if bg %}Основи{% else %}Foundation{% endif %}</strong><p>{% if bg %}Пилоти, ростверци и стоманобетонна фундаментна плоча. Оттук започва пътят на всяко натоварване.{% else %}Piles, pile caps and a reinforced raft. Every load path starts here.{% endif %}</p><span class="bar" aria-hidden="true"></span></button>
+<button class="vx-stage" type="button" aria-pressed="false" data-stage="1"><span class="vx-mono"><b>{% if bg %}Етап 02{% else %}Stage 02{% endif %}</b><span>2/4</span></span><strong>{% if bg %}Конструкция{% else %}Structure{% endif %}</strong><p>{% if bg %}Бетонното ядро и стоманената конструкция растат етаж по етаж на шестдневен цикъл.{% else %}A concrete core and steel frame rise floor by floor on a six day cycle.{% endif %}</p><span class="bar" aria-hidden="true"></span></button>
+<button class="vx-stage" type="button" aria-pressed="false" data-stage="2"><span class="vx-mono"><b>{% if bg %}Етап 03{% else %}Stage 03{% endif %}</b><span>3/4</span></span><strong>{% if bg %}Обвивка{% else %}Envelope{% endif %}</strong><p>{% if bg %}Панелите на окачената фасада затварят сградата и пазят довършителните работи.{% else %}Curtain wall panels close the building in and protect the fit out.{% endif %}</p><span class="bar" aria-hidden="true"></span></button>
+<button class="vx-stage" type="button" aria-pressed="false" data-stage="3"><span class="vx-mono"><b>{% if bg %}Етап 04{% else %}Stage 04{% endif %}</b><span>4/4</span></span><strong>{% if bg %}Завършен{% else %}Completed{% endif %}</strong><p>{% if bg %}Озеленяване, пускане в експлоатация и предаване с цифрова екзекутивна документация.{% else %}Landscaping, commissioning and handover with digital as built records.{% endif %}</p><span class="bar" aria-hidden="true"></span></button>
+</div>
+<div class="vx-stages__view">
+<div class="vx-stages__fallback" data-fallback>{% if images['vx-stage-1.jpg'] %}{% if bg %}{% assign vxa = "Етап 01, основи, рендериран изглед на модела" %}{% else %}{% assign vxa = "Stage 01, Foundation, rendered view of the model" %}{% endif %}{{ images['vx-stage-1.jpg'] | image_url: width: 1320 | image_tag: widths: '640, 960, 1280, 1320', sizes: '(max-width: 960px) 100vw, 66vw', alt: vxa, class: 'is-0', loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:1320/880" role="img" aria-label="{% if bg %}Етап 01, основи, рендериран изглед на модела{% else %}Stage 01, Foundation, rendered view of the model{% endif %}"></span>{% endif %}{% if images['vx-stage-2.jpg'] %}{% if bg %}{% assign vxa = "Етап 02, конструкция, рендериран изглед на модела" %}{% else %}{% assign vxa = "Stage 02, Structure, rendered view of the model" %}{% endif %}{{ images['vx-stage-2.jpg'] | image_url: width: 1320 | image_tag: widths: '640, 960, 1280, 1320', sizes: '(max-width: 960px) 100vw, 66vw', alt: vxa, class: 'is-1', loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:1320/880" role="img" aria-label="{% if bg %}Етап 02, конструкция, рендериран изглед на модела{% else %}Stage 02, Structure, rendered view of the model{% endif %}"></span>{% endif %}{% if images['vx-stage-3.jpg'] %}{% if bg %}{% assign vxa = "Етап 03, обвивка, рендериран изглед на модела" %}{% else %}{% assign vxa = "Stage 03, Envelope, rendered view of the model" %}{% endif %}{{ images['vx-stage-3.jpg'] | image_url: width: 1320 | image_tag: widths: '640, 960, 1280, 1320', sizes: '(max-width: 960px) 100vw, 66vw', alt: vxa, class: 'is-2', loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:1320/880" role="img" aria-label="{% if bg %}Етап 03, обвивка, рендериран изглед на модела{% else %}Stage 03, Envelope, rendered view of the model{% endif %}"></span>{% endif %}{% if images['vx-stage-4.jpg'] %}{% if bg %}{% assign vxa = "Етап 04, завършена сграда, рендериран изглед на модела" %}{% else %}{% assign vxa = "Stage 04, Completed, rendered view of the model" %}{% endif %}{{ images['vx-stage-4.jpg'] | image_url: width: 1320 | image_tag: widths: '640, 960, 1280, 1320', sizes: '(max-width: 960px) 100vw, 66vw', alt: vxa, class: 'is-3', loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:1320/880" role="img" aria-label="{% if bg %}Етап 04, завършена сграда, рендериран изглед на модела{% else %}Stage 04, Completed, rendered view of the model{% endif %}"></span>{% endif %}</div>
+<p class="vx-stages__label vx-mono" aria-live="polite"><b>{% if bg %}Етап 01{% else %}Stage 01{% endif %}</b> {% if bg %}Основи{% else %}Foundation{% endif %}</p>
+<div class="vx-stages__hud vx-mono"><span data-hint>{% if bg %}Плъзнете за завъртане{% else %}Drag to orbit{% endif %}</span><span style="display:flex;gap:8px"><button type="button" data-autoplay aria-pressed="false">{% if bg %}Стартирайте 3D демонстрацията{% else %}Start tour{% endif %}</button><button type="button" data-reset>{% if bg %}Начален изглед{% else %}Reset view{% endif %}</button></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="vx-sec" aria-labelledby="svc-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Какво правим{% else %}What we do{% endif %}</p><h2 class="vx-h2 vx-lines" id="svc-h"><span class="l"><span>{% if bg %}Един партньор за всеки етап.{% else %}One partner for every phase.{% endif %}</span></span></h2></header>
+<ul class="vx-svc">
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#gc"><span class="n vx-mono">01</span><span class="t">{% if bg %}Генерално изпълнение{% else %}General contracting{% endif %}</span><span class="d">{% if bg %}Фиксиран обхват, фиксиран график, един отговорен партньор.{% else %}Fixed scope, fixed programme, one point of accountability.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#db"><span class="n vx-mono">02</span><span class="t">{% if bg %}Проектиране и изпълнение{% else %}Design and build{% endif %}</span><span class="d">{% if bg %}Архитектура, инженеринг и строителство с един договор.{% else %}Architecture, engineering and construction under one contract.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#cm"><span class="n vx-mono">03</span><span class="t">{% if bg %}Управление на строителството{% else %}Construction management{% endif %}</span><span class="d">{% if bg %}Управляваме подизпълнителите вместо вас при напълно прозрачни разходи.{% else %}We run the trade packages for you on open book costs.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#pre"><span class="n vx-mono">04</span><span class="t">{% if bg %}Предпроектна подготовка{% else %}Pre-construction{% endif %}</span><span class="d">{% if bg %}Предпроектни проучвания, бюджети, анализ на изпълнимостта и BIM.{% else %}Feasibility, cost plans, buildability reviews and BIM.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#ren"><span class="n vx-mono">05</span><span class="t">{% if bg %}Реновация и модернизация{% else %}Renovation and retrofit{% endif %}</span><span class="d">{% if bg %}Нов живот за съществуващи сгради, от ремонт до цялостно преустройство.{% else %}New life for existing buildings, from repairs to full reuse.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+<li data-reveal><a href="{{ r }}/pages/construction-demo-services#inf"><span class="n vx-mono">06</span><span class="t">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span><span class="d">{% if bg %}Мостове, обществени пространства и инженерни мрежи около действащи обекти.{% else %}Bridges, public realm and utilities around live environments.{% endif %}</span><span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="vx-sec" style="padding-top:0" aria-labelledby="work-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Избрани проекти{% else %}Selected work{% endif %}</p><h2 class="vx-h2 vx-lines" id="work-h"><span class="l"><span>{% if bg %}Сгради, в които хората живеят и работят и на които могат да разчитат.{% else %}Built to be lived in, worked in and relied on.{% endif %}</span></span></h2></header>
+<div class="vx-pgrid">
+<article class="vx-card is-wide" data-cat="commercial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-meridian" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-meridian.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Meridian Office Campus" %}{% else %}{% assign vxa = "Meridian Office Campus visualisation" %}{% endif %}{{ images['vx-meridian.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Meridian Office Campus{% else %}Meridian Office Campus visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Търговски{% else %}Commercial{% endif %}</span></div>
+<div class="vx-card__meta"><h3>Meridian Office Campus</h3><span class="vx-mono">2026</span></div>
+<p>{% if bg %}Три офис сгради около озеленен двор, построени на две фази, докато първите наематели се нанасят.{% else %}Three office buildings around a planted courtyard, built in two phases while the first tenants moved in.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="residential" data-reveal>
+<a href="{{ r }}/pages/construction-demo-linden" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-linden.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Linden Residences" %}{% else %}{% assign vxa = "Linden Residences visualisation" %}{% endif %}{{ images['vx-linden.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Linden Residences{% else %}Linden Residences visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Жилищни{% else %}Residential{% endif %}</span></div>
+<div class="vx-card__meta"><h3>Linden Residences</h3><span class="vx-mono">2025</span></div>
+<p>{% if bg %}112 жилища над партер с магазини и просторни балкони към всеки апартамент.{% else %}112 homes over a ground floor of shops, with deep balconies on every apartment.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="industrial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-northgate" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-northgate.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Northgate Logistics Hub" %}{% else %}{% assign vxa = "Northgate Logistics Hub visualisation" %}{% endif %}{{ images['vx-northgate.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Northgate Logistics Hub{% else %}Northgate Logistics Hub visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Индустриални{% else %}Industrial{% endif %}</span></div>
+<div class="vx-card__meta"><h3>Northgate Logistics Hub</h3><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Дистрибуторски център от 26 400 m² с 30 товарни рампи и изцяло соларен покрив.{% else %}A 26,400 m² distribution centre with 30 dock doors and a full solar roof.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card is-wide" data-cat="infrastructure" data-reveal>
+<a href="{{ r }}/pages/construction-demo-kestrel" data-cursor="{% if bg %}Вижте{% else %}View{% endif %}">
+<div class="vx-card__img">{% if images['vx-kestrel.jpg'] %}{% if bg %}{% assign vxa = "Визуализация на Kestrel Footbridge" %}{% else %}{% assign vxa = "Kestrel Footbridge visualisation" %}{% endif %}{{ images['vx-kestrel.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Визуализация на Kestrel Footbridge{% else %}Kestrel Footbridge visualisation{% endif %}"></span>{% endif %}<span class="vx-card__tag vx-mono">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span></div>
+<div class="vx-card__meta"><h3>Kestrel Footbridge</h3><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Наклонен дъгов мост от 140 м за пешеходци и велосипедисти, монтиран за една нощ.{% else %}A 140 m inclined arch bridge for walking and cycling, lifted into place in one night.{% endif %}</p>
+</a>
+</article>
+</div>
+<p style="margin-top:44px"><a class="vx-link" href="{{ r }}/pages/construction-demo-projects">{% if bg %}Вижте всички проекти{% else %}See all projects{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+</div>
+</section>
+
+<section class="vx-sec vx-dark" aria-labelledby="ba-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Реновация{% else %}Renovation{% endif %}</p><h2 class="vx-h2 vx-lines" id="ba-h"><span class="l"><span>{% if bg %}Foundry Lane, от руина до желан адрес.{% else %}Foundry Lane, from derelict to desirable.{% endif %}</span></span></h2><p class="vx-lead vx-muted" data-reveal>{% if bg %}Леярна от 20-те години на XX век, превърната в 64 лофта. Плъзнете разделителя или го фокусирайте и използвайте стрелките.{% else %}A 1920s foundry turned into 64 lofts. Drag the handle, or focus it and use the arrow keys.{% endif %}</p></header>
+<div class="vx-ba" data-ba style="--pos:50%">
+{% if images['vx-foundry_before.jpg'] %}{% if bg %}{% assign vxa = "Foundry Lane Lofts преди реновацията, визуализация" %}{% else %}{% assign vxa = "Foundry Lane Lofts before renovation, visualisation" %}{% endif %}{{ images['vx-foundry_before.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 900px) 100vw, 80vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Foundry Lane Lofts преди реновацията, визуализация{% else %}Foundry Lane Lofts before renovation, visualisation{% endif %}"></span>{% endif %}
+<div class="vx-ba__after">{% if images['vx-foundry_after.jpg'] %}{% if bg %}{% assign vxa = "Foundry Lane Lofts след реновацията, визуализация" %}{% else %}{% assign vxa = "Foundry Lane Lofts after renovation, visualisation" %}{% endif %}{{ images['vx-foundry_after.jpg'] | image_url: width: 2100 | image_tag: widths: '640, 960, 1280, 1600, 2000, 2100', sizes: '(max-width: 900px) 100vw, 80vw', alt: vxa, loading: 'lazy', decoding: 'async' }}{% else %}<span class="vx-img-missing" style="aspect-ratio:2100/1400" role="img" aria-label="{% if bg %}Foundry Lane Lofts след реновацията, визуализация{% else %}Foundry Lane Lofts after renovation, visualisation{% endif %}"></span>{% endif %}</div>
+<input type="range" min="0" max="100" value="50" step="1" aria-label="{% if bg %}Сравнете преди и след. Използвайте стрелките, за да местите разделителя.{% else %}Compare before and after. Use the arrow keys to move the divider.{% endif %}" aria-valuetext="{% if bg %}50% след ремонта{% else %}50 percent after{% endif %}">
+<span class="vx-ba__handle" aria-hidden="true"></span>
+<span class="vx-ba__lab vx-ba__lab--b vx-mono" aria-hidden="true">{% if bg %}Преди, 2022{% else %}Before, 2022{% endif %}</span><span class="vx-ba__lab vx-ba__lab--a vx-mono" aria-hidden="true">{% if bg %}След, 2025{% else %}After, 2025{% endif %}</span>
+</div>
+<p style="margin-top:28px"><a class="vx-link" href="{{ r }}/pages/construction-demo-foundry">{% if bg %}Прочетете казуса{% else %}Read the case study{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+</div>
+</section>
+
+<section class="vx-sec vx-dark" style="padding-top:0" aria-labelledby="proc-h">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Как работим{% else %}How we work{% endif %}</p><h2 class="vx-h2 vx-lines" id="proc-h"><span class="l"><span>{% if bg %}Шест етапа. Без изненади.{% else %}Six stages. No surprises.{% endif %}</span></span></h2></header>
+<div class="vx-procw" data-proc>
+<span class="vx-proc__fill" aria-hidden="true"></span>
+<ol class="vx-proc">
+<li><span class="k vx-mono">01</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Консултация{% else %}Consultation{% endif %}</h3><p>{% if bg %}Започваме с целите, терена, бюджета и сроковете ви и ви казваме честно какво е изпълнимо.{% else %}We start with your goals, site, budget and timeline, and tell you honestly what is feasible.{% endif %}</p><span class="dur vx-mono">{% if bg %}Седмица 1{% else %}Week 1{% endif %}</span></li>
+<li><span class="k vx-mono">02</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Планиране и проектиране{% else %}Planning and design{% endif %}</h3><p>{% if bg %}Концептуален проект, стратегия за разрешителните и бюджет, който можете да одобрите спокойно.{% else %}Concept design, a permit strategy and a cost plan you can sign off with confidence.{% endif %}</p><span class="dur vx-mono">{% if bg %}Седмици 2 до 8{% else %}Weeks 2 to 8{% endif %}</span></li>
+<li><span class="k vx-mono">03</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Инженеринг{% else %}Engineering{% endif %}</h3><p>{% if bg %}Конструкцията, инсталациите и BIM координацията решават колизиите на екрана, а не на обекта.{% else %}Structure, MEP and BIM coordination resolve clashes on screen, not on site.{% endif %}</p><span class="dur vx-mono">{% if bg %}Седмици 6 до 14{% else %}Weeks 6 to 14{% endif %}</span></li>
+<li><span class="k vx-mono">04</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Строителство{% else %}Construction{% endif %}</h3><p>{% if bg %}Един отговорен ръководител на обекта, ежедневен дневник и седмичен отчет със снимки и разходи.{% else %}One accountable site manager, daily diaries and a weekly report with photos and costs.{% endif %}</p><span class="dur vx-mono">{% if bg %}Месеци 4 до 18{% else %}Months 4 to 18{% endif %}</span></li>
+<li><span class="k vx-mono">05</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Контрол на качеството{% else %}Quality assurance{% endif %}</h3><p>{% if bg %}Проверки на всеки контролен етап. Забележките се отстраняват преди вашия оглед.{% else %}Inspections at every hold point. Snags are closed before you walk the building.{% endif %}</p><span class="dur vx-mono">{% if bg %}През целия проект{% else %}Throughout{% endif %}</span></li>
+<li><span class="k vx-mono">06</span><span class="dot" aria-hidden="true"></span><h3 class="vx-h3">{% if bg %}Предаване{% else %}Handover{% endif %}</h3><p>{% if bg %}Пускане в експлоатация, обучение, цифрова екзекутивна документация и 12-месечно гаранционно обслужване.{% else %}Commissioning, training, digital as built records and a 12 month aftercare plan.{% endif %}</p><span class="dur vx-mono">{% if bg %}Последен месец{% else %}Final month{% endif %}</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="vx-sec" aria-labelledby="est-h" id="estimate">
+<div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Ориентировъчна оценка{% else %}Estimate{% endif %}</p><h2 class="vx-h2 vx-lines" id="est-h"><span class="l"><span>{% if bg %}Ориентировъчна сума за 30 секунди.{% else %}A ballpark figure in 30 seconds.{% endif %}</span></span></h2><p class="vx-lead vx-muted" data-reveal>{% if bg %}Местете плъзгачите, за да видите ориентировъчен бюджет и срок. За реална сума поискайте оферта.{% else %}Move the sliders to see an indicative budget and programme. For a real number, request a quote.{% endif %}</p></header>
+<div class="vx-est" data-est>
+<form class="vx-est__form" onsubmit="return false" aria-describedby="est-note">
+<fieldset class="vx-fs"><legend>{% if bg %}Вид проект{% else %}Project type{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="radio" name="type" value="residential" data-lo="950" data-hi="1350" checked><span>{% if bg %}Жилищни{% else %}Residential{% endif %}<small>{% if bg %}от 950 до 1350 € на m²{% else %}&euro;950 to &euro;1,350 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="commercial" data-lo="1200" data-hi="1750"><span>{% if bg %}Търговски{% else %}Commercial{% endif %}<small>{% if bg %}от 1200 до 1750 € на m²{% else %}&euro;1,200 to &euro;1,750 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="industrial" data-lo="650" data-hi="950"><span>{% if bg %}Индустриални{% else %}Industrial{% endif %}<small>{% if bg %}от 650 до 950 € на m²{% else %}&euro;650 to &euro;950 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="renovation" data-lo="450" data-hi="900"><span>{% if bg %}Реновация{% else %}Renovation{% endif %}<small>{% if bg %}от 450 до 900 € на m²{% else %}&euro;450 to &euro;900 per m²{% endif %}</small></span></label>
+</div></fieldset>
+<fieldset class="vx-fs"><legend><span class="vx-range-row"><label for="est-area">{% if bg %}Разгъната застроена площ{% else %}Gross floor area{% endif %}</label><output for="est-area" data-area-out>{% if bg %}2500 m²{% else %}2,500 m²{% endif %}</output></span></legend>
+<input class="vx-range" id="est-area" type="range" min="200" max="30000" step="100" value="2500" data-area aria-valuetext="{% if bg %}2500 квадратни метра{% else %}2,500 square metres{% endif %}"></fieldset>
+<fieldset class="vx-fs"><legend>{% if bg %}Ниво на изпълнение{% else %}Specification{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="radio" name="spec" value="1"><span>{% if bg %}Стандарт{% else %}Standard{% endif %}<small>{% if bg %}Издръжливо и ефективно{% else %}Durable, efficient{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="spec" value="1.25" checked><span>{% if bg %}Премиум{% else %}Premium{% endif %}<small>{% if bg %}По-качествени довършителни работи{% else %}Higher finishes{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="spec" value="1.55"><span>{% if bg %}Знакова сграда{% else %}Landmark{% endif %}<small>{% if bg %}Индивидуален дизайн{% else %}Bespoke design{% endif %}</small></span></label>
+</div></fieldset>
+<fieldset class="vx-fs"><legend>{% if bg %}Добавете към обхвата{% else %}Add to scope{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="checkbox" name="add" value="0.08"><span>{% if bg %}Проектантски услуги{% else %}Design services{% endif %}<small>+8%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.04"><span>{% if bg %}Събаряне{% else %}Demolition{% endif %}<small>+4%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.03"><span>{% if bg %}Озеленяване{% else %}Landscaping{% endif %}<small>+3%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.02"><span>{% if bg %}BIM координация{% else %}BIM coordination{% endif %}<small>+2%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.05"><span>{% if bg %}Пакет за устойчивост{% else %}Sustainability package{% endif %}<small>+5%</small></span></label>
+</div></fieldset>
+</form>
+<aside class="vx-est__out" aria-live="polite" aria-atomic="true">
+<p class="vx-mono" style="margin:0;color:#a3a9ae">{% if bg %}Ориентировъчен бюджет{% else %}Indicative budget{% endif %}</p>
+<p class="big" data-out-range>{% if bg %}от 2,97 млн. € до 4,22 млн. €{% else %}&euro;2.97M to &euro;4.22M{% endif %}</p>
+<p class="vx-muted" style="margin:0" data-out-per>{% if bg %}от 1188 до 1688 € на m²{% else %}&euro;1,188 to &euro;1,688 per m²{% endif %}</p>
+<dl><dt>{% if bg %}График{% else %}Programme{% endif %}</dt><dd data-out-time>{% if bg %}от 11 до 14 месеца{% else %}11 to 14 months{% endif %}</dd><dt>{% if bg %}Типичен екип на обекта{% else %}Typical team on site{% endif %}</dt><dd data-out-team>{% if bg %}от 25 до 40 души{% else %}25 to 40 people{% endif %}</dd><dt>{% if bg %}Допълнения към обхвата{% else %}Scope additions{% endif %}</dt><dd data-out-add>{% if bg %}Няма{% else %}None{% endif %}</dd></dl>
+<a class="vx-btn" href="{{ r }}/pages/construction-demo-quote" style="width:100%;justify-content:space-between">{% if bg %}Поискайте подробна оферта{% else %}Request a detailed quote{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+<small id="est-note" style="margin-top:16px">{% if bg %}Демо калкулатор с примерни цени. Това не е оферта и нищо от въведеното не се изпраща.{% else %}Demo calculator with illustrative rates. It is not a quote and nothing you enter is sent anywhere.{% endif %}</small>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="vx-sec vx-dark vx-cta" aria-labelledby="cta-h">
+<div class="vx-grid-lines" aria-hidden="true"><div class="vx-wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="vx-wrap vx-cta__row" style="position:relative">
+<h2 class="vx-h2 vx-lines" id="cta-h"><span class="l"><span>{% if bg %}Имате идея за проект?{% else %}Have a project in mind?{% endif %}</span></span></h2>
+<div><p class="vx-lead vx-muted" style="margin:0 0 26px">{% if bg %}Споделете основното и ръководител проект ще ви върне отговор със следващите стъпки, примерен график и подходящия екип.{% else %}Share the basics and a project lead will come back with next steps, a rough programme and the right team.{% endif %}</p><div class="vx-hero__ctas"><a class="vx-btn" href="{{ r }}/pages/construction-demo-quote">{% if bg %}Поискайте оферта{% else %}Request a Quote{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="vx-btn vx-btn--ghost" href="{{ r }}/pages/construction-demo-contact">{% if bg %}Свържете се с нас{% else %}Talk to us{% endif %}</a></div></div>
+</div>
+</section>
+
+{% schema %}
+{"name": "VX home", "settings": []}
+{% endschema %}

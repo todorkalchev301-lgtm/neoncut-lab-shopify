@@ -1,0 +1,76 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-wrap" style="position:relative">
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}От първата скица{% else %}From first sketch{% endif %}</span></span><span class="l"><span>{% if bg %}до финалното предаване.{% else %}to final handover.{% endif %}</span></span></h1>
+<p class="vx-lead">{% if bg %}Шест начина да работим заедно. Изберете един или ги комбинирайте с развитието на проекта.{% else %}Six ways to work with us. Choose one, or combine them as your project grows.{% endif %}</p>
+</div>
+</section>
+<section class="vx-sec" id="gc" aria-labelledby="s-gc">
+<div class="vx-wrap vx-split" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-gc" ><span class="l"><span>{% if bg %}Генерално изпълнение{% else %}General contracting{% endif %}</span></span></h2>
+<p class="vx-lead vx-muted" style="margin-top:22px">{% if bg %}Поемаме пълна отговорност за изграждането на вашия проект: график, подизпълнители, безопасност, качество и разходи. Получавате един договор, един ръководител на обекта и седмични отчети, които наистина се четат.{% else %}We take full responsibility for building your design: programme, trades, safety, quality and cost. You get one contract, one site manager and weekly reporting you can actually read.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}Договори с фиксирана или целева цена{% else %}Fixed price or target cost contracts{% endif %}</li><li>{% if bg %}Планиране на график и логистика{% else %}Programme and logistics planning{% endif %}</li><li>{% if bg %}Възлагане и управление на подизпълнители{% else %}Trade procurement and management{% endif %}</li><li>{% if bg %}Управление на безопасността на обекта{% else %}Health and safety leadership{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-cm.webp' | asset_url }}" srcset="{{ 'vx-cm-s.webp' | asset_url }} 640w, {{ 'vx-cm-m.webp' | asset_url }} 960w, {{ 'vx-cm.webp' | asset_url }} 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="1050" alt="{% if bg %}Технически ръководител с каска в стоманобетонна конструкция{% else %}Site manager in a helmet inside a concrete structure{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec vx-dark" id="db" aria-labelledby="s-db">
+<div class="vx-wrap vx-split vx-split--rev" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-db" ><span class="l"><span>{% if bg %}Проектиране и изпълнение{% else %}Design and build{% endif %}</span></span></h2>
+<p class="vx-lead" style="margin-top:22px">{% if bg %}Донесете ни задание и бюджет. Нашите проектни мениджъри работят с архитекти и инженери по проект, който е изпълним от първия ден, така че разходите и графикът остават под контрол.{% else %}Bring us a brief and a budget. Our in house design managers work with architects and engineers to develop a scheme that is buildable from day one, so cost and programme stay under control.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}От концепция до технически проект{% else %}Concept to technical design{% endif %}</li><li>{% if bg %}Единна отговорност за проекта{% else %}Single point design responsibility{% endif %}</li><li>{% if bg %}Оптимизация на разходите без загуба на качество{% else %}Value engineering with no loss of quality{% endif %}</li><li>{% if bg %}Съдействие за разрешителни{% else %}Planning support{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-db.webp' | asset_url }}" srcset="{{ 'vx-db-s.webp' | asset_url }} 640w, {{ 'vx-db-m.webp' | asset_url }} 960w, {{ 'vx-db.webp' | asset_url }} 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="1050" alt="{% if bg %}Двама души проверяват чертеж на масата{% else %}Two people checking a drawing on the table{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec" id="cm" aria-labelledby="s-cm">
+<div class="vx-wrap vx-split" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-cm" ><span class="l"><span>{% if bg %}Управление на строителството{% else %}Construction management{% endif %}</span></span></h2>
+<p class="vx-lead vx-muted" style="margin-top:22px">{% if bg %}При сложни или поетапни проекти вие сключвате договорите с подизпълнителите, а ние ги управляваме срещу възнаграждение. Виждате всяка фактура и всяка оферта.{% else %}For complex or phased projects you contract trades directly and we manage them for a fee. Every invoice and every quote is visible to you.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}Прозрачна отчетност на разходите{% else %}Open book cost reporting{% endif %}</li><li>{% if bg %}Възлагане на пакети{% else %}Package procurement{% endif %}</li><li>{% if bg %}Координация между изпълнителите и етапите{% else %}Interface and phasing management{% endif %}</li><li>{% if bg %}Независими проверки на качеството{% else %}Independent quality inspections{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-p-site.webp' | asset_url }}" srcset="{{ 'vx-p-site-s.webp' | asset_url }} 900w, {{ 'vx-p-site.webp' | asset_url }} 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="{% if bg %}Ръководител на обекта следи как расте конструкцията{% else %}Site manager watching the structure go up{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec vx-dark" id="pre" aria-labelledby="s-pre">
+<div class="vx-wrap vx-split vx-split--rev" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-pre" ><span class="l"><span>{% if bg %}Предпроектна подготовка{% else %}Pre-construction{% endif %}</span></span></h2>
+<p class="vx-lead" style="margin-top:22px">{% if bg %}Най-големите икономии се постигат, преди някой да започне да копае. Проверяваме рано терена, проекта и цифрите ви и ви даваме бюджет, с който можете да отидете в банката.{% else %}The biggest savings happen before anyone digs. We test your site, your design and your numbers early, and give you a cost plan you can take to the bank.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}Проучване на терена и предпроектни проучвания{% else %}Site and feasibility studies{% endif %}</li><li>{% if bg %}Бюджетиране и сравнителен анализ на разходите{% else %}Cost planning and benchmarking{% endif %}</li><li>{% if bg %}Анализ на изпълнимостта и рисковете{% else %}Buildability and risk reviews{% endif %}</li><li>{% if bg %}BIM координация до LOD 350{% else %}BIM coordination to LOD 350{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-pre.webp' | asset_url }}" srcset="{{ 'vx-pre-s.webp' | asset_url }} 640w, {{ 'vx-pre-m.webp' | asset_url }} 960w, {{ 'vx-pre.webp' | asset_url }} 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="1050" alt="{% if bg %}Ръка посочва детайл върху строителен план{% else %}Hand pointing at a detail on a building plan{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec" id="ren" aria-labelledby="s-ren">
+<div class="vx-wrap vx-split" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-ren" ><span class="l"><span>{% if bg %}Реновация и модернизация{% else %}Renovation and retrofit{% endif %}</span></span></h2>
+<p class="vx-lead vx-muted" style="margin-top:22px">{% if bg %}Запазването на сграда често е най-устойчивият избор. Обследваме, укрепваме и модернизираме съществуващи конструкции, като пазим това, което ги прави специални.{% else %}Keeping a building is often the most sustainable choice. We survey, stabilise and upgrade existing structures while protecting what makes them special.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}Ремонт и усилване на конструкции{% else %}Structural repair and strengthening{% endif %}</li><li>{% if bg %}Реставрация на фасади{% else %}Facade restoration{% endif %}</li><li>{% if bg %}Енергийно обновяване{% else %}Energy retrofits{% endif %}</li><li>{% if bg %}Работа в обитавани сгради{% else %}Works in occupied buildings{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-foundry2.webp' | asset_url }}" srcset="{{ 'vx-foundry2-s.webp' | asset_url }} 640w, {{ 'vx-foundry2-m.webp' | asset_url }} 960w, {{ 'vx-foundry2.webp' | asset_url }} 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="1050" alt="{% if bg %}Спалня в лофт с открита тухла{% else %}Bedroom in a loft with exposed brick{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec vx-dark" id="inf" aria-labelledby="s-inf">
+<div class="vx-wrap vx-split vx-split--rev" style="align-items:center">
+<div class="vx-split__a"><h2 class="vx-h2 vx-lines" id="s-inf" ><span class="l"><span>{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span></span></h2>
+<p class="vx-lead" style="margin-top:22px">{% if bg %}Инфраструктурни работи там, където хората трябва да продължат да минават. Планираме около трафика, реките, железницата и съседите и свеждаме неудобствата до минимум.{% else %}Civil works where people still need to get through. We plan around traffic, rivers, rail and neighbours, and keep disruption to the minimum.{% endif %}</p>
+<ul class="vx-ticks"><li>{% if bg %}Мостове и съоръжения{% else %}Bridges and structures{% endif %}</li><li>{% if bg %}Обществени пространства и озеленяване{% else %}Public realm and landscaping{% endif %}</li><li>{% if bg %}Инженерни мрежи и отводняване{% else %}Utilities and drainage{% endif %}</li><li>{% if bg %}Проектиране на временни съоръжения{% else %}Temporary works design{% endif %}</li></ul>
+</div>
+<div class="vx-split__b"><div class="vx-card__img" data-reveal="mask" style="aspect-ratio:4/3"><img src="{{ 'vx-kestrel2.webp' | asset_url }}" srcset="{{ 'vx-kestrel2-s.webp' | asset_url }} 640w, {{ 'vx-kestrel2-m.webp' | asset_url }} 960w, {{ 'vx-kestrel2.webp' | asset_url }} 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="1050" alt="{% if bg %}Покрит пешеходен мост със сини парапети{% else %}Covered walkway with blue railings{% endif %}" loading="lazy" decoding="async"></div></div>
+</div>
+</section>
+<section class="vx-sec vx-dark" aria-labelledby="faq-h"><div class="vx-wrap">
+<header class="vx-sechead"><h2 class="vx-h2 vx-lines" id="faq-h"><span class="l"><span>{% if bg %}Какво питат клиентите първо.{% else %}What clients ask first.{% endif %}</span></span></h2></header>
+<div class="vx-faq">
+<details open><summary><span>{% if bg %}Колко рано да включим изпълнител?{% else %}How early should we involve a contractor?{% endif %}</span><i aria-hidden="true"></i></summary><div><p>{% if bg %}Възможно най-рано. Консултацията на етап концепция обикновено спестява повече, отколкото струва, защото промените са евтини на хартия и скъпи на обекта.{% else %}As early as possible. Pre-construction advice at concept stage usually saves more than it costs, because design changes are cheap on paper and expensive on site.{% endif %}</p></div></details>
+<details><summary><span>{% if bg %}Работите ли с нашия архитект?{% else %}Do you work with our own architect?{% endif %}</span><i aria-hidden="true"></i></summary><div><p>{% if bg %}Да. Често се включваме като генерален изпълнител или управител на строителството заедно с проектантския екип на клиента, а при проектиране и изпълнение можем да поемем и отговорността за проекта.{% else %}Yes. We regularly join projects as general contractor or construction manager with the client's design team, and we can also take on design responsibility under design and build.{% endif %}</p></div></details>
+<details><summary><span>{% if bg %}Как отчитате напредъка?{% else %}How do you report progress?{% endif %}</span><i aria-hidden="true"></i></summary><div><p>{% if bg %}Получавате седмичен отчет със статус на графика, снимки, разходи, рискове и нужни решения, както и достъп до актуалния модел на проекта.{% else %}You get a weekly report with programme status, photos, cost position, risks and decisions needed, plus access to the live project model.{% endif %}</p></div></details>
+<details><summary><span>{% if bg %}Какви по размер проекти поемате?{% else %}What size of project do you take on?{% endif %}</span><i aria-hidden="true"></i></summary><div><p>{% if bg %}Обикновено от сгради с площ 2000 м² до големи многофазни проекти и инфраструктурни съоръжения. За по-малки обекти с удоволствие препоръчваме доверени партньори.{% else %}Typically from 2,000 м² buildings to large multi phase schemes and civil structures. For smaller works we are happy to recommend trusted partners.{% endif %}</p></div></details>
+<details><summary><span>{% if bg %}Можете ли да работите в обитавани сгради?{% else %}Can you work in occupied buildings?{% endif %}</span><i aria-hidden="true"></i></summary><div><p>{% if bg %}Да. Поетапните работи в действащи офиси, училища и клиники са голяма част от реновациите ни, като плановете за шум, прах и достъп се съгласуват предварително.{% else %}Yes. Phased works in occupied offices, schools and clinics are a large part of our renovation work, with noise, dust and access plans agreed up front.{% endif %}</p></div></details>
+</div>
+</div></section>
+
+{% schema %}
+{"name": "VX services", "settings": []}
+{% endschema %}

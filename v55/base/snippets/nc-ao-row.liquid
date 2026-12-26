@@ -1,0 +1,55 @@
+{%- doc -%}
+  One line of the add-on picker: the extra, what it costs with this service and what it costs on its own.
+  A free extra is a variant of the hidden Free with your service product, priced at zero. Its nc_addons.regular
+  metafield points to the paid version, whose price is shown as the price on its own.
+  While the Christmas sale runs (see nc-sale) the 30% add-on discounts are paused in Shopify until 1 January,
+  so every paid extra shows its Christmas price instead.
+  @param {variant} v
+  @param {string} kind - free, cut (30% less with the service, by automatic discount) or more (regular price)
+  @param {string} [live] - not blank while the Christmas sale runs
+{%- enddoc -%}
+{%- liquid
+  assign full = v.price
+  assign ph = v.product.handle
+  if kind == 'free'
+    assign reg = v.metafields.nc_addons.regular.value
+    if reg != blank
+      assign full = reg.price
+      assign ph = reg.product.handle
+    endif
+  endif
+  capture sp
+    render 'nc-sale', mode: 'pct', h: ph
+  endcapture
+  assign sp = sp | strip | plus: 0
+  assign keep = 100 | minus: sp
+  assign sale_full = full | times: keep | divided_by: 100
+  assign pay = sale_full
+  assign tag = ''
+  if kind == 'free'
+    assign pay = 0
+    assign tag = 'nc.ao.tag_free'
+  elsif live != blank
+    if sp > 0
+      assign tag = ''
+    endif
+  elsif kind == 'cut'
+    assign pay = full | times: 7 | divided_by: 10
+    assign tag = 'nc.ao.tag_cut'
+  endif
+  assign name = v.product.title
+  if v.product.handle == 'service-extras' or v.product.handle == 'free-with-service'
+    assign name = v.title
+  elsif v.product.has_only_default_variant == false
+    assign name = v.product.title | append: ', ' | append: v.title
+  endif
+-%}
+{%- if v.available -%}
+<li class="nc-ao__item nc-ao__item--{{ kind }}">
+  <label class="nc-ao__row">
+    <input type="checkbox" value="{{ v.id }}" data-ao-item data-pay="{{ pay }}"{% if kind == 'free' %} data-free="1"{% endif %}>
+    <span class="nc-ao__name">{{ name | escape }}{% if tag != blank %}<small class="nc-ao__tag">{{ tag | t }}</small>{% endif %}</span>
+    <span class="nc-ao__price">{% render 'nc-money', amount: pay %}{% if kind == 'free' %}<small>{{ 'nc.ao.alone' | t }} {% render 'nc-money', amount: sale_full %}</small>{% elsif full > pay %}{% if live != blank %}<small class="nc-ao__was">{{ 'nc.sale.was' | t }} {% render 'nc-money', amount: full %}</small>{% else %}<small>{{ 'nc.ao.alone' | t }} {% render 'nc-money', amount: full %}</small>{% endif %}{% endif %}</span>
+  </label>
+</li>
+{%- endif -%}

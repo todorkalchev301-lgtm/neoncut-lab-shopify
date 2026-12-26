@@ -1,0 +1,40 @@
+<header class="sv-top">
+  <nav id="sv-menu" class="sv-nav" data-menu aria-label="[[Main||Основно]]">
+    <a href="#/rooms" data-nav="rooms">[[Rooms||Стаи]]</a>
+    <a href="#/hotel" data-nav="hotel">[[The house||Къщата]]</a>
+    <a href="#/dinner" data-nav="dinner">[[Dinner||Вечеря]]</a>
+    <a class="sv-n4" href="#/around" data-nav="around">[[Around the bay||Около залива]]</a>
+    <a href="#/gallery" data-nav="gallery">[[Gallery||Галерия]]</a>
+    <a class="sv-dates" href="#/stay" data-nav="stay">[[Check dates||Проверете дати]]</a>
+  </nav>
+  <a class="sv-logo" href="#/" aria-label="SOLVARA, [[home||начало]]">Solvara</a>
+  <button class="sv-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="sv-menu"><span>[[Menu||Меню]]</span></button>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="sv-hero" id="sv-hero" aria-labelledby="sv-h1">
+    <div class="sv-sky" aria-hidden="true">
+      <img data-h="6" src="%%sv-dawn%%" width="2000" height="1250" alt="" loading="lazy">
+      <img data-h="12" src="%%sv-noon%%" width="2000" height="1250" alt="" loading="lazy">
+      <img data-h="19" src="%%sv-dusk%%" width="2000" height="1250" alt="" fetchpriority="high">
+      <img data-h="23" src="%%sv-night%%" width="2000" height="1250" alt="" loading="lazy">
+    </div>
+    <div class="sv-hc"><h1 id="sv-h1">[[Dinner is when the sun says||Вечерята е, когато каже слънцето]]</h1><p id="sv-prog"></p></div>
+    <div class="sv-time">
+      <output id="sv-clock" for="sv-hour">19:00</output>
+      <div class="sv-dial" id="sv-dial"><i id="sv-sun" aria-hidden="true"></i><label class="nd-vh" for="sv-hour">[[Hour of the day||Час от деня]]</label><input id="sv-hour" type="range" min="6" max="23" step="0.25" value="19" data-input="hour"></div>
+      <p id="sv-hp">[[Move the sun to see the house through the day||Преместете слънцето и вижте къщата през деня]]</p>
+    </div>
+  </section>
+  <section class="sv-ask" aria-label="[[Check dates||Проверете дати]]"><div id="sv-askbar"></div></section>
+  <section class="sv-intro"><h2>[[One white house, eleven rooms and the sea at the end of every corridor||Една бяла къща, единадесет стаи и море в края на всеки коридор]]</h2><p>[[Solvara stands alone above a small bay. There is no lobby music, no wristband and no programme. You get a key, a table with your name on it and the hour of the sunset, written by hand at reception.||Солвара стои сама над малък залив. Няма музика във фоайето, няма гривни и няма програма. Получавате ключ, маса с вашето име и часа на залеза, написан на ръка на рецепцията.]]</p></section>
+  <section class="sv-rooms" aria-labelledby="sv-rh"><header><h2 id="sv-rh">[[Rooms||Стаи]]</h2><a class="sv-link" href="#/rooms">[[Compare all four||Сравнете и четирите]]</a></header><div class="sv-panels" id="sv-panels"></div></section>
+  <section class="sv-place"><img src="%%sv-court%%" width="1083" height="1300" loading="lazy" alt="[[Courtyard with an old olive tree, white walls and arched doorways||Вътрешен двор със старо маслиново дърво, бели стени и сводести врати]]"><div><h2>[[Shade was here before the house||Сянката е била тук преди къщата]]</h2><p>[[The house was drawn around the olive tree in the courtyard. Breakfast is served beside it until eleven, and by noon it is the coolest place on the hill.||Къщата е начертана около маслиновото дърво в двора. До единадесет закуската е до него, а по обед това е най-прохладното място на хълма.]]</p><dl><div><dt>[[Breakfast||Закуска]]</dt><dd>07:30 [[to||до]] 11:00</dd></div><div><dt>[[Pool||Басейн]]</dt><dd>07:00 [[to||до]] 21:00</dd></div><div><dt>[[Massage||Масаж]]</dt><dd>10:00 [[to||до]] 20:00</dd></div></dl><a class="sv-link" href="#/hotel">[[See the house||Разгледайте къщата]]</a></div></section>
+  <section class="sv-supper" aria-labelledby="sv-sh"><img src="%%sv-table%%" width="1800" height="1200" loading="lazy" alt="[[Long table laid for eight under a pergola, the bay at sunset behind it||Дълга маса за осем под пергола, зад нея заливът по залез]]"><div><h2 id="sv-sh">[[Supper under the pergola||Вечеря под перголата]]</h2><p>[[The kitchen writes the menu when the boats come in. Dinner starts at half past six and nobody will bring the bill before you want it.||Кухнята пише менюто, след като се приберат лодките. Вечерята започва в шест и половина и никой няма да донесе сметката, преди да я поискате.]]</p><a class="sv-btn" href="#/dinner">[[Menu and tables||Меню и маси]]</a></div></section>
+  <section class="sv-days" aria-labelledby="sv-dh"><h2 id="sv-dh">[[Outside the gate||Отвъд портата]]</h2><div><a href="#/around"><img src="%%sv-town%%" width="1400" height="933" loading="lazy" alt=""><h3>[[Lunch in the old town||Обяд в стария град]]</h3><p>[[White walls, bougainvillea and one very good bakery.||Бели стени, бугенвилия и една много добра пекарна.]]</p></a><a href="#/around"><img src="%%sv-beach%%" width="1400" height="933" loading="lazy" alt=""><h3>[[A day on the sand||Ден на плажа]]</h3><p>[[Towels and a basket are waiting by the back door.||Кърпите и кошницата ви чакат до задната врата.]]</p></a></div></section>
+  <section class="sv-wake" aria-labelledby="sv-wh"><h2 id="sv-wh">[[When would you like to wake up here?||Кога искате да се събудите тук?]]</h2><a class="sv-btn" href="#/stay">[[Check dates||Проверете дати]]</a></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="sv-foot"><p class="sv-logo">Solvara</p><nav aria-label="[[Footer||Долно меню]]"><a href="#/rooms">[[Rooms||Стаи]]</a><a href="#/stay">[[Dates and prices||Дати и цени]]</a><a href="#/hotel">[[The house||Къщата]]</a><a href="#/dinner">[[Dinner||Вечеря]]</a><a href="#/around">[[Around the bay||Около залива]]</a><a href="#/gallery">[[Gallery||Галерия]]</a></nav><dl><div><dt>[[Reception||Рецепция]]</dt><dd>[[From 08:00 to 22:00||От 08:00 до 22:00]]</dd></div><div><dt>[[Season||Сезон]]</dt><dd>[[Open all year||Отворено целогодишно]]</dd></div><div><dt>[[Rooms||Стаи]]</dt><dd>[[Eleven, from €128||Единадесет, от 128 €]]</dd></div></dl></footer>
+<dialog id="sv-lbox" class="sv-lbox" aria-label="[[Picture||Снимка]]"><div></div></dialog>

@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "nc-custom", "settings": {} }
+  },
+  "order": ["main"]
+}

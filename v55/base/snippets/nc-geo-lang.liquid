@@ -1,0 +1,67 @@
+{%- comment -%}
+  Language by region, owner's rules of 14.12.2026: visitors in Bulgaria get Bulgarian, every other country gets
+  English, and English when the country is unknown. The country comes only from Shopify's own detection
+  (browsing_context_suggestions.json, by IP), never from the browser language, and is cached for 7 days.
+  A language picked with the switcher is saved (nc-lang) and always wins over the country. A /bg address opened
+  from outside the site is respected, because the address is the visitor's choice (and Google sends Bulgarian
+  searchers there through hreflang).
+  Speed (changed 14.12.2026 after a live Lighthouse A/B, where hiding the page for every first visit cost about
+  1.5 s of mobile LCP): the page is held back, up to 800 ms, only when the browser also lists Bulgarian, the likely
+  case for a visitor in Bulgaria, so they never see English flash first. Everyone else sees the page at once while
+  the country loads; a visitor in Bulgaria with an English only browser is moved to /bg only if they have not
+  clicked or typed yet. The language only decides whether to wait; the country alone decides the language.
+  Skips bots by user agent, checkout and account pages, and moves at most once per session, so it cannot loop.
+  ?nc_geo=0 skips it once.
+{%- endcomment -%}
+{%- unless request.design_mode -%}
+<style>html.nc-geo-wait body{visibility:hidden}</style>
+<script>
+(function () {
+  var d = document.documentElement, loc = {{ request.locale.iso_code | json }};
+  var show = function () { d.classList.remove('nc-geo-wait'); };
+  try {
+    var ua = navigator.userAgent || '', q = location.search || '', p = location.pathname;
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|facebot|embedly|pinterest|whatsapp|telegram|skype|lighthouse|pagespeed|headless|inspectiontool|validator/i.test(ua)) return;
+    if (/[?&](nc_geo=0|preview_theme_id=|oseid=)/.test(q)) return;
+    if (/^\/(bg\/)?(checkouts?|account|apps|tools|services|password|challenge|cdn)(\/|$)/.test(p)) return;
+    var ls = window.localStorage, ss = window.sessionStorage;
+    if (ss.getItem('nc-geo-auto')) { ss.removeItem('nc-geo-auto'); return; }
+    var ref = document.referrer, refHost = '', refPath = '/';
+    try { if (ref) { var ru = new URL(ref); refHost = ru.host; refPath = ru.pathname; } } catch (e) {}
+    if (refHost === location.host) {
+      var rl = /^\/bg(\/|$)/.test(refPath) ? 'bg' : 'en';
+      if (rl !== loc) ls.setItem('nc-lang', loc);
+      return;
+    }
+    var go = function (t) {
+      var np = t === 'bg' ? '/bg' + (p === '/' ? '' : p) : (p.replace(/^\/bg(?=\/|$)/, '') || '/');
+      if (np === p) return show();
+      var s = q, src = '';
+      if (/facebook|fbclid|fb\.me/i.test(refHost + s)) src = 'facebook';
+      else if (/instagram/i.test(refHost)) src = 'instagram';
+      else if (/tiktok|linkedin|youtube|t\.co$|twitter|x\.com/i.test(refHost)) src = refHost.replace(/^(www|m|l|lm)\./, '');
+      if (src && !/[?&]utm_source=/.test(s)) s += (s ? '&' : '?') + 'utm_source=' + encodeURIComponent(src) + '&utm_medium=social';
+      ss.setItem('nc-geo-auto', '1');
+      location.replace(np + s + location.hash);
+    };
+    var chosen = ls.getItem('nc-lang');
+    if (chosen === 'bg' || chosen === 'en') { if (chosen !== loc) go(chosen); return; }
+    if (loc !== 'en') return;
+    var c = (ls.getItem('nc-geo') || '').split('|');
+    if (c[0] && Date.now() - (+c[1] || 0) < 6048e5) { if (c[0] === 'BG') go('bg'); return; }
+    var langs = navigator.languages || [navigator.language || ''], bgPref = false, acted = false, tm = 0;
+    for (var i = 0; i < langs.length; i++) if (/^bg\b/i.test(langs[i] || '')) bgPref = true;
+    var mark = function () { acted = true; };
+    addEventListener('pointerdown', mark, { capture: true, once: true, passive: true });
+    addEventListener('keydown', mark, { capture: true, once: true });
+    if (bgPref) { d.classList.add('nc-geo-wait'); tm = setTimeout(show, 800); }
+    fetch('/browsing_context_suggestions.json', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+      var cc = j && j.detected_values && j.detected_values.country && j.detected_values.country.handle;
+      if (cc) ls.setItem('nc-geo', cc + '|' + Date.now());
+      clearTimeout(tm);
+      if (cc === 'BG' && !acted) go('bg'); else show();
+    }).catch(function () { clearTimeout(tm); show(); });
+  } catch (e) { show(); }
+})();
+</script>
+{%- endunless -%}

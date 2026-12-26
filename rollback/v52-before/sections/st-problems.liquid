@@ -1,0 +1,21 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<div class="st st-prob">
+  <div class="st-wrap">
+    <div class="st-head" data-st-reveal><p class="st-eyebrow">{% if bg %}Проблеми, които решаваме{% else %}Problems we solve{% endif %}</p><h2 class="st-h2">{% if bg %}Познато ли ви звучи?{% else %}Does this sound familiar?{% endif %}</h2></div>
+    <ul class="st-grid6 st-grid6--lined" role="list"><li data-st-reveal style="--i:0"><span class="st-num">01</span><h3 class="st-h4">{% if bg %}Клиентите не намират това, което търсят.{% else %}Customers cannot find what they need.{% endif %}</h3><p>{% if bg %}Услугите, цените и контактите се откриват трудно и посетителите си тръгват.{% else %}Services, prices and contacts are hard to find, so visitors leave.{% endif %}</p></li><li data-st-reveal style="--i:1"><span class="st-num">02</span><h3 class="st-h4">{% if bg %}Сайтът е остарял и неудобен на телефон.{% else %}The site is dated and awkward on a phone.{% endif %}</h3><p>{% if bg %}Дребен текст, бавни страници и неудобни бутони отказват хората, преди да се свържат с вас.{% else %}Small text, slow pages and fiddly buttons put people off before they get in touch.{% endif %}</p></li><li data-st-reveal style="--i:2"><span class="st-num">03</span><h3 class="st-h4">{% if bg %}Отговаряте на едни и същи въпроси всеки ден.{% else %}You answer the same questions every day.{% endif %}</h3><p>{% if bg %}Ясните страници, формите и резервациите събират нужната информация и ви спестяват време.{% else %}Clear pages, forms and bookings collect the details you need and save you time.{% endif %}</p></li></ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Problems",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

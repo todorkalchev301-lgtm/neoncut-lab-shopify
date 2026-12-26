@@ -1,0 +1,3 @@
+const http=require('http'),fs=require('fs'),path=require('path');const D=path.join(__dirname,'../dist/local');const T={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',webp:'image/webp',woff2:'font/woff2'};
+module.exports=port=>http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);const f=path.join(D,u);if(!f.startsWith(D)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end('nf')}r.setHeader('content-type',T[f.split('.').pop()]||'application/octet-stream');fs.createReadStream(f).pipe(r)}).listen(port);
+if(require.main===module)module.exports(+process.argv[2]||8130);

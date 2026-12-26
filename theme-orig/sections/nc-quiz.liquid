@@ -1,0 +1,22 @@
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="quiz" aria-labelledby="NcQzTitle-{{ section.id }}">
+  <div class="nc-wrap nc-qz-sec">
+    <div class="nc-qz-sec__head">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.quiz.kicker' | t }}</p>
+      <h2 class="nc-h2" id="NcQzTitle-{{ section.id }}">{{ 'nc.quiz.heading_html' | t }}</h2>
+      <p class="nc-qz-sec__intro">{{ 'nc.quiz.intro' | t }}</p>
+    </div>
+    {% render 'nc-quiz', uid: section.id %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Quiz",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "paragraph", "content": "The questions and texts come from the language files (nc.quiz)." }
+  ],
+  "presets": [ { "name": "NC · Quiz" } ]
+}
+{% endschema %}

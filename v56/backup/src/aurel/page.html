@@ -1,0 +1,31 @@
+<header class="au-top">
+  <button class="au-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="au-menu"><span class="nd-vh">[[Menu||Меню]]</span><i></i><i></i></button>
+  <nav id="au-menu" class="au-nav" data-menu aria-label="[[Main||Основно]]">
+    <a href="#/shop" data-nav="shop">[[Shop all||Всички продукти]]</a>
+    <a href="#/shop/morning">[[Morning||Сутрин]]</a>
+    <a href="#/shop/evening">[[Evening||Вечер]]</a>
+    <a href="#/inside" data-nav="inside">[[What is inside||Какво има вътре]]</a>
+    <a href="#/help" data-nav="help">[[Delivery and returns||Доставка и връщане]]</a>
+    <a class="au-only" href="#/wishlist">[[Saved||Любими]]</a>
+  </nav>
+  <a class="au-logo" href="#/" aria-label="AUREL, [[home||начало]]">aurel</a>
+  <div class="au-tools">
+    <button type="button" data-act="search" data-k="search">[[Search||Търсене]]</button>
+    <a href="#/wishlist" data-nav="wishlist">[[Saved||Любими]] <b data-wishn></b></a>
+    <button type="button" data-act="bag" data-k="bag">[[Bag||Количка]] <b data-bagn></b></button>
+  </div>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="au-hero">
+    <img src="%%au-hero%%" width="2200" height="1100" fetchpriority="high" alt="[[Nine Aurel products in warm light falling through shutters||Девет продукта на Aurel на топла светлина през щори]]">
+    <div class="au-hero-copy"><h1>[[Small rituals, good light.||Малки ритуали, хубава светлина.]]</h1><p>[[Nine things for the skin and the home. One for the way the day begins, one for the way it ends.||Девет неща за кожата и дома. Едно за начина, по който започва денят, едно за начина, по който свършва.]]</p><a class="au-btn" href="#/shop">[[See all nine||Вижте всички девет]]</a></div>
+  </section>
+  <section class="au-day" aria-labelledby="au-dh"><h2 id="au-dh">[[What time is it at yours?||Колко е часът при вас?]]</h2><div class="au-moments" id="au-moments" role="group" aria-label="[[Time of day||Част от деня]]"></div><div id="au-day"></div></section>
+  <section class="au-note"><div><h2>[[Short lists, written on the front.||Кратък състав, написан отпред.]]</h2><p>[[Every product page starts with what is inside and how much of it to use. If something is not for you, the page says so.||Всяка страница започва с това какво има вътре и как да го използвате. Ако не е подходящо за вас, ще го прочетете ясно.]]</p><a class="au-link" href="#/p/serum">[[Read one: Morning serum||Прочетете една: Сутрешен серум]]</a></div><img src="%%au-serum-b%%" width="880" height="1100" loading="lazy" alt="[[Morning serum seen from above||Сутрешен серум, погледнат отгоре]]"></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="au-foot"><p class="au-logo" aria-hidden="true">aurel</p><nav aria-label="[[Footer||Долно меню]]"><a href="#/shop">[[Shop||Магазин]]</a><a href="#/wishlist">[[Saved||Любими]]</a><a href="#/bag">[[Bag||Количка]]</a><a href="#/inside">[[What is inside||Какво има вътре]]</a><a href="#/help">[[Delivery and returns||Доставка и връщане]]</a></nav><p>[[This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.||Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.]] [[The Aurel products do not exist and cannot be bought.||Продуктите на Aurel не съществуват и не могат да бъдат купени.]]</p></footer>
+<dialog class="au-drawer" id="au-bag" aria-labelledby="au-bh"></dialog>
+<dialog class="au-search" id="au-search" aria-labelledby="au-sh"><form method="dialog" class="au-sform"><h2 id="au-sh" class="nd-vh">[[Search||Търсене]]</h2><label for="au-q" class="nd-vh">[[What are you looking for?||Какво търсите?]]</label><input id="au-q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-input="q" placeholder="[[Try soap, evening, hands||Опитайте сапун, вечер, ръце]]"><button type="button" data-act="closesearch">[[Close||Затворете]]</button></form><div id="au-sr" aria-live="polite"></div></dialog>

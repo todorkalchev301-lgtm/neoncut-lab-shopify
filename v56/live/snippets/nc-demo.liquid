@@ -1,0 +1,452 @@
+{%- comment -%}
+  One demo website, in one of three shapes. Built by v55/pf55.py from v55/pf55data.py.
+  k: demo key, bg: Bulgarian, mode: row (portfolio, service pages), tab and pan (home showcase),
+  h: heading tag for the name, open: details open, first: load the pictures first
+{%- endcomment -%}
+{%- assign nt = '' -%}
+{%- case k -%}
+{%- when 'origin' -%}
+{%- liquid
+  assign n = 'ORIGIN'
+  assign u = '/pages/demo-origin'
+  assign sv = '/pages/launch-website'
+  assign c = '#aebfb9'
+  assign t = '#1d1512'
+  assign q = 'package=launch&amp;industry=cafe&amp;demo=origin'
+  assign tg = 'launch food'
+  if bg
+    assign kind = "Пекарна за кафе"
+    assign type = "Стартов сайт"
+    assign alt = "Сайтът на ORIGIN: шест пакета кафе с рисунки върху печени зърна"
+    assign line = "Кажете какво обичате в чашата, изберете пакет и изпратете готова поръчка."
+    assign prob = "Малката пекарна отговаря всеки ден на едни и същи съобщения: какво има прясно, какъв е вкусът, как се поръчва?"
+    assign sol = "Един кратък сайт, който тръгва от вкуса, показва следващото изпичане и завършва с поръчка, готова за изпълнение."
+    assign fn = "Избор на кафе по вкус и начин на приготвяне|Списък за поръчка с разфасовка и смилане|Следващ ден за печене според датата|Отделна форма за заведения"
+    assign te = "Визуализации на опаковките от наши 3D модели|Списъкът за поръчка остава запазен в браузъра|Отделна подредба за телефон и за компютър"
+    assign be = "Клиентите намират отговора, преди да пишат|Поръчките пристигат пълни, без допълнителни въпроси"
+    assign inc = "До 3 страници с дизайн по мярка|Оформление за телефон, таблет и компютър|Форма за контакт и основно SEO"
+    assign cu = "Избор по вкус и списък за поръчка|3D визуализации на опаковки"
+  else
+    assign kind = "Coffee roastery"
+    assign type = "Launch website"
+    assign alt = "ORIGIN coffee roastery: six illustrated coffee bags on roasted beans"
+    assign line = "Say what you like in the cup, choose a bag and send a ready order."
+    assign prob = "A small roastery answers the same messages every day: what is fresh, what does it taste like, how do I order?"
+    assign sol = "One short site that starts from taste, shows the next roast date and ends with an order the owner can fill straight away."
+    assign fn = "Choosing a coffee by taste and brewing method|Order list with bag size and grind|Next roasting day worked out by date|Separate request form for cafés"
+    assign te = "Package visuals made in our own 3D files|The order list stays saved in the browser|Layouts of its own for phone and computer"
+    assign be = "Customers find an answer before they write|Orders arrive complete, with no follow up questions"
+    assign inc = "Up to 3 pages with custom design|Phone, tablet and computer layouts|Contact form and basic SEO"
+    assign cu = "Choosing by taste and the order list|3D package visuals"
+  endif
+-%}
+{%- when 'torq' -%}
+{%- liquid
+  assign n = 'TORQ'
+  assign u = '/pages/demo-torq'
+  assign sv = '/pages/business-website'
+  assign c = '#1d3b3f'
+  assign t = '#f4f5f0'
+  assign q = 'package=business&amp;industry=automotive&amp;demo=torq'
+  assign tg = 'business auto'
+  if bg
+    assign kind = "Автосервиз"
+    assign type = "Фирмен сайт"
+    assign alt = "Сайтът на TORQ: фар на класическа кола над форма за бърза цена"
+    assign line = "Вижте цената за вашата кола, изберете свободен час и получете работен лист."
+    assign prob = "Шофьорите звънят да питат колко струва ремонтът, а часовете се пишат в тетрадка."
+    assign sol = "Цената зависи от колата и се вижда преди записването. Всички свободни часове са на един екран."
+    assign fn = "Ориентировъчна цена според колата и горивото|Записване с дата, час и работен лист|Предстоящо обслужване според километрите|Ориентир за шест чести повреди"
+    assign te = "Интерактивен 3D двигател, който работи в браузъра|Цени и времетраене в един общ списък|Работи с клавиатура и екранен четец"
+    assign be = "По-малко обаждания за цени|Клиентът знае цената, преди да остави колата"
+    assign inc = "До 8 страници, галерия и блог|Услуги с цени, въпроси и форма за контакт|Техническо SEO, Analytics и Search Console"
+    assign cu = "Свързване с истинска система за записване|3D двигателят и планът според километрите"
+  else
+    assign kind = "Car service"
+    assign type = "Business website"
+    assign alt = "TORQ car service: the headlight of a classic car above a quick price form"
+    assign line = "See the price for your car, choose a free hour and get a job card."
+    assign prob = "Drivers phone to ask what a repair costs, and appointments live in a notebook."
+    assign sol = "The price depends on the car and is shown before the booking. Every free hour is on one screen."
+    assign fn = "Estimates by car class and fuel|Booking with date, time and job card|What is due, by mileage|Guide to six common faults"
+    assign te = "Interactive 3D engine that runs in the browser|Prices and durations kept in one list|Works with a keyboard and a screen reader"
+    assign be = "Fewer calls about prices|The customer knows the price before leaving the car"
+    assign inc = "Up to 8 pages, gallery and blog|Services with prices, questions and contact form|Technical SEO, Analytics and Search Console"
+    assign cu = "Connection to a real booking system|The 3D engine and the mileage planner"
+  endif
+-%}
+{%- when 'estora' -%}
+{%- liquid
+  assign n = 'ESTORA'
+  assign u = '/pages/demo-estora'
+  assign sv = '/pages/business-website'
+  assign c = '#d9e9f0'
+  assign t = '#0f2c25'
+  assign q = 'package=business&amp;industry=realestate&amp;demo=estora'
+  assign tg = 'business realestate'
+  if bg
+    assign kind = "Агенция за имоти"
+    assign type = "Фирмен сайт с каталог"
+    assign alt = "Сайтът на ESTORA: каменна къща над форма за търсене на имот"
+    assign line = "Изберете квартал на картата, отворете имот, измерете стаите и пресметнете месечната вноска."
+    assign prob = "Купувачите превъртат дълги списъци и пак не знаят къде е имотът и колко ще струва на месец."
+    assign sol = "Търсенето тръгва от квартала. Всеки имот има етажен план, месечна вноска и свободни часове за оглед."
+    assign fn = "Карта, свързана със списъка с имоти|Филтри по вид, спални и цена|Ипотечен калкулатор|Любими имоти и заявки за оглед"
+    assign te = "Етажни планове, начертани по размерите на имота|Филтрите работят без презареждане|Всеки имот има собствен адрес за споделяне"
+    assign be = "Запитванията идват с избран имот и час|Купувачите сравняват сами, по всяко време"
+    assign inc = "До 8 страници с дизайн според марката ви|Галерия, блог и форма за запитване|Техническо SEO и обучение"
+    assign cu = "Каталог на имоти с карта и филтри|Ипотечен калкулатор и етажни планове"
+  else
+    assign kind = "Estate agency"
+    assign type = "Business website with a catalogue"
+    assign alt = "ESTORA estate agency: a stone house above a property search form"
+    assign line = "Choose a district on the map, open a home, measure its rooms and count the monthly payment."
+    assign prob = "Buyers scroll through long lists and still do not know where the home is or what it costs a month."
+    assign sol = "The search starts from the district. Each home comes with a floor plan, a monthly payment and free hours for a viewing."
+    assign fn = "A map linked to the list of homes|Filters by type, bedrooms and price|Mortgage calculator|Saved homes and viewing requests"
+    assign te = "Floor plans drawn from the dimensions of the home|Filters answer without a page reload|Every home has its own link to share"
+    assign be = "Enquiries come with a chosen home and time|Buyers compare by themselves, day and night"
+    assign inc = "Up to 8 pages with design for your brand|Gallery, blog and enquiry form|Technical SEO and training"
+    assign cu = "Property catalogue with map and filters|Mortgage calculator and floor plans"
+  endif
+-%}
+{%- when 'solvara' -%}
+{%- liquid
+  assign n = 'SOLVARA'
+  assign u = '/pages/demo-solvara'
+  assign sv = '/pages/premium-website'
+  assign c = '#f1a56b'
+  assign t = '#14323c'
+  assign q = 'package=premium&amp;industry=hotel&amp;demo=solvara'
+  assign tg = 'premium hotel'
+  if bg
+    assign kind = "Бутиков хотел"
+    assign type = "Премиум сайт"
+    assign alt = "Сайтът на SOLVARA: залив по залез и слънце, което се мести"
+    assign line = "Преместете слънцето, за да видите един ден в хотела, после изберете дати и вижте всеки ред от цената."
+    assign prob = "Гостите резервират през портали, защото сайтът на хотела не показва нито цена, нито свободна дата."
+    assign sol = "Сайтът първо показва вечерта над залива. После идват датите, стаите и пълната цена, още преди заявката."
+    assign fn = "Дати, гости и свободни стаи на едно място|Цена на нощувка със закуска и такси|Цени на всяка стая през годината|Маса за вечеря в избран час"
+    assign te = "Светлината на страницата следва часа|Сезонни цени и по-ниска цена при по-дълъг престой|Снимки, подготвени за всеки размер екран"
+    assign be = "Гостите усещат мястото, преди да изберат|По-малко имейли за цени и свободни стаи"
+    assign inc = "До 15 страници с по-сложен дизайн и анимации|Два езика с ваши преводи|Разширено техническо SEO"
+    assign cu = "Свързване със системата ви за резервации|Запазване на маса и онлайн плащане"
+  else
+    assign kind = "Boutique hotel"
+    assign type = "Premium website"
+    assign alt = "SOLVARA hotel: a bay at sunset with a sun that can be moved"
+    assign line = "Move the sun to see a day at the hotel, then choose dates and read every line of the price."
+    assign prob = "Guests book through portals because the hotel’s own site shows neither a price nor a free date."
+    assign sol = "The site sells the evening above the bay first. Then it shows dates, rooms and the full price before the request."
+    assign fn = "Dates, guests and free rooms in one place|Price per night with breakfast and taxes|Prices of every room through the year|Table for dinner with a chosen hour"
+    assign te = "The light on the page follows the hour|Seasonal prices and a lower price for longer stays|Photographs prepared for every screen size"
+    assign be = "Guests feel the place before they choose|Fewer emails about prices and free rooms"
+    assign inc = "Up to 15 pages with advanced design and animation|Two languages with your translations|Advanced technical SEO"
+    assign cu = "Connection to your reservation system|Table booking and online payment"
+  endif
+-%}
+{%- when 'elorisse' -%}
+{%- liquid
+  assign n = 'ÉLORISSE'
+  assign u = '/pages/demo-elorisse'
+  assign sv = '/pages/premium-website'
+  assign c = '#ead8ce'
+  assign t = '#133a39'
+  assign q = 'package=premium&amp;industry=beauty&amp;demo=elorisse'
+  assign tg = 'premium beauty'
+  if bg
+    assign kind = "Студио за красота"
+    assign type = "Премиум сайт"
+    assign alt = "Сайтът на ÉLORISSE: записване, написано като едно изречение, до спокоен портрет"
+    assign line = "Записването е едно изречение. Докоснете дума, за да смените процедурата, специалиста или часа."
+    assign prob = "Часът, специалистът и цената се уговарят с дълга поредица от съобщения."
+    assign sol = "Едно изречение заменя формата. То предлага само специалисти за тази процедура и само свободни часове."
+    assign fn = "Четиринадесет процедури с цена и времетраене|Свободни часове за следващите три седмици|Преместване или отказване на час|Подаръчен ваучер с лично послание"
+    assign te = "Часовете се съобразяват с времетраенето|Работни дни на всеки специалист|Изречението работи с клавиатура и екранен четец"
+    assign be = "Часът се уговаря с няколко докосвания|Телефонът не звъни по време на процедура"
+    assign inc = "До 15 страници с по-сложен дизайн и анимации|Два езика с ваши преводи|Галерия, цени и екип"
+    assign cu = "Свързване с истински календар за записване|Продажба на ваучери с онлайн плащане"
+  else
+    assign kind = "Beauty studio"
+    assign type = "Premium website"
+    assign alt = "ÉLORISSE beauty studio: a booking written as one sentence next to a calm portrait"
+    assign line = "The booking is one sentence. Touch a word to change the treatment, the person or the hour."
+    assign prob = "The hour, the person and the price are agreed in a long chain of messages."
+    assign sol = "One sentence replaces the form. It offers only people who do the treatment and only hours that are free."
+    assign fn = "Fourteen treatments with price and length|Free hours for the next three weeks|Moving or cancelling a visit|Gift voucher with a personal message"
+    assign te = "Hours follow the length of the treatment|Working days of each specialist|The sentence works with a keyboard and a screen reader"
+    assign be = "A visit is arranged with a few taps|The phone stays quiet during treatments"
+    assign inc = "Up to 15 pages with advanced design and animation|Two languages with your translations|Gallery, prices and team"
+    assign cu = "Connection to a real booking calendar|Voucher sales with online payment"
+  endif
+-%}
+{%- when 'aurel' -%}
+{%- liquid
+  assign n = 'AUREL'
+  assign u = '/pages/demo-aurel'
+  assign sv = '/pages/ecommerce-website'
+  assign c = '#e4c6a4'
+  assign t = '#3b1220'
+  assign q = 'package=ecommerce&amp;industry=shop&amp;demo=aurel'
+  assign tg = 'ecommerce shop'
+  if bg
+    assign kind = "Марка за грижа за тялото"
+    assign type = "Онлайн магазин"
+    assign alt = "Магазинът на AUREL: девет продукта за кожата и дома на топла светлина"
+    assign line = "Търсете, сравнете размери и аромати, напълнете количката и стигнете чак до потвърждението."
+    assign prob = "Малка марка с добри продукти изглежда като всеки друг магазин със стандартна тема."
+    assign sol = "Продуктите имат своя светлина, а страницата приема цвета на отворения. Пътят до количката остава кратък."
+    assign fn = "Филтри, подреждане и търсене|Размери и аромати, всеки със своя цена|Любими продукти и количка|Доставка, плащане и потвърждение, всички симулирани"
+    assign te = "Списък на съставките, свързан с продуктите|Количката се пази между посещенията|Обща сума с доставка и праг за безплатна доставка"
+    assign be = "Клиентите стигат бързо до правилния продукт|Цената на доставката е ясна преди последната стъпка"
+    assign inc = "Дизайн на Shopify магазин|До 20 продукта, категории, филтри и количка|Настройка на плащания и доставка, обучение"
+    assign cu = "Списък на съставките|Повече продукти, внасяне на каталог и фотография"
+  else
+    assign kind = "Body care brand"
+    assign type = "Online shop"
+    assign alt = "AUREL shop: nine skin and home products in warm light"
+    assign line = "Search, compare sizes and scents, fill the bag and go as far as the confirmation."
+    assign prob = "A small brand with good products looks like every other shop built on a standard theme."
+    assign sol = "The products stand in their own light and the page takes the colour of the one you open. The way to the bag stays short."
+    assign fn = "Filters, sorting and search|Sizes and scents, each with its own price|Saved products and a bag|Delivery, payment and confirmation, all simulated"
+    assign te = "Index of ingredients linked to the products|The bag stays saved between visits|Totals with delivery and free delivery threshold"
+    assign be = "Shoppers get to the right product quickly|Delivery cost is clear before the last step"
+    assign inc = "Shopify store design|Up to 20 products, categories, filters and cart|Payment and delivery setup, training"
+    assign cu = "Index of ingredients|More products, imports and photography"
+  endif
+-%}
+{%- when 'vertex' -%}
+{%- liquid
+  assign n = 'VERTEX'
+  assign u = '/pages/construction-demo'
+  assign sv = '/pages/signature-3d-website'
+  assign c = '#2e6b88'
+  assign t = '#ffffff'
+  assign q = 'package=signature&amp;industry=construction&amp;demo=vertex'
+  assign tg = 'signature construction'
+  if bg
+    assign kind = "Строителна фирма"
+    assign type = "Интерактивен 3D сайт"
+    assign alt = "Сайтът на VERTEX: стоманено скеле на фона на ясно синьо небе"
+    assign line = "Завъртете сградата в 3D, проследете четирите етапа на строежа и сметнете първи бюджет."
+    assign prob = "Строителна фирма с добри обекти няма как да ги покаже убедително на по-големи възложители."
+    assign sol = "Посетителят строи кулата етап по етап и вижда какво се прави, от кого и в какъв ред."
+    assign fn = "3D сграда в четири етапа, денем и вечер|Проекти по сектор и шест подробни описания|Сравнение преди и след|Ориентировъчен бюджет и заявка в четири стъпки"
+    assign te = "3D сцена със собствен модел, без готови шаблони|3D частта се зарежда едва когато стигнете до нея|Изображения вместо 3D на устройства без поддръжка"
+    assign be = "Сложната работа се разбира лесно|Заявките идват с площ, вид и срок"
+    assign inc = "До 5 страници, изработени по мярка|Уговорени 3D елементи и анимации|Опростен вариант за по-стари телефони"
+    assign cu = "Още страници и описания на проекти|Ориентировъчен бюджет с вашите цени"
+  else
+    assign kind = "Construction company"
+    assign type = "Interactive 3D website"
+    assign alt = "VERTEX construction company: steel scaffolding against an open blue sky"
+    assign line = "Turn the building in 3D, watch it rise in four stages and work out a first budget."
+    assign prob = "A builder with good work has no convincing way to show it to bigger clients."
+    assign sol = "The visitor builds the tower stage by stage and sees what is done, by whom and in which order."
+    assign fn = "3D building in four stages, by day and in the evening|Projects by sector and six case studies|Before and after slider|Budget estimate and a quote in four steps"
+    assign te = "3D scene with a model of our own, no ready templates|The 3D loads only when it is reached|Still images on devices without 3D support"
+    assign be = "Complex work is easy to understand|Requests come with area, type and deadline"
+    assign inc = "Up to 5 pages, built to measure|Agreed 3D elements and animation|Simple version for older phones"
+    assign cu = "More pages and case studies|Budget estimate tuned to your prices"
+  endif
+-%}
+{%- when 'revive' -%}
+{%- liquid
+  assign n = 'REVIVE'
+  assign u = '/pages/demo-revive'
+  assign sv = '/pages/website-redesign'
+  assign c = '#d3e4bf'
+  assign t = '#17301f'
+  assign q = 'package=redesign&amp;industry=services&amp;demo=revive'
+  assign tg = 'redesign garden'
+  if bg
+    assign kind = "Фирма за градини"
+    assign type = "Редизайн на сайт"
+    assign alt = "Сайтът на REVIVE: старият и новият сайт в един кадър с линия, която се мести"
+    assign line = "Отворете стария и новия сайт на една и съща фирма и вижте какво променя редизайнът."
+    assign prob = "Фирмата е пораснала, но сайтът ѝ изглежда и работи като през 2009 година."
+    assign sol = "Същите услуги, цени и снимки. Нова подредба, четлив текст и заявка с три полета вместо тринадесет."
+    assign nt = "Google Lighthouse 12.8.2, лабораторен тест за телефон на наш тестов сървър, медиана от 3 измервания, 24 декември 2026 г. И двете версии са изработени от нас за този пример."
+    assign fn = "И двете версии работят и се отварят изцяло|Сравнение с плъзгач за телефон и компютър|Градински календар и заявка за посещение|Всички промени, всяка с причината си"
+    assign te = "Тегло на страницата от 3329 на 629 KB|Основно съдържание на телефон от 19,7 на 2,9 s|Оценка за достъпност от 87 на 100"
+    assign be = "Клиентите намират веднага цените и заявката|Сайтът се чете лесно на телефон"
+    assign inc = "Редизайн до 5 страници на същата платформа|Вашите текстове и снимки, пренесени и изгладени|Работа по скоростта и пренасочване на старите адреси"
+    assign cu = "Градински календар и нови функции|Преминаване към друга платформа или нови текстове"
+  else
+    assign kind = "Garden company"
+    assign type = "Website redesign"
+    assign alt = "REVIVE garden company: the old and the new website in one frame with a line you can move"
+    assign line = "Open the old and the new website of the same company and see what a redesign changes."
+    assign prob = "The company has grown, but its website still looks and works as it did in 2009."
+    assign sol = "Same services, same prices, same photographs. New order, clear text and a request with three fields in place of thirteen."
+    assign nt = "Google Lighthouse 12.8.2, mobile lab test on our test server, median of 3 runs, 24 December 2026. Both versions were made by us for this example."
+    assign fn = "Both versions work and open in full|Comparison slider for phone and computer|Garden calendar and request for a visit|Every change with its reason"
+    assign te = "Page weight from 3329 to 629 KB|Main content on a phone from 19.7 to 2.9 s|Accessibility score from 87 to 100"
+    assign be = "Customers find the prices and the request at once|The site reads well on a phone"
+    assign inc = "Redesign of up to 5 pages on the same platform|Your texts and photographs, reused and polished|Speed work and redirects from old addresses"
+    assign cu = "Garden calendar and new functions|Move to another platform or new texts"
+  endif
+-%}
+{%- when 'care' -%}
+{%- liquid
+  assign n = 'CARE CENTER'
+  assign u = '/pages/demo-care'
+  assign sv = '/pages/website-maintenance'
+  assign c = '#ffd21f'
+  assign t = '#14213d'
+  assign q = 'package=care&amp;demo=care'
+  assign tg = 'care any'
+  if bg
+    assign kind = "Един месец поддръжка"
+    assign type = "Месечна поддръжка"
+    assign alt = "CARE CENTER: календар от тридесет дни с обновявания, резервни копия и поправки"
+    assign line = "Проследете един месец поддръжка: какво е обновено, какво се е счупило, какво е поправено и за колко време."
+    assign prob = "Плащате за поддръжка всеки месец, а никой не ви показва какво е свършено."
+    assign sol = "Дневник на всичко, което правим, написан на разбираем език, и отчет, който се чете за две минути."
+    assign fn = "Тридесет дни работа, ден по ден|Заявка за промяна със състояние|Проверки на връзки, форми и скорост|Месечен отчет, готов за печат"
+    assign te = "Оставащо време за редакции според плана|Филтри и търсене в историята|Цената на допълнителна работа се приема предварително"
+    assign be = "Знаете за какво плащате|Редовните проверки откриват проблемите рано"
+    assign inc = "Наблюдение, обновяване и резервни копия, където платформата позволява|Проверка за неработещи връзки и грешки|Време за редакции според плана, месечен отчет от Бизнес поддръжка нагоре"
+    assign cu = "Клиентски панел като този не е част от плановете. Отчетите пристигат по имейл."
+  else
+    assign kind = "A month of maintenance"
+    assign type = "Monthly maintenance"
+    assign alt = "CARE CENTER: a calendar of thirty days with updates, backups and repairs"
+    assign line = "Go through a month of care: what was updated, what broke, what was repaired and how long it took."
+    assign prob = "You pay for maintenance every month and nobody shows you what was done."
+    assign sol = "A log of everything we do, written in words that need no technician, and a report you can read in two minutes."
+    assign fn = "Thirty days of work, day by day|Request for a change, with status|Link, form and speed checks|Monthly report ready to print"
+    assign te = "Remaining edit time counted by plan|Filters and search through the history|Price of extra work accepted before it starts"
+    assign be = "You know what you pay for|Regular checks catch problems early"
+    assign inc = "Monitoring, updates and backups where the platform allows|Checks for broken links and errors|Edit time by plan, monthly report from Business Care up"
+    assign cu = "A live customer panel like this one is not part of the plans. Reports arrive by email."
+  endif
+-%}
+{%- when 'optimize' -%}
+{%- liquid
+  assign n = 'OPTIMIZE'
+  assign u = '/pages/demo-optimize'
+  assign sv = '/pages/website-editing'
+  assign c = '#dfe1e6'
+  assign t = '#17181c'
+  assign q = 'package=editing&amp;demo=optimize'
+  assign tg = 'editing any'
+  if bg
+    assign kind = "Страница на веломагазин"
+    assign type = "Редакция и оптимизация"
+    assign alt = "OPTIMIZE: страница на веломагазин с девет номерирани бележки в червено"
+    assign line = "Девет бележки с червен молив. Сменете текста, снимката или цената и сравнете с оригинала."
+    assign prob = "Сайтът не е лош, но посетителите си тръгват, без да попитат за нищо."
+    assign sol = "Без нов сайт. Девет малки корекции, всяка с причина, и списък на задачите с цената им."
+    assign fn = "Редакция на текстове, снимки, цени и бутони|Отмяна и връщане към оригинала|Преди и след, за телефон и компютър|Технически бележки с обяснения"
+    assign te = "Работи върху примерна страница, отделена от всеки истински сайт|Преглед на резултата в търсачка|Контраст и размер на текста, измерени при редакцията"
+    assign be = "Подобрявате това, което вече имате|Поръчвате само корекциите, които ви трябват"
+    assign inc = "Текстове, снимки, цени, продукти и връзки|Нови секции, форми и корекции на оформлението|Фиксирани цени за до 30 минути, 2 часа и 5 часа"
+    assign cu = "Работа над пет часа се оценява с писмена оферта|Редактор във вашия собствен сайт"
+  else
+    assign kind = "Bicycle workshop page"
+    assign type = "Editing and optimisation"
+    assign alt = "OPTIMIZE: a bicycle shop page with nine numbered notes in red"
+    assign line = "Nine notes in red pencil. Change the text, the photograph or the price and compare with the original."
+    assign prob = "The website is not bad, yet visitors leave without asking for anything."
+    assign sol = "No new website. Nine small corrections, each with a reason, and a list of the jobs with their price."
+    assign fn = "Editing texts, photographs, prices and buttons|Undo and return to the original|Before and after, for phone and computer|Technical notes with explanations"
+    assign te = "Works on a sample page, separate from any real site|Preview of the result in a search engine|Contrast and text size measured as you edit"
+    assign be = "You improve what you already have|You order only the corrections you need"
+    assign inc = "Texts, photographs, prices, products and links|New sections, forms and layout corrections|Fixed prices for up to 30 minutes, 2 hours and 5 hours"
+    assign cu = "Work above five hours is quoted in writing|An editor inside your own website"
+  endif
+-%}
+{%- when 'nexora' -%}
+{%- liquid
+  assign n = 'NEXORA'
+  assign u = '/pages/demo-nexora'
+  assign sv = '/pages/custom-website-development'
+  assign c = '#4a2a20'
+  assign t = '#ffffff'
+  assign q = 'package=custom&amp;industry=services&amp;demo=nexora'
+  assign tg = 'custom property'
+  if bg
+    assign kind = "Фирма за поддръжка на асансьори"
+    assign type = "Уеб приложение по поръчка"
+    assign alt = "NEXORA: кръгла шахта, погледната отдолу, до три примерни профила"
+    assign line = "Влезте като офис или като клиент и проследете заявка от сигнала до завършения ремонт."
+    assign prob = "Заявките идват по телефона, графикът е в таблица, а клиентите питат кога ще дойде някой."
+    assign sol = "Едно приложение за офиса, техниците и клиентите. Всеки вижда само своето."
+    assign fn = "Три профила с различни права|Заявки със състояние, бележки и история|Седмичен график на техниците|Оферта за обслужване и отчет с таблица за изтегляне"
+    assign te = "Достъп до сгради и цени според ролята|График, който не допуска две задачи в един час|Съобщения при прекъсната връзка"
+    assign be = "Офисът спира да преписва от едно място на друго|Клиентите виждат докъде е заявката, без да звънят"
+    assign inc = "Няма готов пакет. Обхватът се описва според вашата работа.|Безплатен план, после фиксирана писмена оферта"
+    assign cu = "Профили, права и база данни|Свързване със софтуера, който вече използвате"
+  else
+    assign kind = "Lift maintenance company"
+    assign type = "Custom web application"
+    assign alt = "NEXORA lift maintenance: a round shaft seen from below next to three sample accounts"
+    assign line = "Enter as the office or as a customer and follow a request from the report to the finished repair."
+    assign prob = "Requests come by phone, the schedule is in a spreadsheet and customers ask when somebody will come."
+    assign sol = "One application for the office, the technicians and the customers. Each sees only what belongs to them."
+    assign fn = "Three accounts with different rights|Requests with status, notes and history|Weekly schedule of the technicians|Service quote and report with a table to download"
+    assign te = "Role based access to buildings and prices|Schedule that does not allow two jobs at one hour|Messages for a lost connection"
+    assign be = "The office stops copying from one place to another|Customers see the status without calling"
+    assign inc = "There is no ready package. The scope is written for your work.|Free blueprint, then a fixed written quote"
+    assign cu = "Accounts, rights and database|Connection to the software you already use"
+  endif
+-%}
+{%- endcase -%}
+{%- liquid
+  assign l = 'en'
+  assign r = ''
+  if bg
+    assign l = 'bg'
+    assign r = '/bg'
+  endif
+  assign f = 'nw-' | append: k | append: '-' | append: l
+  assign dd = f | append: '-d.webp' | asset_url
+  assign ds = f | append: '-d-s.webp' | asset_url
+  assign md = f | append: '-m.webp' | asset_url
+  assign ms = f | append: '-m-s.webp' | asset_url
+  if k == 'estora'
+    assign fx = 'nw55-estora-' | append: l
+    assign md = fx | append: '-m.webp' | file_url
+    assign ms = fx | append: '-m-s.webp' | file_url
+  endif
+  assign ld = 'lazy'
+  if first and mode == 'row'
+    assign ld = 'eager'
+  endif
+  assign h = h | default: 'h2'
+  if mode == 'pan'
+    assign sd = '(min-width:1000px) 46vw, 70vw'
+    assign sm = '(min-width:1000px) 13vw, 19vw'
+  else
+    assign sd = '(min-width:1000px) 42vw, 70vw'
+    assign sm = '(min-width:1000px) 12vw, 19vw'
+  endif
+-%}
+{%- if mode == 'tab' -%}
+<button type="button" role="tab" id="nw-t-{{ k }}" aria-controls="nw-p-{{ k }}" aria-selected="{% if first %}true{% else %}false{% endif %}"{% unless first %} tabindex="-1"{% endunless %} style="--c:{{ c }}"><b translate="no">{{ n }}</b><span>{{ type }}</span></button>
+{%- else -%}
+{%- capture stage -%}<span class="nw-stage"><span class="nw-win"><span class="nw-win__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="{{ dd }}" srcset="{{ ds }} 760w, {{ dd }} 1440w" sizes="{{ sd }}" width="1440" height="900" alt="{{ alt }}" loading="{{ ld }}"{% if ld == 'eager' %} fetchpriority="high"{% endif %} decoding="async"></span><span class="nw-ph"><img src="{{ md }}" srcset="{{ ms }} 260w, {{ md }} 480w" sizes="{{ sm }}" width="480" height="1039" alt="" loading="{{ ld }}" decoding="async"></span></span>{%- endcapture -%}
+{%- if mode == 'pan' -%}
+<div role="tabpanel" id="nw-p-{{ k }}" aria-labelledby="nw-t-{{ k }}" class="nw-pan" style="--c:{{ c }};--t:{{ t }}"{% unless first %} hidden{% endunless %}>{{ stage }}<div class="nw-cap"><p>{{ line }}</p><div class="nw-acts"><a class="st-btn st-btn--cap" href="{{ r }}{{ u }}">{% if bg %}Разгледайте работещия пример{% else %}Explore the Live Demo{% endif %}<span class="visually-hidden">: {{ n }}</span></a><a class="nw-like" href="{{ r }}/pages/website-blueprint?{{ q }}">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}<span class="visually-hidden">: {{ kind }}</span></a></div></div></div>
+{%- else -%}
+<article class="nw-row" data-nw-item="{{ tg }}" id="{{ k }}" style="--c:{{ c }};--t:{{ t }}">
+  <a class="nw-row__st" href="{{ r }}{{ u }}" tabindex="-1" aria-hidden="true">{{ stage }}</a>
+  <div class="nw-row__b">
+    <{{ h }} class="nw-name" translate="no">{{ n }}</{{ h }}>
+    <p class="nw-kind"><b>{{ kind }}</b><a href="{{ r }}{{ sv }}">{{ type }}</a></p>
+    <dl class="nw-ps"><div><dt>{% if bg %}Проблемът{% else %}The problem{% endif %}</dt><dd>{{ prob }}</dd></div><div><dt>{% if bg %}Нашето решение{% else %}Our solution{% endif %}</dt><dd>{{ sol }}</dd></div></dl>
+    <div class="nw-acts"><a class="st-btn st-btn--ink" href="{{ r }}{{ u }}">{% if bg %}Разгледайте работещия пример{% else %}Explore the Live Demo{% endif %}<span class="visually-hidden">: {{ n }}</span></a><a class="nw-like" href="{{ r }}/pages/website-blueprint?{{ q }}">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}<span class="visually-hidden">: {{ kind }}</span></a></div>
+  </div>
+  <details class="nw-more-d"{% if open %} open{% endif %}><summary>{% if bg %}Какво може и какво влиза в пакета{% else %}What it does and what the package includes{% endif %}<span class="visually-hidden">: {{ n }}</span></summary>
+    <div class="nw-dt">
+      <div><p class="nw-dt__h">{% if bg %}Основни функции{% else %}Main functions{% endif %}</p><ul>{% assign a = fn | split: '|' %}{% for x in a %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div><p class="nw-dt__h">{% if bg %}Как е направено{% else %}How it is made{% endif %}</p><ul>{% assign a = te | split: '|' %}{% for x in a %}<li>{{ x }}</li>{% endfor %}</ul>{% if nt != '' %}<p class="nw-dt__n">{{ nt }}</p>{% endif %}</div>
+      <div><p class="nw-dt__h">{% if bg %}Какво печели клиентът{% else %}What the customer gains{% endif %}</p><ul>{% assign a = be | split: '|' %}{% for x in a %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div class="in"><p class="nw-dt__h">{% if k == 'nexora' %}{% if bg %}Как се определя обхватът{% else %}How the scope is set{% endif %}{% elsif k == 'care' %}{% if bg %}Включено в месечните планове{% else %}Included in the monthly plans{% endif %}{% elsif k == 'optimize' %}{% if bg %}Включено в услугата{% else %}Included in the service{% endif %}{% else %}{% if bg %}Включено в пакета{% else %}Included in the package{% endif %}{% endif %}</p><ul>{% assign a = inc | split: '|' %}{% for x in a %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div class="cu"><p class="nw-dt__h">{% if k == 'care' %}{% if bg %}Само в този пример{% else %}Only in this example{% endif %}{% else %}{% if bg %}Допълнителна изработка с отделна оферта{% else %}Custom work with its own quote{% endif %}{% endif %}</p><ul>{% assign a = cu | split: '|' %}{% for x in a %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    </div>
+  </details>
+</article>
+{%- endif -%}
+{%- endif -%}

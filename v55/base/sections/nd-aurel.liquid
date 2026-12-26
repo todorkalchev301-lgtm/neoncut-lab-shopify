@@ -1,0 +1,43 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="au-top">
+  <button class="au-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="au-menu"><span class="nd-vh">{% if bg %}Меню{% else %}Menu{% endif %}</span><i></i><i></i></button>
+  <nav id="au-menu" class="au-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/shop" data-nav="shop">{% if bg %}Всички продукти{% else %}Shop all{% endif %}</a>
+    <a href="#/shop/morning">{% if bg %}Сутрин{% else %}Morning{% endif %}</a>
+    <a href="#/shop/evening">{% if bg %}Вечер{% else %}Evening{% endif %}</a>
+    <a href="#/help" data-nav="help">{% if bg %}Доставка и връщане{% else %}Delivery and returns{% endif %}</a>
+    <a class="au-only" href="#/wishlist">{% if bg %}Любими{% else %}Saved{% endif %}</a>
+  </nav>
+  <a class="au-logo" href="#/" aria-label="AUREL, {% if bg %}начало{% else %}home{% endif %}">aurel</a>
+  <div class="au-tools">
+    <button type="button" data-act="search" data-k="search">{% if bg %}Търсене{% else %}Search{% endif %}</button>
+    <a href="#/wishlist" data-nav="wishlist">{% if bg %}Любими{% else %}Saved{% endif %} <b data-wishn></b></a>
+    <button type="button" data-act="bag" data-k="bag">{% if bg %}Количка{% else %}Bag{% endif %} <b data-bagn></b></button>
+  </div>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="au-hero">
+    <img src="{{ 'nd-au-hero.webp' | asset_url }}" srcset="{{ 'nd-au-hero-s.webp' | asset_url }} 1000w, {{ 'nd-au-hero.webp' | asset_url }} 2200w" sizes="(max-width:700px) 88vw, 100vw" width="2200" height="1100" fetchpriority="high" alt="{% if bg %}Девет продукта на Aurel на топла светлина през щори{% else %}Nine Aurel products in warm light falling through shutters{% endif %}">
+    <div class="au-hero-copy"><h1>{% if bg %}Малки ритуали, хубава светлина.{% else %}Small rituals, good light.{% endif %}</h1><p>{% if bg %}Девет неща за кожата и дома. Едно за начина, по който започва денят, едно за начина, по който свършва.{% else %}Nine things for the skin and the home. One for the way the day begins, one for the way it ends.{% endif %}</p><a class="au-btn" href="#/shop">{% if bg %}Вижте всички девет{% else %}See all nine{% endif %}</a></div>
+  </section>
+  <section class="au-day" aria-labelledby="au-dh"><h2 id="au-dh">{% if bg %}Колко е часът при вас?{% else %}What time is it at yours?{% endif %}</h2><div class="au-moments" id="au-moments" role="group" aria-label="{% if bg %}Част от деня{% else %}Time of day{% endif %}"></div><div id="au-day"></div></section>
+  <section class="au-note"><div><h2>{% if bg %}Кратък състав, написан отпред.{% else %}Short lists, written on the front.{% endif %}</h2><p>{% if bg %}Всяка страница започва с това какво има вътре и как да го използвате. Ако не е подходящо за вас, ще го прочетете ясно.{% else %}Every product page starts with what is inside and how much of it to use. If something is not for you, the page says so.{% endif %}</p><a class="au-link" href="#/p/serum">{% if bg %}Прочетете една: Сутрешен серум{% else %}Read one: Morning serum{% endif %}</a></div><img src="{{ 'nd-au-serum-b.webp' | asset_url }}" srcset="{{ 'nd-au-serum-b-s.webp' | asset_url }} 480w, {{ 'nd-au-serum-b.webp' | asset_url }} 880w" sizes="(max-width:700px) 88vw, 1200px" width="880" height="1100" loading="lazy" alt="{% if bg %}Сутрешен серум, погледнат отгоре{% else %}Morning serum seen from above{% endif %}"></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="au-foot"><p class="au-logo" aria-hidden="true">aurel</p><nav aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}"><a href="#/shop">{% if bg %}Магазин{% else %}Shop{% endif %}</a><a href="#/wishlist">{% if bg %}Любими{% else %}Saved{% endif %}</a><a href="#/bag">{% if bg %}Количка{% else %}Bag{% endif %}</a><a href="#/help">{% if bg %}Доставка и връщане{% else %}Delivery and returns{% endif %}</a></nav><p>{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %} {% if bg %}Продуктите на Aurel не съществуват и не могат да бъдат купени.{% else %}The Aurel products do not exist and cannot be bought.{% endif %}</p></footer>
+<dialog class="au-drawer" id="au-bag" aria-labelledby="au-bh"></dialog>
+<dialog class="au-search" id="au-search" aria-labelledby="au-sh"><form method="dialog" class="au-sform"><h2 id="au-sh" class="nd-vh">{% if bg %}Търсене{% else %}Search{% endif %}</h2><label for="au-q" class="nd-vh">{% if bg %}Какво търсите?{% else %}What are you looking for?{% endif %}</label><input id="au-q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" data-input="q" placeholder="{% if bg %}Опитайте сапун, вечер, ръце{% else %}Try soap, evening, hands{% endif %}"><button type="button" data-act="closesearch">{% if bg %}Затворете{% else %}Close{% endif %}</button></form><div id="au-sr" aria-live="polite"></div></dialog>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-preview' | replace: '//', '/' }}?package=ecommerce&amp;industry=shop&amp;demo=aurel">{% if bg %}Искам подобен сайт{% else %}Get a website like this{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}Switch to English{% else %}Превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo AUREL"}
+{% endschema %}

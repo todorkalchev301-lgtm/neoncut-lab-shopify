@@ -1,0 +1,43 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="sv-top">
+  <a class="sv-logo" href="#/" aria-label="SOLVARA, {% if bg %}начало{% else %}home{% endif %}">Solvara</a>
+  <button class="sv-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="sv-menu"><span>{% if bg %}Меню{% else %}Menu{% endif %}</span></button>
+  <nav id="sv-menu" class="sv-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/rooms" data-nav="rooms">{% if bg %}Стаи{% else %}Rooms{% endif %}</a>
+    <a href="#/hotel" data-nav="hotel">{% if bg %}В хотела{% else %}In the hotel{% endif %}</a>
+    <a href="#/around" data-nav="around">{% if bg %}Около залива{% else %}Around the bay{% endif %}</a>
+    <a class="sv-btn" href="#/stay" data-nav="stay">{% if bg %}Проверете дати{% else %}Check dates{% endif %}</a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="sv-hero" id="sv-hero" aria-labelledby="sv-h1">
+    <div class="sv-sky" aria-hidden="true">
+      <img data-h="6" src="{{ 'nd-sv-dawn.webp' | asset_url }}" width="1800" height="1125" alt="" loading="lazy">
+      <img data-h="12" src="{{ 'nd-sv-noon.webp' | asset_url }}" width="1800" height="1125" alt="" loading="lazy">
+      <img data-h="19" src="{{ 'nd-sv-dusk.webp' | asset_url }}" width="1800" height="1125" alt="" fetchpriority="high">
+      <img data-h="23" src="{{ 'nd-sv-night.webp' | asset_url }}" width="1600" height="1000" alt="" loading="lazy">
+    </div>
+    <div class="sv-hc"><h1 id="sv-h1">{% if bg %}Вечерята е, когато каже слънцето.{% else %}Dinner is when the sun says.{% endif %}</h1><p id="sv-hp">{% if bg %}Единайсет стаи над малък залив. Преместете слънцето и вижте един ден тук.{% else %}Eleven rooms above a small bay. Drag the sun to see a day here.{% endif %}</p></div>
+    <div class="sv-dial" id="sv-dial"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 146Q500 -128 1000 146" vector-effect="non-scaling-stroke"/></svg><i id="sv-sun" aria-hidden="true"></i><label class="nd-vh" for="sv-hour">{% if bg %}Час от деня{% else %}Hour of the day{% endif %}</label><input id="sv-hour" type="range" min="6" max="23" step="0.25" value="19" data-input="hour"></div>
+    <div class="sv-now"><output id="sv-clock" for="sv-hour">19:00</output><span id="sv-prog"></span></div>
+  </section>
+  <section class="sv-ask" aria-label="{% if bg %}Проверете дати{% else %}Check dates{% endif %}"><div id="sv-askbar"></div></section>
+  <section class="sv-rooms" aria-labelledby="sv-rh"><header><h2 id="sv-rh">{% if bg %}Четири вида тишина{% else %}Four kinds of quiet{% endif %}</h2><a class="sv-link" href="#/rooms">{% if bg %}Сравнете стаите{% else %}Compare the rooms{% endif %}</a></header><div class="sv-panels" id="sv-panels"></div></section>
+  <section class="sv-place"><img src="{{ 'nd-sv-pool.webp' | asset_url }}" width="1400" height="933" loading="lazy" alt="{% if bg %}Преливащ басейн с дървета и море отзад{% else %}Infinity pool with trees and the sea behind{% endif %}"><div><h2>{% if bg %}Басейнът свършва, където започва морето{% else %}The pool ends where the sea begins{% endif %}</h2><p>{% if bg %}Закуска до единайсет, пътека до плажа, стая за масаж и никаква музика край водата.{% else %}Breakfast until eleven, a path to the beach, a room for massage and no music by the water.{% endif %}</p><a class="sv-link" href="#/hotel">{% if bg %}Какво има в хотела{% else %}What is in the hotel{% endif %}</a></div></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="sv-foot"><p class="sv-logo">Solvara</p><nav aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}"><a href="#/rooms">{% if bg %}Стаи{% else %}Rooms{% endif %}</a><a href="#/stay">{% if bg %}Дати и цени{% else %}Dates and prices{% endif %}</a><a href="#/hotel">{% if bg %}В хотела{% else %}In the hotel{% endif %}</a><a href="#/around">{% if bg %}Около залива{% else %}Around the bay{% endif %}</a></nav><p>{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %} {% if bg %}Нито хотелът, нито заливът съществуват, затова няма адрес.{% else %}Neither the hotel nor the bay exists, so there is no address.{% endif %}</p></footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-preview' | replace: '//', '/' }}?package=premium&amp;industry=hotel&amp;demo=solvara">{% if bg %}Искам подобен сайт{% else %}Get a website like this{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}Switch to English{% else %}Превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo SOLVARA"}
+{% endschema %}

@@ -1,0 +1,250 @@
+/* NEONCUT LAB — brand layer: logo, type scale for Unbounded (headings) + Onest (text), custom icons.
+   Loaded after nc-studio.css, nc-pages.css and nc-motion.css. Fonts are declared in snippets/nc-fonts.liquid. */
+
+/* ---------- Type: Unbounded is wide, so headings run one step smaller than the old serif ---------- */
+.nc-h2 { font-size: clamp(28px, 3.5vw, 50px); line-height: 1.04; letter-spacing: -0.035em; }
+.nc-h3 { font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -0.02em; }
+.nc-hero__title { font-size: clamp(34px, 4.7vw, 72px); line-height: 1.02; letter-spacing: -0.045em; }
+.nc-svc-hero__title { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.03; letter-spacing: -0.04em; }
+.nc-hero__title em, .nc-svc-hero__title em { font-style: normal; color: var(--nc-rec); }
+.nc-h2 em { font-style: normal; color: inherit; }
+.nc-index__title { font-size: clamp(19px, 2vw, 28px); letter-spacing: -0.03em; }
+.nc-item__title { font-size: clamp(16px, 1.45vw, 20px); letter-spacing: -0.02em; }
+.nc-item__price { font-size: clamp(19px, 1.7vw, 24px); letter-spacing: -0.03em; }
+.nc-fact__value { font-size: clamp(18px, 1.75vw, 25px); letter-spacing: -0.03em; }
+.nc-coupon__big { font-size: clamp(64px, 8vw, 124px); letter-spacing: -0.06em; }
+.nc-reel__caption { font-size: clamp(16px, 1.6vw, 23px); letter-spacing: -0.03em; }
+.nc-reel__brief q { font-family: var(--nc-sans); font-style: normal; }
+.nc-faq summary { font-family: var(--nc-sans); font-weight: 600; font-size: clamp(17px, 1.35vw, 20px); letter-spacing: -0.01em; }
+.nc-pdp__card-title { font-size: clamp(28px, 3.4vw, 52px); letter-spacing: -0.04em; }
+.nc-pdp h1 { font-size: clamp(26px, 2.8vw, 42px); letter-spacing: -0.035em; }
+.nc-pdp__amount { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.03em; }
+.nc-howwe__label { font-size: 18px; letter-spacing: -0.02em; }
+.nc-more__name { font-size: 15px; letter-spacing: -0.02em; }
+.nc-svc-hero__price strong { font-size: 26px; letter-spacing: -0.03em; }
+.nc-next li span:first-child { font-size: 15px; }
+.nc-marquee__item { font-size: clamp(30px, 5vw, 72px); letter-spacing: -0.045em; }
+.nc-marquee--outline .nc-marquee__item:nth-child(even) > * { font-style: normal; -webkit-text-stroke-width: 1.2px; }
+
+/* ---------- Logo ---------- */
+.nc-logo { display: block; height: var(--nc-logo-h, 30px); width: auto; overflow: visible; }
+.nc-logo--header { --nc-logo-h: 24px; }
+@media (min-width: 990px) { .nc-logo--header { --nc-logo-h: 29px; } }
+.header-logo:has(.nc-logo) { display: inline-flex; align-items: center; color: var(--color-foreground); }
+.nc-logo-block { display: inline-block; color: inherit; }
+.nc-logo-block:focus-visible, .header-logo:focus-visible { outline: 2px solid var(--nc-rec, #c4341b); outline-offset: 4px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page curtain logo: snippets/nc-motion-head.liquid and assets/nc-motion.css */
+}
+
+/* ---------- Header button: Discuss your project ---------- */
+.nc-header-cta { min-height: 40px; padding: 0 16px; margin-inline: 6px 4px; font-size: 14px; white-space: nowrap; }
+@media (max-width: 1279px) { .nc-header-cta { display: none; } }
+
+/* ---------- Short price lines on the home page ---------- */
+.nc-item__spec { margin: 0; font-size: 15px; line-height: 1.45; color: var(--nc-mute); }
+
+/* ---------- Cookie banner (snippets/nc-cookies.liquid) ---------- */
+.nc-ck { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; box-sizing: border-box; width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 22px 18px; border-radius: 14px; background: #161513; color: #f6f4ef; font-family: var(--nc-sans, system-ui, sans-serif); font-size: 14px; line-height: 1.5; box-shadow: 0 18px 50px rgb(22 21 19 / 0.28); }
+.nc-ck[hidden] { display: none; }
+.nc-ck__title { margin: 0 0 6px; font-family: var(--nc-serif, sans-serif); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; color: #f6f4ef; }
+.nc-ck__title::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 50%; background: #c4341b; vertical-align: 0.08em; }
+.nc-ck__text { margin: 0; color: rgb(246 244 239 / 0.82); }
+.nc-ck__text a { color: #f6f4ef; text-decoration: underline; text-underline-offset: 2px; }
+.nc-ck__prefs { margin-top: 14px; border-top: 1px solid rgb(246 244 239 / 0.14); }
+.nc-ck__prefs[hidden] { display: none; }
+.nc-ck__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgb(246 244 239 / 0.14); cursor: pointer; }
+.nc-ck__row-text { display: grid; gap: 2px; }
+.nc-ck__row-text strong { font-weight: 650; color: #f6f4ef; }
+.nc-ck__row-text small { font-size: 13px; color: rgb(246 244 239 / 0.66); }
+.nc-ck__always { flex: none; font-size: 12px; font-weight: 600; color: rgb(246 244 239 / 0.66); }
+.nc-ck__switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 42px; height: 24px; margin: 0; border-radius: 999px; background: rgb(246 244 239 / 0.24); cursor: pointer; transition: background-color var(--nc-d-quick) var(--nc-ease); }
+.nc-ck__switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #f6f4ef; transition: transform var(--nc-d-quick) var(--nc-ease); }
+.nc-ck__switch:checked { background: #c4341b; }
+.nc-ck__switch:checked::after { transform: translateX(18px); }
+.nc-ck__switch:focus-visible { outline: 2px solid #f6f4ef; outline-offset: 2px; }
+.nc-ck__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.nc-ck__btn { flex: 1 1 140px; min-height: 44px; padding: 0 16px; border: 1.5px solid rgb(246 244 239 / 0.5); border-radius: 4px; background: transparent; color: #f6f4ef; font: inherit; font-weight: 700; cursor: pointer; }
+.nc-ck__btn--solid { border-color: #f6f4ef; background: #f6f4ef; color: #161513; }
+.nc-ck__btn[hidden], .nc-ck__more[hidden] { display: none; }
+.nc-ck__btn:hover { border-color: #f6f4ef; }
+.nc-ck__btn--solid:hover { background: #fff; }
+.nc-ck__more { min-height: 44px; padding: 0 4px; border: 0; background: none; color: rgb(246 244 239 / 0.82); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.nc-ck__btn:focus-visible, .nc-ck__more:focus-visible, .nc-ck__text a:focus-visible { outline: 2px solid #c4341b; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .nc-ck { transition: opacity var(--nc-d-base) var(--nc-ease), transform var(--nc-d-base) var(--nc-ease); opacity: 0; transform: translateY(12px); }
+  .nc-ck.is-open { opacity: 1; transform: none; }
+}
+@media (max-width: 599px) {
+  .nc-ck { left: 8px; right: 8px; bottom: 8px; width: auto; padding: 18px 16px 14px; }
+}
+/* base.css turns label:has(input[type=checkbox]) into a centred inline row; keep cookie rows full width */
+.nc-ck .nc-ck__row { display: flex; align-items: center; gap: 16px; }
+.footer-utilities__group-copyright .nc-legal-line { display: block; margin-top: 4px; opacity: 0.72; }
+/* Footer small print: readable contrast */
+.footer-utilities__text, .footer-utilities__text a { color: #57544E; }
+.footer-utilities__group-copyright .nc-legal-line { opacity: 1; }
+
+/* Bundles: separate price crossed out and the saving */
+.nc-item__was, .nc-pdp__was { margin-left: 10px; font-family: var(--nc-sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--nc-mute); text-decoration-thickness: 1.5px; vertical-align: 0.15em; }
+.nc-pdp__was { margin-left: 0; font-size: 18px; }
+.nc-pdp__was[hidden], .nc-pdp__save[hidden] { display: none; }
+.nc-item__save, .nc-pdp__save { width: fit-content; margin: 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--nc-rec); font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--nc-ink); }
+.nc-pdp__save { margin: -8px 0 18px; font-size: 15px; }
+
+/* Live 3D scene */
+.nc-3d__grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 990px) { .nc-3d__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; } }
+.nc-3d__copy .nc-btn { margin-top: 22px; }
+.nc-3d__stage { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--nc-line); background: radial-gradient(60% 60% at 50% 45%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.nc-3d__stage.is-drag { cursor: grabbing; }
+.nc-3d__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.nc-3d__hint { position: absolute; left: 14px; bottom: 10px; margin: 0; pointer-events: none; }
+.nc-3d__nogl { display: none; position: absolute; inset: 0; height: fit-content; margin: auto; padding: 16px; text-align: center; }
+.nc-3d__stage.is-nogl { cursor: default; }
+.nc-3d__stage.is-nogl .nc-3d__nogl { display: block; }
+.nc-3d__stage.is-nogl canvas, .nc-3d__stage.is-nogl .nc-3d__hint { display: none; }
+.nc-pdp__visual .nc-3d__stage { aspect-ratio: 1 / 1; }
+
+/* Dec 2026 audit: footer shop-name link at 4.5:1+ */
+html .footer-utilities__group-copyright .footer-utilities__text a { color: #57544E; }
+
+/* ---------- Phones: compact cookie banner, so the page stays visible ---------- */
+@media screen and (max-width: 749px) {
+  .nc-ck { padding: 12px 14px 10px; font-size: 13px; line-height: 1.42; }
+  .nc-ck__title { display: inline; margin: 0 4px 0 0; font-size: 14px; }
+  .nc-ck__title::before { width: 8px; height: 8px; margin-right: 6px; }
+  .nc-ck__text { display: inline; }
+  .nc-ck__actions { flex-wrap: nowrap; gap: 6px; margin-top: 10px; }
+  .nc-ck__btn { flex: 1 1 0; min-height: 40px; padding: 0 8px; font-size: 13px; line-height: 1.15; }
+  .nc-ck__more { flex: none; min-height: 40px; padding: 0 2px; font-size: 13px; }
+}
+
+/* ---------- Hero: starting prices, and on phones: promise, prices, examples, buttons ---------- */
+.nc-hero__copy { display: grid; gap: 16px; }
+.nc-hero__prices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nc-hero__price { display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; box-sizing: border-box; padding: 7px 13px; border: 1px solid color-mix(in srgb, var(--nc-ink) 20%, transparent); border-radius: 999px; background: var(--nc-bg); color: var(--nc-ink); font-size: 14px; font-weight: 650; line-height: 1.2; text-decoration: none; transition: border-color var(--nc-d-quick, 160ms) var(--nc-ease, ease); }
+.nc-hero__price small { font-size: 12.5px; font-weight: 500; color: var(--nc-mute); }
+.nc-hero__price b { font-weight: 750; color: color-mix(in srgb, var(--nc-rec) 86%, var(--nc-ink)); }
+.nc-hero__price:hover { border-color: var(--nc-ink); }
+.nc-hero__price:focus-visible { outline: 2px solid var(--nc-rec); outline-offset: 2px; }
+@media screen and (max-width: 749px) {
+  .nc-hero { padding-block: 18px 48px; }
+  .nc-hero > .nc-wrap { display: flex; flex-direction: column; }
+  .nc-hero__intro { display: contents; }
+  .nc-hero__title { order: 1; font-size: clamp(30px, 8.4vw, 40px); }
+  .nc-hero__title > span { margin-bottom: 10px; font-family: var(--nc-mono, var(--nc-sans)); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; color: var(--nc-ink); }
+  .nc-hero__title > span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--nc-rec); vertical-align: 0.05em; }
+  .nc-hero__copy { order: 2; margin-top: 14px; gap: 14px; }
+  .nc-hero__copy .nc-lead { font-size: 16px; line-height: 1.5; }
+  .nc-hero .nc-reel { order: 3; margin-top: 20px; }
+  .nc-hero .nc-reel__brief { display: none; }
+  .nc-hero__cta { order: 4; margin-top: 20px; }
+  .nc-hero .nc-facts { order: 5; margin-top: 32px; }
+}
+
+/* ---------- Price cards: on phones the full list opens on tap ---------- */
+.nc-item__more { display: none; }
+@media screen and (max-width: 749px) {
+  .nc-item__full { display: none; }
+  .nc-item__more { display: block; }
+  .nc-item__more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; list-style: none; cursor: pointer; font-size: 14.5px; font-weight: 700; color: var(--nc-ink); text-decoration: underline; text-decoration-color: var(--nc-rec); text-underline-offset: 3px; }
+  .nc-item__more > summary::-webkit-details-marker { display: none; }
+  .nc-item__more > summary::after { content: "+"; font-size: 18px; line-height: 1; text-decoration: none; }
+  .nc-item__more[open] > summary::after { content: "\2212"; }
+  .nc-item__more > summary:focus-visible { outline: 2px solid var(--nc-rec); outline-offset: 2px; }
+  .nc-item__more ul { margin-top: 4px; }
+}
+
+/* ---------- Cart: what happens after you pay ---------- */
+.nc-cart-trust { display: grid; gap: 8px; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--color-border, rgb(0 0 0 / 0.12)); list-style: none; font-size: 13.5px; line-height: 1.45; color: var(--nc-mute, #5b5750); }
+.nc-cart-trust li { position: relative; padding-left: 24px; }
+.nc-cart-trust li::before { content: ""; position: absolute; left: 3px; top: 4px; width: 11px; height: 6px; border-left: 2px solid #1f8a4c; border-bottom: 2px solid #1f8a4c; transform: rotate(-45deg); }
+.nc-cart-trust a { color: var(--nc-ink, inherit); text-decoration: underline; text-underline-offset: 2px; }
+.nc-hero__pp { white-space: nowrap; }
+@media screen and (max-width: 749px) {
+  .nc-hero__prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .nc-hero__prices li { display: flex; }
+  .nc-hero__price { flex: 1; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+  .nc-hero__price > span:first-child { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+  .nc-hero__pp small { font-size: 11.5px; }
+  .nc-hero__pp b { font-size: 14px; }
+}
+
+/* Promises, running costs and first version dates (Dec 2026) */
+.nc-prom-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:989px){.nc-prom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.nc-prom-grid{grid-template-columns:1fr;gap:10px}}
+.nc-prom-card{position:relative;border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:14px;padding:18px 18px 18px 58px;background:color-mix(in srgb,currentColor 3%,transparent)}
+.nc-prom-card__n{position:absolute;left:16px;top:17px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--nc-rec) 86%,var(--nc-ink));color:#fff}
+.nc-prom-card h3{margin:0 0 6px;font-size:16.5px;line-height:1.3}
+.nc-prom-card p{margin:0;font-size:14.5px;line-height:1.5}
+.nc-prom-terms{margin:18px 0 0}
+.nc-prom-terms a,.nc-prom__more{font-weight:600}
+.nc-costs{margin-top:48px}
+.nc-costs__h{margin:0 0 8px;font-size:clamp(20px,2.2vw,26px);line-height:1.25}
+.nc-costs__intro{max-width:64ch;margin:0 0 18px}
+.nc-costs__table th[scope="row"]{font-weight:600}
+.nc-costs__grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+@media (max-width:749px){.nc-costs__grid{grid-template-columns:1fr;gap:14px}}
+.nc-costs__grid h4{margin:0 0 6px;font-size:15.5px}
+.nc-costs__grid ul{margin:0;padding-left:18px}
+.nc-costs__grid li,.nc-costs__grid p{font-size:14.5px;line-height:1.5;margin:0 0 6px}
+.nc-due{margin:2px 0 12px;font-size:14.5px;line-height:1.45}
+.nc-due span{font-weight:600}
+.nc-due small{display:block;opacity:.75;font-size:12.5px;margin-top:2px}
+.nc-prom{margin-top:12px}
+.nc-prom__list{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:6px}
+.nc-prom__list li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.45}
+.nc-prom__list li::before{content:"";position:absolute;left:3px;top:.42em;width:11px;height:6px;border-left:2px solid #1f8a4c;border-bottom:2px solid #1f8a4c;transform:rotate(-45deg)}
+@media (max-width:599px){.nc-prom-grid{gap:8px;margin-top:20px}.nc-prom-card{padding:13px 14px 14px 48px;border-radius:12px}.nc-prom-card__n{left:12px;top:13px;width:25px;height:25px;font-size:12px}.nc-prom-card h3{font-size:15.5px;margin-bottom:3px}.nc-prom-card p{font-size:14px;line-height:1.45}.nc-costs{margin-top:36px}}
+@media (max-width:749px){.nc-table.nc-costs__table tbody tr{padding:12px 0 13px}.nc-table.nc-costs__table tbody th{font-size:17px;margin-bottom:4px}.nc-table.nc-costs__table td{display:block;padding:1px 0;font-size:14.5px;line-height:1.45}.nc-table.nc-costs__table td::before{content:none}.nc-table.nc-costs__table td+td{font-size:13px}.nc-table.nc-costs__table td+td::before{content:attr(data-label) ": ";display:inline;font-size:13px;font-weight:600;color:var(--nc-ink)}}
+.nc-cart-sep{display:block;margin-top:3px;font-size:13px;line-height:1.4;opacity:.75}
+/* Phones: the three price chips fit any width, card labels stay readable and nothing is written over the videos (Dec 2026) */
+.nc-reel__frame > video { background: transparent; }
+@media screen and (max-width: 749px) {
+  .nc-hero__prices li { min-width: 0; }
+  .nc-hero__price { min-width: 0; width: 100%; padding: 8px 9px; }
+  .nc-hero__price > span:first-child { overflow: visible; white-space: normal; text-overflow: clip; font-size: 12.5px; line-height: 1.2; }
+  .nc-hero .nc-reel__frame--media .nc-reel__caption { display: none; }
+  .nc-hero .nc-reel__format { align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 5px 9px; border-radius: 999px; background: rgb(0 0 0 / 0.55); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* phone: keep the hero video label pill inside the card */
+@media screen and (max-width: 749px) {
+  .nc-hero .nc-reel__format .nc-rec { display: none; }
+  .nc-hero .nc-reel__format { gap: 6px; padding: 4px 8px; font-size: 11px; letter-spacing: 0; }
+}
+
+/* service page: the poster image sits under the lazy video until it plays */
+.nc-pdp__card--video > video { background: transparent; }
+
+/* Cookie banner on short laptop screens (14.12.2026): sits on the right above the chat button, so it never covers the hero buttons. 120px keeps it clear of the chat lift rule in nc-chat.js. */
+@media screen and (min-width:1024px) and (max-height:900px){.nc-ck{left:auto;right:16px;bottom:120px;max-height:calc(100vh - 136px)}}
+/* 15.12.2026 long words in page headings and the product grid fit small phones */
+@media(max-width:599px){.section-wrapper .spacing-style>h1,.section-wrapper rte-formatter h1,.section-wrapper rte-formatter h2{font-size:clamp(24px,7.4vw,36px)}.section-wrapper rte-formatter h3{font-size:clamp(19px,5.6vw,24px)}.nc-pdp__grid{grid-template-columns:minmax(0,1fr)}.nc-pdp__grid>*{min-width:0}}
+/* 16.12.2026 Package note on the preview form */
+.nc-ap__pkg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 18px;padding:10px 14px;border:1px solid rgb(196 52 27 / .35);border-radius:8px;background:rgb(196 52 27 / .06);font-weight:600}
+.nc-ap__pkgx{min-height:32px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* 16.12.2026 Mobile cookie banner: bottom sheet, one-line buttons, the page keeps room for it */
+@media screen and (max-width:749px){.nc-ck{left:0;right:0;bottom:0;width:auto;max-height:60vh;border-radius:14px 14px 0 0;padding:10px 12px calc(8px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.4}
+.nc-ck__btn{white-space:nowrap;padding:0 6px;font-size:12.5px}
+body{padding-bottom:var(--nc-ck-h,0px)}}
+
+/* 18.12.2026 cookie actions fit on phones */
+@media screen and (max-width: 749px) {
+  .nc-ck__actions { flex-wrap: wrap; justify-content: center; }
+  .nc-ck__btn { flex: 1 1 calc(50% - 3px); min-width: 0; }
+  .nc-ck__more { flex: 0 0 auto; max-width: 100%; }
+}
+
+/* 18.12.2026 final QA: compact Shopify consent banner (shown in consent regions); styling only, consent logic unchanged */
+@media screen and (max-width:749px){#shopify-pc__banner{left:0;right:0;width:auto;min-width:0;max-height:min(56vh,440px);padding:12px 14px calc(10px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;line-height:1.4}
+#shopify-pc__banner h2{font-size:15px;margin:0 0 4px}
+#shopify-pc__banner p{font-size:13px;line-height:1.4}
+#shopify-pc__banner .shopify-pc__banner__body{margin-bottom:0}
+#shopify-pc__banner .shopify-pc__banner__btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#shopify-pc__banner button{margin:0;min-height:44px;padding:6px 8px;font-size:14px;line-height:1.2}
+#shopify-pc__banner .shopify-pc__banner__btn-manage-prefs{grid-column:1/-1;min-height:40px}}
+@media screen and (min-width:750px){#shopify-pc__banner{padding:20px 24px}#shopify-pc__banner button{margin-top:10px}}

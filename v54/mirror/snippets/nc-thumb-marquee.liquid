@@ -1,0 +1,53 @@
+{%- doc -%}
+  NEONCUT thumbnail marquee: two rows of real Canva thumbnail designs drifting in opposite directions.
+  Each row image is a strip of thumbnails; it is repeated once so the loop is seamless.
+
+  @param {string} heading
+  @param {string} [text]
+  @param {image} [image_a]
+  @param {image} [image_b]
+{%- enddoc -%}
+{%- if image_a != blank or image_b != blank -%}
+<div class="nc-marquee-block">
+  <div class="nc-marquee-head">
+    <h2>{{ heading | escape }}</h2>
+    {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+  </div>
+  <div class="nc-marquee">
+    {%- for row in (1..2) -%}
+      {%- liquid
+        if row == 1
+          assign strip = image_a
+        else
+          assign strip = image_b
+        endif
+      -%}
+      {%- if strip != blank -%}
+        <div class="nc-marquee-row nc-marquee-row--{{ row }}">
+          <div class="nc-marquee-track">
+            {{ strip | image_url: width: 3000 | image_tag: loading: 'lazy', widths: '2100, 3000', sizes: '2800px', alt: strip.alt }}
+            <span aria-hidden="true">{{ strip | image_url: width: 3000 | image_tag: loading: 'lazy', widths: '2100, 3000', sizes: '2800px', alt: '' }}</span>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+<style>
+  .nc-marquee-block { padding: 90px 0 30px; overflow: hidden; }
+  .nc-marquee-head { max-width: 1300px; margin: 0 auto 44px; padding: 0 6%; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: end; }
+  .nc-marquee-head h2 { font-family: var(--font-heading--family, Arial, sans-serif); letter-spacing: -.058em; font-size: clamp(41px, 5vw, 76px); line-height: 1.02; margin: 0; font-weight: 760; text-wrap: balance; }
+  .nc-marquee-head p { color: #c6c0d0; font-size: 18px; line-height: 1.6; margin: 0; text-wrap: pretty; }
+  .nc-marquee { display: grid; gap: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .nc-marquee-row { overflow: hidden; }
+  .nc-marquee-track { display: flex; width: max-content; animation: nc-marquee 95s linear infinite; }
+  .nc-marquee-row--2 .nc-marquee-track { animation-direction: reverse; animation-duration: 115s; }
+  .nc-marquee-track img { display: block; height: 150px; width: auto; max-width: none; }
+  .nc-marquee-track > span { display: block; }
+  .nc-marquee:hover .nc-marquee-track { animation-play-state: paused; }
+  @keyframes nc-marquee { to { transform: translateX(-50%); } }
+  @media (max-width: 950px) { .nc-marquee-head { grid-template-columns: 1fr; gap: 16px; } }
+  @media (max-width: 650px) { .nc-marquee-block { padding: 70px 0 20px; } .nc-marquee-head { padding: 0 20px; margin-bottom: 30px; } .nc-marquee-track img { height: 104px; } }
+  @media (prefers-reduced-motion: reduce) { .nc-marquee-row { overflow-x: auto; } }
+</style>
+{%- endif -%}

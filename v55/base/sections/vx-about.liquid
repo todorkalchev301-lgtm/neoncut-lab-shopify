@@ -1,0 +1,46 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-wrap">
+<p class="vx-mono vx-eyebrow">{% if bg %}За Vertex{% else %}About Vertex{% endif %}</p>
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}Строители по професия.{% else %}Builders by trade.{% endif %}</span></span><span class="l"><span>{% if bg %}Инженери по мислене.{% else %}Engineers by mindset.{% endif %}</span></span></h1>
+<div class="vx-phero__img"><img src="{{ 'vx-p-team.webp' | asset_url }}" srcset="{{ 'vx-p-team-s.webp' | asset_url }} 900w, {{ 'vx-p-team.webp' | asset_url }} 1200w" sizes="100vw" width="1200" height="800" alt="{% if bg %}Екип с каски и сигнални жилетки на обект{% else %}A crew in hard hats and high visibility vests on site{% endif %}" fetchpriority="high" decoding="async"></div>
+</div>
+</section>
+<section class="vx-sec"><div class="vx-wrap vx-split">
+<div class="vx-split__a vx-prose"><p class="vx-mono vx-eyebrow">{% if bg %}Нашата история{% else %}Our story{% endif %}</p>
+<p class="vx-lead" style="margin-top:22px">{% if bg %}Vertex започва през 1998 г. като екип от шестима инженери, убедени, че строителството може да бъде спокойно, открито и прецизно.{% else %}Vertex started in 1998 as a team of six site engineers who believed construction could be calm, open and precise.{% endif %}</p>
+<p>{% if bg %}Двадесет и осем години по-късно работим по същия начин. Инженери водят всеки проект, проблемите се поставят рано и се решават на хартия, а клиентите виждат същите цифри като нас.{% else %}Twenty eight years later we still work the same way. Engineers lead every project, problems are raised early and solved on paper, and clients see the same numbers we do.{% endif %}</p>
+<p>{% if bg %}Днес изграждаме жилища, офиси, индустриални сгради и мостове, но мерим успеха по същия начин: сграда, предадена навреме, в рамките на бюджета и готова за ползване от първия ден.{% else %}Today we deliver homes, workplaces, industrial buildings and bridges, but we still measure success the same way: a building handed over on time, on budget and ready to use from day one.{% endif %}</p></div>
+<div class="vx-split__b"><svg class="vx-blueprint" data-reveal viewBox="0 0 600 460" fill="none" stroke="currentColor" stroke-width="1.4" role="img" aria-label="{% if bg %}Линеен чертеж на разрез на сграда{% else %}Line drawing of a building section{% endif %}">
+<line x1="20" y1="420" x2="580" y2="420"/><rect x="120" y="120" width="300" height="300"/><line x1="120" y1="180" x2="420" y2="180"/><line x1="120" y1="240" x2="420" y2="240"/><line x1="120" y1="300" x2="420" y2="300"/><line x1="120" y1="360" x2="420" y2="360"/>
+<line x1="220" y1="120" x2="220" y2="420"/><line x1="320" y1="120" x2="320" y2="420"/><rect x="250" y="80" width="40" height="40"/><polyline points="420,420 520,420 520,300 420,300"/><line x1="470" y1="300" x2="470" y2="420"/>
+<path d="M120 440 v10 M420 440 v10 M120 445 H420" stroke="#FF6328"/><circle cx="270" cy="60" r="6" stroke="#FF6328"/><path d="M270 66 V80" stroke="#FF6328"/>
+</svg></div>
+</div></section>
+<section class="vx-sec vx-dark" aria-labelledby="val-h"><div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Нашите ценности{% else %}What we stand for{% endif %}</p><h2 class="vx-h2 vx-lines" id="val-h"><span class="l"><span>{% if bg %}Четири ценности, проверявани всеки ден.{% else %}Four values, tested every day.{% endif %}</span></span></h2></header>
+<div class="vx-values">
+<div data-reveal><span class="vx-mono" style="color:#ff6328">01</span><h3 class="vx-h3">{% if bg %}Прецизност{% else %}Precision{% endif %}</h3><p>{% if bg %}Мерим два пъти, моделираме всичко и строим веднъж.{% else %}We measure twice, model everything and build it once.{% endif %}</p></div>
+<div data-reveal><span class="vx-mono" style="color:#ff6328">02</span><h3 class="vx-h3">{% if bg %}Безопасност{% else %}Safety{% endif %}</h3><p>{% if bg %}Всеки се прибира невредим. Никой график не си струва травма.{% else %}Everyone goes home safe. No programme is worth an injury.{% endif %}</p></div>
+<div data-reveal><span class="vx-mono" style="color:#ff6328">03</span><h3 class="vx-h3">{% if bg %}Прозрачност{% else %}Transparency{% endif %}</h3><p>{% if bg %}Открити сметки, честни графици и навременно съобщаване на лошите новини.{% else %}Open books, honest programmes and bad news shared early.{% endif %}</p></div>
+<div data-reveal><span class="vx-mono" style="color:#ff6328">04</span><h3 class="vx-h3">{% if bg %}Дълготрайност{% else %}Longevity{% endif %}</h3><p>{% if bg %}Строим за следващите петдесет години, а не за следващата проверка.{% else %}We build for the next fifty years, not the next inspection.{% endif %}</p></div>
+</div>
+</div></section>
+<section class="vx-sec" aria-labelledby="ch-h"><div class="vx-wrap vx-split">
+<div class="vx-split__a"><p class="vx-mono vx-eyebrow">{% if bg %}Растеж{% else %}Growth{% endif %}</p><h2 class="vx-h2 vx-lines" id="ch-h" style="margin-top:18px"><span class="l"><span>{% if bg %}Стабилно и целенасочено.{% else %}Steady, on purpose.{% endif %}</span></span></h2><p class="vx-lead vx-muted" style="margin-top:22px">{% if bg %}Предадени проекти на година. Растем само толкова бързо, колкото можем да осигурим собствени хора за всеки обект.{% else %}Projects handed over per year. We grow only as fast as we can staff each site with our own people.{% endif %}</p><p class="vx-note vx-mono">{% if bg %}Примерни данни.{% else %}Illustrative data.{% endif %}</p></div>
+<div class="vx-split__b" data-reveal><div class="vx-chart" role="img" aria-label="{% if bg %}Стълбовидна диаграма: предадени проекти на година, от 9 през 2019 до 17 през 2026{% else %}Bar chart: projects handed over per year, rising from 9 in 2019 to 17 in 2026{% endif %}">
+<div><i style="height:52.9%;transition-delay:0ms"></i><span>2019</span></div>
+<div><i style="height:47.1%;transition-delay:60ms"></i><span>2020</span></div>
+<div><i style="height:64.7%;transition-delay:120ms"></i><span>2021</span></div>
+<div><i style="height:70.6%;transition-delay:180ms"></i><span>2022</span></div>
+<div><i style="height:76.5%;transition-delay:240ms"></i><span>2023</span></div>
+<div><i style="height:88.2%;transition-delay:300ms"></i><span>2024</span></div>
+<div><i style="height:94.1%;transition-delay:360ms"></i><span>2025</span></div>
+<div><i style="height:100.0%;transition-delay:420ms"></i><span>2026</span></div>
+</div></div>
+</div></section>
+
+{% schema %}
+{"name": "VX about", "settings": []}
+{% endschema %}

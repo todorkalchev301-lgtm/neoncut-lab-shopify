@@ -1,0 +1,42 @@
+/* Technical base only. Every demo has its own look in its own file. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;min-width:300px;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset,blockquote{margin:0;padding:0;border:0;min-width:0}
+h1:focus{outline:none}
+ul,ol{list-style:none}
+img,svg,canvas,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+table{border-collapse:collapse;width:100%}
+[hidden]{display:none!important}
+.nd-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nd-skip{position:fixed;left:12px;top:-80px;z-index:1000;background:#fff;color:#111;padding:12px 18px}
+.nd-skip:focus{top:12px}
+.nd-404{padding:20vh 24px;text-align:center}
+#nd-live{position:fixed;left:50%;bottom:22px;z-index:950;transform:translate(-50%,24px);opacity:0;visibility:hidden;max-width:min(92vw,460px);transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s,visibility .2s}
+#nd-live.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* quiet notice: a slim strip that scrolls away with the page, and the full details after the footer. Each demo sets its own colours. */
+.nd-bar{display:flex;align-items:center;gap:4px 24px;min-height:34px;padding:0 var(--nd-pad,var(--pad,24px));background:var(--nd-bg,transparent);color:var(--nd-ink,inherit);font:400 13px/1.35 var(--nd-font,inherit);letter-spacing:0;position:relative;z-index:60}
+.nd-bar p{flex:1 1 auto;text-align:center;padding:5px 0}
+.nd-bar [data-return] span+span{display:none}
+.nd-bar a{flex:none;white-space:nowrap;text-underline-offset:3px;text-decoration-thickness:1px;padding:7px 0;min-width:24px}
+.nd-end{background:var(--nd-bg,transparent);color:var(--nd-ink,inherit);padding:22px var(--nd-pad,var(--pad,24px)) 26px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:14px clamp(20px,4vw,64px);align-items:start;font:400 14px/1.5 var(--nd-font,inherit)}
+.nd-end>p{padding:4px 0;max-width:46ch}
+.nd-end h2{font:600 14px/1.4 var(--nd-font,inherit);letter-spacing:0;margin:0 0 6px;text-wrap:wrap}
+.nd-end li{padding:2px 0}.nd-end details>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding:14px 0 4px}
+.nd-end summary{cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;width:max-content;max-width:100%}
+.nd-end .nd-end-l{display:grid;gap:2px;justify-items:start}.nd-end-l a{padding:4px 0;text-underline-offset:4px;text-decoration-thickness:1px}
+.nd-bar a:focus-visible,.nd-end a:focus-visible,.nd-end summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:900px){.nd-end{grid-template-columns:minmax(0,1fr);gap:8px}.nd-end details>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.nd-bar{gap:0 14px;font-size:11.5px;line-height:1.35;min-height:44px}.nd-bar [data-return] span{display:none}.nd-bar [data-return] span+span{display:inline}.nd-bar p{text-align:left}.nd-bar [data-return]{order:2}.nd-bar .nd-lang{order:3;padding:10px 2px}}
+#nd-view>*{animation:nd-in .42s cubic-bezier(.2,.7,.2,1) both}.nd-still #nd-view>*{animation:none}
+@keyframes nd-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body>.shopify-section{display:contents}
+/* nothing may jump: the notice keeps one line while the font loads, the footer starts below the first screen, a direct link does not flash the home page */
+@media(min-width:701px) and (max-width:999px){.nd-bar{font-size:12px;gap:4px 18px}.nd-bar p{white-space:nowrap}}
+#nd-main{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px)}
+.nd-deep #nd-home{visibility:hidden}

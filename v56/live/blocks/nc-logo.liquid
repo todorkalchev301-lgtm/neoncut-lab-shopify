@@ -1,0 +1,13 @@
+{%- comment -%} NEONCUT LAB logo as a block, for the footer or any group. {%- endcomment -%}
+<a href="{{ routes.root_url }}" class="nc-logo-block" style="--nc-logo-h: {{ block.settings.height }}px;" {{ block.shopify_attributes }}>
+  {%- render 'nc-logo' -%}
+</a>
+{% schema %}
+{
+  "name": "Logo",
+  "settings": [
+    { "type": "range", "id": "height", "label": "Height", "min": 16, "max": 80, "step": 2, "unit": "px", "default": 32 }
+  ],
+  "presets": [ { "name": "Logo" } ]
+}
+{% endschema %}

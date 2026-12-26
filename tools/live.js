@@ -1,0 +1,20 @@
+// node tools/live.js [widths] : public pages of a theme (Q) or of the live store (no Q)
+const {chromium}=require('playwright');const fs=require('fs');const Q=process.env.Q||'';const B='https://www.neoncutlab.com';
+const PAGES=['','pages/work','pages/websites','pages/launch-website','pages/business-website','pages/premium-website','pages/ecommerce-website','pages/signature-3d-website','pages/website-redesign','pages/website-maintenance','pages/website-editing','pages/bundles','pages/price-calculator','pages/website-preview','pages/for-hotels','pages/for-real-estate','pages/for-beauty-salons','pages/for-online-stores','pages/pricing','pages/contact','pages/about','pages/business-growth-bundle'];
+const W=(process.argv[2]||'320,390,768,1366,1920').split(',').map(Number);
+const noise=/monorail|shop\.app|shopify\.com|shopifysvc|favicon|klaviyo|elevenlabs|google|cloudflare|web-pixels|cdn-cgi|\/cart|ERR_ABORTED|api\/(collect|unstable|event)|shopify_pay|sf_private|Failed to load resource/i;
+(async()=>{const b=await chromium.launch();const bad=[],text={};let n=0;const jobs=[];for(const l of ['en','bg'])for(const w of W)jobs.push([l,w]);
+await Promise.all(Array.from({length:4},async()=>{let j;while(j=jobs.shift()){const [l,w]=j;const c=await b.newContext({viewport:{width:w,height:w<700?780:900},reducedMotion:'reduce',locale:l==='bg'?'bg-BG':'en-GB'});const p=await c.newPage();let tag='';
+p.on('pageerror',e=>bad.push(tag+'JS '+e.message.slice(0,140)));p.on('console',m=>{if(m.type()==='error'&&!noise.test(m.text()+m.location().url))bad.push(tag+'console '+m.text().slice(0,140))});p.on('response',r=>{if(r.status()>=400&&!noise.test(r.url()))bad.push(tag+r.status()+' '+r.url().slice(0,120))});
+for(const g of PAGES){tag=`${g||'home'} ${l} ${w}: `;const u=`${B}${l==='bg'?'/bg':''}/${g}${Q?'?'+Q:''}`;try{const res=await p.goto(u,{waitUntil:'load',timeout:30000});if(res.status()!==200){if(res.status()!==404)bad.push(tag+'status '+res.status());else bad.push(tag+'404');continue}
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,25))}window.scrollTo(0,0)});await p.waitForTimeout(250);n++;
+const o=await p.evaluate(l=>{const o=[],d=document.documentElement;if(d.lang!==l)o.push('lang is '+d.lang);if(d.scrollWidth>innerWidth+1){const wide=[...document.querySelectorAll('main *')].find(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1});o.push('overflow '+(d.scrollWidth-innerWidth)+' '+(wide?wide.tagName+'.'+wide.className:''))}
+const m=document.querySelector('main')||document.body,t=m.innerText;for(const x of ['Liquid error','translation missing','{{','{%','NaN','undefined','[['])if(t.includes(x))o.push('text '+x);
+document.querySelectorAll('main img').forEach(i=>{const r=i.getBoundingClientRect();if(r.width>1&&i.complete&&!i.naturalWidth)o.push('broken image '+i.currentSrc.slice(0,100))});
+const h=[...document.querySelectorAll('h1')].filter(e=>e.getClientRects().length);if(h.length!==1)o.push('h1 count '+h.length);
+document.querySelectorAll('main .st-pr__n, main .nw-price, main .st-btn').forEach(e=>{if(e.getClientRects().length&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline')o.push('clipped '+e.className+' '+e.innerText.slice(0,30))});
+return {o:[...new Set(o)],t}},l);o.o.slice(0,5).forEach(x=>bad.push(tag+x));if(w===W[0])text[(g||'home')+' '+l]=o.t;
+if((w===390||w===1366)&&/^($|pages\/(business-website|work|price-calculator))$/.test(g))await p.screenshot({path:`/tmp/claude-0/s/904434158125/scratchpad/shots/${(g||'home').replace('pages/','')}-${l}-${w}.png`,fullPage:true})}catch(e){bad.push(tag+'STOPPED '+e.message.split('\n')[0].slice(0,120))}}await c.close()}}));
+await b.close();fs.writeFileSync('/tmp/claude-0/s/904434158125/scratchpad/text.json',JSON.stringify(text));
+const agg={};for(const x of bad){const [h,...r]=x.split(': ');const k=r.join(': ');(agg[k]=agg[k]||[]).push(h)}
+console.log(n+' page views, '+bad.length+' problems, '+Object.keys(agg).length+' distinct');for(const [k,v] of Object.entries(agg).slice(0,30))console.log(v.length+'x '+k+'  e.g. '+v[0])})();

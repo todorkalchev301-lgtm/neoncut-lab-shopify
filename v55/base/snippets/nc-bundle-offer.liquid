@@ -1,0 +1,149 @@
+{%- comment -%} Option A (service) and Option B (bundle) on a service page, or bundle combinations on the care and editing pages (19.12.2026). Prices come from nc-bundle-data. @param h page handle {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  capture bdata
+    render 'nc-bundle-data', disp: true
+  endcapture
+  assign rows = bdata | strip | split: '#'
+  if bg
+    assign NM = 'Дигитален старт|Бизнес развитие|Премиум бранд|Развитие на онлайн магазин|Интерактивно 3D изживяване|Обновяване и развитие' | split: '|'
+    assign WN = 'Стартов сайт|Фирмен сайт|Премиум сайт|Онлайн магазин|Интерактивен 3D сайт|Редизайн на сайт' | split: '|'
+    assign CN = 'Основна поддръжка|Бизнес поддръжка|Премиум поддръжка и развитие' | split: '|'
+    assign CL = 'наблюдение, обновления, резервни копия, където е технически възможно, и до 30 минути редакции на месец|до 2 часа редакции на месец, наблюдение на скоростта, технически SEO проверки и месечен отчет|до 4 часа редакции на месец, оптимизация на конверсиите, технически SEO подобрения и месечни препоръки' | split: '|'
+  else
+    assign NM = 'Digital Start Bundle|Business Growth Bundle|Premium Brand Bundle|E-commerce Growth Bundle|Signature Experience Bundle|Website Revival Bundle' | split: '|'
+    assign WN = 'Launch website|Business website|Premium website|E-commerce website|Signature 3D website|Website redesign' | split: '|'
+    assign CN = 'Essential Care|Business Care|Premium Growth' | split: '|'
+    assign CL = 'monitoring, updates, backups where supported and up to 30 minutes of edits a month|up to 2 hours of edits a month, performance monitoring, technical SEO checks and a monthly report|up to 4 hours of edits a month, conversion optimisation, technical SEO improvements and monthly recommendations' | split: '|'
+  endif
+  assign ADN = 'Google Business Profile setup|Extended SEO for up to 5 main pages|Extended SEO for up to 5 main pages|10 more products added to your shop|Extended SEO for up to 5 main pages|Analytics and Search Console setup' | split: '|'
+  assign ADB = 'настройка на Google Business Profile|разширено SEO за до 5 основни страници|разширено SEO за до 5 основни страници|добавяне на още 10 продукта в магазина|разширено SEO за до 5 основни страници|настройка на Google Analytics и Search Console' | split: '|'
+  assign hit = -1
+  for row in rows
+    assign f = row | split: '~'
+    if f[6] == h
+      assign hit = forloop.index0
+      assign g = f
+    endif
+  endfor
+-%}
+{%- capture ok -%}<svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture arr -%}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- if hit >= 0 -%}
+{%- liquid
+  assign ti = g[8] | minus: 1
+  assign bp = g[1] | plus: 0
+  assign wr = g[3] | plus: 0
+  assign wx = g[4] | plus: 0
+  assign cm = g[5] | plus: 0
+  assign c3 = cm | times: 3
+  assign fr = false
+  if g[2] == '1'
+    assign fr = true
+  endif
+  assign xm = false
+  assign wnow = wr
+  if xm
+    assign wnow = wx
+  endif
+  assign sepnow = wnow | plus: c3
+  assign sepreg = wr | plus: c3
+  assign savenow = sepnow | minus: bp
+  assign ad = g[10] | plus: 0
+  assign p1 = wr | plus: cm
+  assign p6 = bp | plus: c3 | plus: ad
+  assign s6 = sepnow | plus: c3 | plus: ad
+-%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<section class="st-svcp__b nc-of" aria-labelledby="NcOfH" data-nc-offer="{{ g[0] }}">
+  <div class="st-head"><p class="st-eyebrow">{% if bg %}Изберете вариант{% else %}Choose your option{% endif %}</p><h2 class="st-h2" id="NcOfH">{% if bg %}Изберете само услугата или пакет с поддръжка.{% else %}Take the service on its own, or with care included.{% endif %}</h2></div>
+  {% render 'nc-currency-toggle', modifier: 'inline', key: 'of', label: true %}
+  <div class="nc-of__grid nc-of--tiers">
+    <article class="st-pkg nc-of__opt" data-nc-of="a" data-price="{{ wnow }}">
+      <p class="nc-of__lab">{% if bg %}Само услугата{% else %}The service on its own{% endif %}</p>
+      <h3 class="st-h3">{{ WN[hit] }}</h3>
+      <p class="st-pkg__who">{% if bg %}Само изработката на сайта. Месечна поддръжка можете да добавите по всяко време.{% else %}The website on its own. You can add monthly care at any time.{% endif %}</p>
+      <p class="st-pr st-pr--big"><span class="st-pr__n">{% if fr %}<span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% endif %}{% render 'nc-amt', n: wnow, bg: bg %}</span>{% if xm %}<span class="st-pr__note">{% if bg %}Коледна цена до 31 декември. Редовна цена: {% if fr %}от {% endif %}{% else %}Christmas price until 31 December. Regular price: {% if fr %}from {% endif %}{% endif %}{% render 'nc-amt', n: wr, bg: bg %}.</span>{% endif %}</p>
+      <ul class="st-list" role="list">
+        <li>{{ ok }}<span>{% if bg %}Всичко, описано за услугата на тази страница{% else %}Everything listed for this service on this page{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Фиксирана писмена оферта преди началото на работата{% else %}A fixed written quote before any work starts{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Планове за поддръжка от 49&nbsp;€ на месец, ако имате нужда от тях по-късно{% else %}Care plans from €49 a month, if you need them later{% endif %}</span></li>
+      </ul>
+      <div class="st-pkg__cta"><a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview?package={{ g[7] }}">{% if bg %}Поискайте оферта{% else %}Ask for a quote{% endif %}{{ arr }}</a></div>
+    </article>
+    <article class="st-pkg nc-of__opt" data-nc-of="launch" data-price="{{ p1 }}">
+      <p class="nc-of__lab">{% if bg %}Пакет „Уверен старт“{% else %}Confident Start{% endif %}</p>
+      <h3 class="st-h3">{% if bg %}Увереност от първия ден.{% else %}Confidence from day one.{% endif %}</h3>
+      <p class="st-pkg__who">{% if bg %}{{ WN[hit] }} и 1 месец поддръжка, за първите седмици, когато най-често се налагат дребни корекции.{% else %}{{ WN[hit] }} and 1 month of care, for the first weeks, when small corrections come up most.{% endif %}</p>
+      <p class="st-pr st-pr--big"><span class="st-pr__n">{% if fr %}<span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% endif %}{% render 'nc-amt', n: p1, bg: bg %}</span><span class="st-pr__note">{% if bg %}Същата сума както поотделно, в една оферта.{% else %}The same total as ordering separately, in one quote.{% endif %}</span></p>
+      <ul class="st-list" role="list">
+        <li>{{ ok }}<span>{% if bg %}Всичко от услугата на тази страница{% else %}Everything in the service on this page{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}1 месец {{ CN[ti] }}: {{ CL[ti] }}{% else %}1 month of {{ CN[ti] }}: {{ CL[ti] }}{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Спестявате време: обновяванията и проверките правим ние{% else %}Saves you time: we do the updates and checks{% endif %}</span></li>
+      </ul>
+      <div class="st-pkg__cta"><a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview?bundle={{ g[0] }}&amp;tier=launch">{% if bg %}Поискайте този пакет{% else %}Ask for this bundle{% endif %}{{ arr }}</a></div>
+    </article>
+    <article class="st-pkg st-pkg--dark nc-of__opt" data-nc-of="b" data-price="{{ bp }}" data-sep="{{ sepnow }}" data-save="{{ savenow }}">
+      <p class="nc-of__lab">{% if bg %}Препоръчваме: „Устойчиво развитие“{% else %}Recommended: Sustainable Growth{% endif %}</p>
+      <h3 class="st-h3">{% if bg %}Сайт, който се развива заедно с бизнеса ви.{% else %}A website that evolves with your business.{% endif %}</h3>
+      <p class="st-pkg__who">{% if bg %}{{ NM[hit] }}: {{ WN[hit] }} и три месеца {{ CN[ti] }} от деня на пускането.{% else %}{{ NM[hit] }}: {{ WN[hit] }} and three months of {{ CN[ti] }} from launch day.{% endif %}</p>
+      <p class="st-pr st-pr--big"><span class="st-pr__n">{% if fr %}<span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% endif %}{% render 'nc-amt', n: bp, bg: bg %}</span><span class="st-pr__note">{% if bg %}Поотделно: {% if fr %}от {% endif %}{% else %}Booked separately: {% if fr %}from {% endif %}{% endif %}{% render 'nc-amt', n: sepnow, bg: bg %}</span></p>
+      <p class="nc-bd__save">{% if bg %}Спестявате {% render 'nc-amt', n: savenow, bg: bg %}{% else %}You save {% render 'nc-amt', n: savenow, bg: bg %}{% endif %}</p>
+      <ul class="st-list" role="list">
+        <li>{{ ok }}<span>{% if bg %}Всичко от услугата на тази страница{% else %}Everything in the service on this page{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Три месеца {{ CN[ti] }}: {{ CL[ti] }}{% else %}Three months of {{ CN[ti] }}: {{ CL[ti] }}{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Един екип, една оферта и предаване на достъпите{% else %}One team, one quote and a handover of the logins{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}После продължавате по желание за {% render 'nc-amt', n: cm, bg: bg, ex: true %} на месец, без автоматично подновяване{% else %}Afterwards continue if you wish at {% render 'nc-amt', n: cm, bg: bg, ex: true %} a month, with no automatic renewal{% endif %}</span></li>
+      </ul>
+      <div class="st-pkg__cta"><a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview?bundle={{ g[0] }}">{% if bg %}Изберете този пакет{% else %}Choose this bundle{% endif %}{{ arr }}</a><a class="st-pkg__more" href="{{ R }}/pages/{{ g[0] }}-bundle">{% if bg %}Вижте подробностите{% else %}See the details{% endif %}</a></div>
+    </article>
+    <article class="st-pkg nc-of__opt" data-nc-of="complete" data-price="{{ p6 }}" data-save="{{ savenow }}">
+      <p class="nc-of__lab">{% if bg %}Пакет „Пълно спокойствие“{% else %}Complete Peace of Mind{% endif %}</p>
+      <h3 class="st-h3">{% if bg %}Поверете ни техническата работа.{% else %}Hand us the technical work.{% endif %}</h3>
+      <p class="st-pkg__who">{% if bg %}{{ WN[hit] }} и 6 месеца поддръжка с едно допълнение, за да се съсредоточите върху бизнеса си.{% else %}{{ WN[hit] }} and 6 months of care with one addition, so you can focus on your business.{% endif %}</p>
+      <p class="st-pr st-pr--big"><span class="st-pr__n">{% if fr %}<span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% endif %}{% render 'nc-amt', n: p6, bg: bg %}</span><span class="st-pr__note">{% if bg %}Поотделно: {% if fr %}от {% endif %}{% else %}Booked separately: {% if fr %}from {% endif %}{% endif %}{% render 'nc-amt', n: s6, bg: bg %}</span></p>
+      <p class="nc-bd__save">{% if bg %}Спестявате {% render 'nc-amt', n: savenow, bg: bg %}{% else %}You save {% render 'nc-amt', n: savenow, bg: bg %}{% endif %}</p>
+      <ul class="st-list" role="list">
+        <li>{{ ok }}<span>{% if bg %}Всичко от услугата на тази страница{% else %}Everything in the service on this page{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}6 месеца {{ CN[ti] }}: {{ CL[ti] }}{% else %}6 months of {{ CN[ti] }}: {{ CL[ti] }}{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Допълнително: {{ ADB[hit] }}{% else %}Added: {{ ADN[hit] }}{% endif %}</span></li>
+        <li>{{ ok }}<span>{% if bg %}Без автоматично подновяване след шестия месец{% else %}No automatic renewal after the sixth month{% endif %}</span></li>
+      </ul>
+      <div class="st-pkg__cta"><a class="st-btn st-btn--line" href="{{ R }}/pages/website-preview?bundle={{ g[0] }}&amp;tier=complete">{% if bg %}Поискайте този пакет{% else %}Ask for this bundle{% endif %}{{ arr }}</a></div>
+    </article>
+  </div>
+  {%- if h == 'launch-website' -%}
+  {%- assign ess = 299 -%}{%- if cart.currency.iso_code == 'USD' -%}{%- capture ess -%}{% render 'nc-fx', n: 299 %}{%- endcapture -%}{%- assign ess = ess | strip | plus: 0 -%}{%- endif -%}{%- assign e1 = ess | plus: cm -%}{%- assign e3 = cm | times: 3 | plus: ess -%}
+  <p class="nc-of__note">{% if bg %}Нужна ви е само една страница? Сайт визитка за {% render 'nc-eur', n: 299, bg: bg %}. С 1 месец {{ CN[ti] }}: {% render 'nc-amt', n: e1, bg: bg %}, с 3 месеца: {% render 'nc-amt', n: e3, bg: bg %}.{% else %}Only need one page? An Essentials site is {% render 'nc-eur', n: 299, bg: bg %}. With 1 month of {{ CN[ti] }}: {% render 'nc-amt', n: e1, bg: bg %}, with 3 months: {% render 'nc-amt', n: e3, bg: bg %}.{% endif %} <a class="st-link" href="{{ R }}/pages/price-calculator">{% if bg %}Изчислете цената{% else %}Work out your price{% endif %}</a></p>
+  {%- endif -%}
+  <style>.nc-of--tiers{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr))!important;gap:16px;align-items:stretch}.nc-of--tiers .st-pkg{min-width:0;display:flex;flex-direction:column}.nc-of--tiers .st-pkg__cta{margin-top:auto}.nc-of--tiers .st-pr__n{white-space:nowrap}</style>
+  <p class="st-fine nc-of__fine">{% if bg %}Във всички варианти домейнът, планът в Shopify и платените приложения не са включени. Тях плащате директно, без надценка. За работа извън включените кръгове корекции и времето за редакции получавате отделна оферта, преди тя да започне.{% else %}None of the options includes the domain, the Shopify plan or paid apps, which you pay directly, with no markup. Work beyond the included rounds of changes and edit time gets its own quote before it starts.{% endif %}</p>
+</section>
+{%- elsif h == 'website-maintenance' or h == 'website-editing' -%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<section class="st-svcp__b nc-of" aria-labelledby="NcOfH">
+  {%- if h == 'website-maintenance' -%}
+  <div class="st-head"><p class="st-eyebrow">{% if bg %}Пакетни решения{% else %}Bundles{% endif %}</p><h2 class="st-h2" id="NcOfH">{% if bg %}Нов сайт и поддръжка на една цена.{% else %}A new website and care, at one price.{% endif %}</h2><p class="st-lead">{% if bg %}Всяко пакетно решение съчетава изработка или редизайн на сайт с първите три месеца от един план за поддръжка.{% else %}Each bundle pairs a new website or a redesign with the first three months of one care plan.{% endif %}</p></div>
+  {% render 'nc-currency-toggle', modifier: 'inline', key: 'oc', label: true %}<ul class="nc-of__combo" role="list">
+    {%- for row in rows -%}{%- assign f = row | split: '~' -%}{%- assign i = forloop.index0 -%}{%- assign t = f[8] | minus: 1 -%}{%- assign bp = f[1] | plus: 0 -%}
+    <li class="st-pkg"><h3 class="st-h4">{{ NM[i] }}</h3><p>{% if bg %}{{ WN[i] }} и три месеца {{ CN[t] }}{% else %}{{ WN[i] }} and three months of {{ CN[t] }}{% endif %}</p><p class="st-pr"><span class="st-pr__n">{% if f[2] == '1' %}<span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% endif %}{% render 'nc-amt', n: bp, bg: bg %}</span></p><a class="st-link" href="{{ R }}/pages/{{ f[0] }}-bundle">{% if bg %}Вижте пакетното решение{% else %}See the bundle{% endif %}{{ arr }}</a></li>
+    {%- endfor -%}
+  </ul>{%- else -%}
+  {%- assign f = rows[5] | split: '~' -%}{%- assign bp = f[1] | plus: 0 -%}{%- assign cm = f[5] | plus: 0 -%}
+  <div class="st-head"><p class="st-eyebrow">{% if bg %}Подходящи комбинации{% else %}Good combinations{% endif %}</p><h2 class="st-h2" id="NcOfH">{% if bg %}Когато еднократните редакции не са достатъчни.{% else %}When one-off edits are not enough.{% endif %}</h2></div>
+  {% render 'nc-currency-toggle', modifier: 'inline', key: 'oc', label: true %}<ul class="nc-of__combo" role="list">
+    <li class="st-pkg"><h3 class="st-h4">{% if bg %}Редовни редакции всеки месец{% else %}Regular edits every month{% endif %}</h3><p>{% if bg %}Бизнес поддръжка включва до 2 часа редакции на месец, наблюдение на сайта и месечен отчет.{% else %}Business Care includes up to 2 hours of edits a month, monitoring and a monthly report.{% endif %}</p><p class="st-pr"><span class="st-pr__n">{% render 'nc-amt', n: cm, bg: bg, ex: true %}</span><span class="st-pr__note">{% if bg %}на месец, без автоматично подновяване{% else %}a month, with no automatic renewal{% endif %}</span></p><a class="st-link" href="{{ R }}/pages/website-maintenance">{% if bg %}Вижте плановете за поддръжка{% else %}See the care plans{% endif %}{{ arr }}</a></li>
+    <li class="st-pkg"><h3 class="st-h4">{{ NM[5] }}</h3><p>{% if bg %}Редизайн на сайт до 5 страници, включително сайт, изработен от друга агенция (след техническа проверка), и три месеца Бизнес поддръжка.{% else %}A redesign of a site of up to 5 pages, including one built by another agency, after a technical check, plus three months of Business Care.{% endif %}</p><p class="st-pr"><span class="st-pr__n"><span class="st-pr__from">{% if bg %}от{% else %}from{% endif %}</span> {% render 'nc-amt', n: bp, bg: bg %}</span></p><a class="st-link" href="{{ R }}/pages/{{ f[0] }}-bundle">{% if bg %}Вижте пакетното решение{% else %}See the bundle{% endif %}{{ arr }}</a></li>
+  </ul>
+  {%- endif -%}
+  <p class="nc-of__all"><a class="st-link" href="{{ R }}/pages/bundles">{% if bg %}Всички пакетни решения{% else %}All bundles{% endif %}{{ arr }}</a></p>
+</section>
+{%- endif -%}
+

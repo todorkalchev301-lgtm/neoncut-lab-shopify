@@ -1,0 +1,34 @@
+{%- comment -%}
+  Compact € / $ switch. Each market has one currency: Europe (handle "bg") sells in EUR, every other market in USD.
+  Switching picks a country in the matching market and keeps the language.
+{%- endcomment -%}
+{%- liquid
+  assign fid = 'NcCur' | append: modifier | append: key
+  assign shown_currency = cart.currency.iso_code
+  assign current_country = localization.country.iso_code
+  assign in_eur_market = false
+  if localization.market.handle == 'bg'
+    assign in_eur_market = true
+  endif
+  if in_eur_market
+    assign eur_country = current_country
+    assign usd_country = 'US'
+  else
+    assign eur_country = 'BG'
+    assign usd_country = current_country
+  endif
+-%}
+{%- if label -%}<div class="nc-curbar"><p class="nc-currency__lab" id="{{ fid }}-l">{{ 'nc.currency_label' | t }}</p>{%- endif -%}<div class="nc nc-currency{% if modifier != blank %} nc-currency--{{ modifier }}{% endif %}" role="group" aria-label="{{ 'nc.currency_label' | t | escape }}">
+  {%- comment -%} The phone menu is loaded through the section API, so the default return path would carry ?section_id {%- endcomment -%}
+  {%- capture btns -%}
+    <input type="hidden" name="language_code" value="{{ localization.language.iso_code }}">
+    <button type="submit" class="nc-currency__btn" name="country_code" value="{{ eur_country }}" aria-pressed="{% if shown_currency == 'EUR' %}true{% else %}false{% endif %}">€<span class="nc-currency__code"> EUR</span></button>
+    <button type="submit" class="nc-currency__btn" name="country_code" value="{{ usd_country }}" aria-pressed="{% if shown_currency == 'USD' %}true{% else %}false{% endif %}">$<span class="nc-currency__code"> USD</span></button>
+  {%- endcapture -%}
+  {%- if key == 'dr' -%}
+    {%- form 'localization', id: fid, class: 'nc-currency__form', return_to: request.path -%}{{ btns }}{%- endform -%}
+  {%- else -%}
+    {%- form 'localization', id: fid, class: 'nc-currency__form' -%}{{ btns }}{%- endform -%}
+  {%- endif -%}
+</div>
+{%- if label -%}</div>{%- endif -%}

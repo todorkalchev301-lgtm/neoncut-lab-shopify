@@ -1,0 +1,33 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="cc-top">
+  <a class="cc-lg" href="#/"><b>Care Center</b><span>origin.example</span></a>
+  <p class="cc-smp">{% if bg %}Примерни данни{% else %}Sample data{% endif %}</p>
+  <button type="button" class="cc-mb" data-menu-btn aria-expanded="false" aria-controls="cc-nav">{% if bg %}Меню{% else %}Menu{% endif %}</button>
+  <nav id="cc-nav" class="cc-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/" data-home>{% if bg %}Преглед{% else %}Overview{% endif %}</a>
+    <a href="#/log" data-nav="log">{% if bg %}История{% else %}History{% endif %}</a>
+    <a href="#/tasks" data-nav="tasks">{% if bg %}Задачи{% else %}Tasks{% endif %}</a>
+    <a href="#/checks" data-nav="checks">{% if bg %}Проверки{% else %}Checks{% endif %}</a>
+    <a href="#/speed" data-nav="speed">{% if bg %}Скорост{% else %}Speed{% endif %}</a>
+    <a href="#/requests" data-nav="requests">{% if bg %}Заявки{% else %}Requests{% endif %} <i data-open hidden></i></a>
+    <a href="#/report" data-nav="report">{% if bg %}Месечен отчет{% else %}Monthly report{% endif %}</a>
+    <a href="#/plan" data-nav="plan">{% if bg %}Вашият план{% else %}Your plan{% endif %}</a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home"><div data-home-view></div></div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="cc-ft"><p>{% if bg %}Това табло е демонстрация. Клиентско табло в реално време не е част от плановете за месечна поддръжка. При истински план ни пишете по имейл или през формата за контакт, а от Бизнес поддръжка нагоре получавате писмен отчет всеки месец.{% else %}This dashboard is a demonstration. A live customer dashboard is not part of the monthly care plans. In a real plan you write to us by email or through the contact form, and from Business Care up you get a written report every month.{% endif %}</p></footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=care&amp;industry=services&amp;demo=care">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo CARE CENTER"}
+{% endschema %}

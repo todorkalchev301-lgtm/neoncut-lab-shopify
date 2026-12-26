@@ -1,0 +1,137 @@
+{%- doc -%}
+  NEONCUT "from raw clip to finished Short" story: a sticky phone that switches frames as each step scrolls into view
+  (desktop), and stacked steps with their own frame (mobile).
+
+  @param {string} uid - Unique id (the section id)
+  @param {string} heading - Heading, first line
+  @param {string} [accent] - Heading, highlighted second line
+  @param {string} [text] - Intro paragraph
+  @param {string} [note] - Caption under the phone
+  @param {string} t1 @param {string} d1 @param {image} i1
+  @param {string} t2 @param {string} d2 @param {image} i2
+  @param {string} t3 @param {string} d3 @param {image} i3
+  @param {string} t4 @param {string} d4 @param {image} i4
+{%- enddoc -%}
+{%- liquid
+  assign titles = t1 | append: '|~|' | append: t2 | append: '|~|' | append: t3 | append: '|~|' | append: t4 | split: '|~|'
+  assign texts = d1 | append: '|~|' | append: d2 | append: '|~|' | append: d3 | append: '|~|' | append: d4 | split: '|~|'
+-%}
+<div class="nc-story" id="nc-workflow" data-nc-story="{{ uid }}">
+  <div class="nc-story-head">
+    <h2>{{ heading | escape }}{% if accent != blank %} <em>{{ accent | escape }}</em>{% endif %}</h2>
+    {%- if text != blank -%}<p>{{ text | escape }}</p>{%- endif -%}
+  </div>
+  <div class="nc-story-grid">
+    <div class="nc-story-stick">
+      <div class="nc-story-phone">
+        {%- for n in (1..4) -%}
+          {%- liquid
+            case n
+              when 1
+                assign img = i1
+              when 2
+                assign img = i2
+              when 3
+                assign img = i3
+              else
+                assign img = i4
+            endcase
+          -%}
+          {%- if img != blank -%}
+            {%- capture cls -%}nc-story-frame{% if n == 1 %} is-active{% endif %}{%- endcapture -%}
+            {{ img | image_url: width: 700 | image_tag: loading: 'lazy', widths: '360, 540, 700', sizes: '330px', alt: img.alt, class: cls }}
+          {%- endif -%}
+        {%- endfor -%}
+        <div class="nc-story-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+      </div>
+      {%- if note != blank -%}<p class="nc-story-note">{{ note | escape }}</p>{%- endif -%}
+    </div>
+    <ol class="nc-story-steps">
+      {%- for n in (1..4) -%}
+        {%- liquid
+          case n
+            when 1
+              assign img = i1
+            when 2
+              assign img = i2
+            when 3
+              assign img = i3
+            else
+              assign img = i4
+          endcase
+          assign idx = forloop.index0
+        -%}
+        <li class="nc-story-step{% if n == 1 %} is-active{% endif %}" data-i="{{ idx }}">
+          {%- if img != blank -%}<div class="nc-story-step-media">{{ img | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '170px', alt: img.alt }}</div>{%- endif -%}
+          <div class="nc-story-step-copy">
+            <span class="nc-story-num">0{{ n }}</span>
+            <h3>{{ titles[idx] | escape }}</h3>
+            <p>{{ texts[idx] | escape }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if note != blank -%}<p class="nc-story-note nc-story-note--mobile">{{ note | escape }}</p>{%- endif -%}
+  </div>
+</div>
+<style>
+  .nc-story { max-width: 1300px; margin: auto; padding: 116px 6% 70px; }
+  .nc-story-head { max-width: 860px; margin-bottom: 70px; }
+  .nc-story-head h2 { font-family: var(--font-heading--family, Arial, sans-serif); letter-spacing: -.058em; font-size: clamp(41px, 5vw, 76px); line-height: 1.02; margin: 0 0 22px; font-weight: 760; text-wrap: balance; }
+  .nc-story-head h2 em { font-style: normal; color: var(--nc-pink, #ff2e97); display: block; }
+  .nc-story-head p { color: #c6c0d0; font-size: 18px; line-height: 1.6; max-width: 600px; margin: 0; text-wrap: pretty; }
+  .nc-story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8%; align-items: start; }
+  .nc-story-stick { position: sticky; top: max(96px, 12vh); }
+  .nc-story-phone { position: relative; width: min(100%, 320px); aspect-ratio: 9 / 16; margin: 0 auto; border: 7px solid #1b1530; border-radius: 40px; overflow: hidden; background: #07060d; box-shadow: 0 40px 120px #000c, 0 0 0 1px #ab89ed77, 0 0 80px #9b5cff2e; }
+  .nc-story-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s cubic-bezier(.16, 1, .3, 1); }
+  .nc-story-frame.is-active { opacity: 1; }
+  .nc-story-dots { position: absolute; left: 16px; right: 16px; top: 16px; display: flex; gap: 5px; z-index: 2; }
+  .nc-story-dots span { flex: 1; height: 3px; border-radius: 3px; background: #ffffff40; transition: background-color .25s cubic-bezier(.16, 1, .3, 1); }
+  .nc-story-dots span.is-on { background: var(--nc-cyan, #00e5ff); }
+  .nc-story-note { color: #9690ad; font-size: 13px; text-align: center; margin: 18px auto 0; max-width: 320px; line-height: 1.5; }
+  .nc-story-note--mobile { display: none; }
+  .nc-story-steps { list-style: none; margin: 0; padding: 0; }
+  .nc-story-step { min-height: 60vh; display: flex; align-items: center; border-top: 1px solid #2c2639; transition: opacity .3s cubic-bezier(.16, 1, .3, 1); }
+  .nc-story-step:last-child { min-height: 52vh; }
+  .nc-story.nc-js .nc-story-step { opacity: .34; }
+  .nc-story.nc-js .nc-story-step.is-active { opacity: 1; }
+  .nc-story-num { display: block; margin-bottom: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .14em; color: var(--nc-cyan, #00e5ff); font-weight: 700; }
+  .nc-story-step h3 { font-family: var(--font-heading--family, Arial, sans-serif); font-size: clamp(30px, 3.4vw, 50px); letter-spacing: -.045em; line-height: 1.04; margin: 0 0 16px; font-weight: 760; text-wrap: balance; }
+  .nc-story-step p { color: #c6c0d0; font-size: 17px; line-height: 1.6; max-width: 470px; margin: 0; text-wrap: pretty; }
+  .nc-story-step-media { display: none; }
+  @media (max-width: 950px) {
+    .nc-story { padding: 80px 6% 40px; }
+    .nc-story-head { margin-bottom: 30px; }
+    .nc-story-grid { display: block; }
+    .nc-story-stick { display: none; }
+    .nc-story-step { min-height: 0; padding: 26px 0; gap: 20px; }
+    .nc-story-step:last-child { min-height: 0; }
+    .nc-story.nc-js .nc-story-step { opacity: 1; }
+    .nc-story-step-media { display: block; flex: 0 0 38%; max-width: 170px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; border: 4px solid #1b1530; box-shadow: 0 18px 50px #000a, 0 0 0 1px #ab89ed66; }
+    .nc-story-step-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .nc-story-step h3 { font-size: 25px; margin-bottom: 10px; }
+    .nc-story-step p { font-size: 15px; }
+    .nc-story-note--mobile { display: block; text-align: left; margin: 10px 0 0; max-width: none; }
+  }
+  @media (max-width: 650px) { .nc-story { padding: 70px 20px 30px; } }
+</style>
+<script>
+  (function () {
+    var root = document.querySelector('[data-nc-story="{{ uid }}"]');
+    if (!root) return;
+    var steps = root.querySelectorAll('.nc-story-step');
+    var frames = root.querySelectorAll('.nc-story-frame');
+    var dots = root.querySelectorAll('.nc-story-dots span');
+    function set(i) {
+      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      frames.forEach(function (f, k) { f.classList.toggle('is-active', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k <= i); });
+    }
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('nc-js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) set(parseInt(e.target.getAttribute('data-i'), 10)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  })();
+</script>

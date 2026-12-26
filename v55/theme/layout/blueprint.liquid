@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{ page.metafields.blueprint.data.value.lang | default: 'bg' }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
+<title>{{ page.metafields.blueprint.data.value.business | default: page.title | escape }} | NEONCUT LAB</title>
+<style>@font-face{font-family:"Bp Sans";src:url({{ 'nc-onest-latin.woff2' | file_url }}) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-02FF,U+2000-20CF,U+2122}@font-face{font-family:"Bp Sans";src:url({{ 'nc-onest-cyrillic.woff2' | file_url }}) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-04FF,U+2116}</style>
+{{ 'nc-blueprint-doc.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'nc-blueprint-doc.js' | asset_url }}" defer></script>
+{{ content_for_header }}
+</head>
+<body>{{ content_for_layout }}</body>
+</html>

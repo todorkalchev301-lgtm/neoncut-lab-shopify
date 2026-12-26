@@ -1,0 +1,267 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "nc-service-hero",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "text": "Storyboard before production"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "text": "4 social cutdowns"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "text": "16:9, 9:16 and 1:1"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "text": "Voiceover, music, sound design"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "crumb": "Commercials",
+        "title_1": "A commercial worth",
+        "title_2": "watching twice.",
+        "text": "<p>A cinematic spot for a launch, a campaign or your homepage, plus short cutdowns for social. Storyboard first, so you know exactly what you're getting.</p>",
+        "from_product": "cinematic-commercial",
+        "primary_label": "See packages",
+        "primary_link": "#packages",
+        "test_product": "free-first-video",
+        "secondary_label": "Get your free first video",
+        "art_image": "shopify://shop_images/neoncut-service-commercial.png",
+        "art_video": "shopify://files/videos/neoncut-hero-wide.mp4"
+      }
+    },
+    "included": {
+      "type": "nc-included",
+      "blocks": {
+        "i0": {
+          "type": "item",
+          "settings": {
+            "title": "Concept & storyboard",
+            "text": "We turn your brief into a concept and a frame-by-frame storyboard for you to approve."
+          }
+        },
+        "i1": {
+          "type": "item",
+          "settings": {
+            "title": "The film",
+            "text": "One 30 to 60 second commercial with a cinematic look, built scene by scene."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "title": "Four cutdowns",
+            "text": "Versions up to 15 seconds, edited for social ads."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "title": "Sound",
+            "text": "Voiceover, licensed music and sound design mixed for phones and big screens."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "title": "Every format",
+            "text": "Exports in 16:9, 9:16 and 1:1, ready for your site, YouTube and social."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "title": "Two revision rounds",
+            "text": "After the first draft you get two rounds of changes, included."
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "What's <em>included</em>",
+        "intro": "<p>Everything below is part of the price. No hidden extras.</p>",
+        "note_label": "How we use AI",
+        "note": "<p>AI is one of our tools, not the product. It drafts, cleans up and speeds up production, so you pay less and wait less. A person writes the idea, makes the edit and checks every frame before you see it.</p>"
+      }
+    },
+    "packages": {
+      "type": "nc-packages",
+      "blocks": {
+        "k0": {
+          "type": "package",
+          "settings": {
+            "product": "cinematic-commercial",
+            "featured": true,
+            "badge": "Best value"
+          }
+        }
+      },
+      "block_order": [
+        "k0"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "anchor": "packages",
+        "heading": "The <em>price</em>",
+        "intro": "<p>Fixed prices in euro or dollars. Every order is covered by our money-back guarantee.</p>",
+        "footnote": ""
+      }
+    },
+    "process": {
+      "type": "nc-process",
+      "blocks": {
+        "s0": {
+          "type": "step",
+          "settings": {
+            "time": "Day 1",
+            "title": "Pick a package",
+            "text": "Choose a one-off package or a monthly plan and pay securely in euro or dollars."
+          }
+        },
+        "s1": {
+          "type": "step",
+          "settings": {
+            "time": "Day 1",
+            "title": "Send your brief",
+            "text": "Tell us what you sell, who it's for and where it will run. Add photos or links if you have them."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "time": "Up to 72 hours later",
+            "title": "Review the first draft",
+            "text": "We plan, produce and edit, then add voice, music and subtitles. You get a first draft to review."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "time": "After your review",
+            "title": "Revise & download",
+            "text": "Two revision rounds are included. Then download every format you need."
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "How it works",
+        "intro": "<p>No sales calls, no contracts. Order online and we take it from there.</p>"
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q0": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it take?",
+            "answer": "<p>The storyboard comes first. After you approve it, the first draft arrives within 72 hours.</p>"
+          }
+        },
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you match our brand guidelines?",
+            "answer": "<p>Yes. Send your logo, fonts and colours and we build the look around them.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Questions",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a> and we'll reply within one working day.</p>"
+      }
+    },
+    "more": {
+      "type": "nc-more-services",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "More from the <em>studio</em>",
+        "menu": "main-menu"
+      }
+    },
+    "cta": {
+      "type": "nc-cta",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Try us with one video.",
+        "text": "<p>Start with a free first video or pick a package. Every paid package comes with the money-back guarantee.</p>",
+        "product": "free-first-video",
+        "primary_label": "Get your free first video",
+        "secondary_label": "All prices",
+        "secondary_link": "/pages/pricing"
+      }
+    },
+    "sample": {
+      "type": "nc-sample",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "label": "Sample edit",
+        "heading": "A 20-second spot for a seaside hotel",
+        "text": "<p>Slow, wide shots, a warm grade and short lines on screen. Made for YouTube, the top of a website or a booking page.</p>",
+        "specs": "20 seconds, 16:9, cinema crop, colour grade",
+        "video": "shopify://files/videos/nc-sample-commercials-en-v2.mp4",
+        "voice": true,
+        "caption": "Asteria Bay Hotel & Spa: sample spot",
+        "note": "Concept ad for an invented hotel, edited and graded by our team. AI voiceover."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "sample",
+    "included",
+    "packages",
+    "process",
+    "faq",
+    "more",
+    "cta"
+  ]
+}

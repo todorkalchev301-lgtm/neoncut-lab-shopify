@@ -1,0 +1,6 @@
+{%- liquid
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}<a class="nc-btn nc-btn--primary nc-btn--sm nc-header-cta" href="{{ R }}/pages/website-blueprint">{% if request.locale.iso_code == 'bg' %}Безплатен план за сайт{% else %}Free Website Blueprint{% endif %}</a>

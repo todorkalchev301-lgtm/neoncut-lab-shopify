@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nc_request": {
+      "type": "nc-request",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-3",
+        "anchor": "partner",
+        "label": "For agencies",
+        "heading": "White-label videos and websites for agencies",
+        "text": "<p>We produce videos and websites under your brand. You keep the client and the relationship, we stay in the background.</p>",
+        "note": "Partner pricing depends on volume. Every project still gets a fixed price before we start.",
+        "form_name": "Agency partner request",
+        "form_title": "Partner request",
+        "company_label": "Agency name",
+        "show_website": true,
+        "select_label": "Expected volume per month",
+        "select_options": "1 to 5 videos, 6 to 20 videos, More than 20 videos, Websites only, Not sure yet",
+        "body_label": "What do your clients need?",
+        "body_placeholder": "For example: video ads for e-commerce clients, two languages",
+        "submit_label": "Send request",
+        "success_title": "Thanks, we have your request.",
+        "success_text": "We reply by email within one working day with partner pricing and next steps."
+      },
+      "blocks": {
+        "p1": { "type": "point", "settings": { "title": "Unbranded files", "text": "No logo, watermark or credit from us in any file, caption or link you receive." } },
+        "p2": { "type": "point", "settings": { "title": "Your client stays yours", "text": "We never contact your clients. All communication goes through you." } },
+        "p3": { "type": "point", "settings": { "title": "NDA before the first brief", "text": "We sign your NDA before you share any client details." } },
+        "p4": { "type": "point", "settings": { "title": "Partner pricing", "text": "Tell us your expected monthly volume and we send partner prices." } },
+        "p5": { "type": "point", "settings": { "title": "Same speed and guarantee", "text": "First draft within 72 hours and the same money-back guarantee as every order." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"]
+    },
+    "nc_faq": {
+      "type": "nc-faq",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Questions from agencies",
+        "intro": "<p>See what we make in our <a href=\"/pages/work\">sample work</a> and the <a href=\"/pages/pricing\">regular prices</a>.</p>"
+      },
+      "blocks": {
+        "q1": { "type": "faq", "settings": { "question": "Will our client know you made it?", "answer": "<p>No. The files carry no logo, watermark or credit from us, and we never contact your clients.</p>" } },
+        "q2": { "type": "faq", "settings": { "question": "How do you price partner work?", "answer": "<p>We send partner prices once we know your expected monthly volume. Each project still gets a fixed price before we start.</p>" } },
+        "q3": { "type": "faq", "settings": { "question": "Can we send briefs in our own format?", "answer": "<p>Yes. Send your brief as it is, plus brand files. We only ask questions when something is missing.</p>" } },
+        "q4": { "type": "faq", "settings": { "question": "Which services can we resell?", "answer": "<p>All of them: video ads, commercials, presenter videos, editing, dubbing, monthly content, social media management and websites.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"]
+    }
+  },
+  "order": ["nc_request", "nc_faq"]
+}

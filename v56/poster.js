@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs');const root='/home/user/neoncut-lab-shopify';
+(async()=>{const s=http.createServer((q,r)=>{const f=root+decodeURIComponent(q.url.split('?')[0]);try{r.setHeader('content-type',/\.html$/.test(f)?'text/html':/js$/.test(f)?'text/javascript':'application/octet-stream');r.end(fs.readFileSync(f))}catch(e){r.statusCode=404;r.end()}}).listen(8978);
+const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1400,height:880},deviceScaleFactor:1});
+await p.goto('http://localhost:8978/v56/eng.html');await p.waitForFunction(()=>window.e,null,{timeout:40000});await p.evaluate(()=>{document.body.style.background='transparent';document.documentElement.style.background='radial-gradient(ellipse 75% 60% at 50% 45%,#a9beb4,#8fa79c 60%,#819a8e)';document.documentElement.style.height='880px';e.frame(.9)});await p.waitForTimeout(1500);
+await p.screenshot({path:'/tmp/claude-0/s/904434158125/scratchpad/tq56/poster.png'});await b.close();s.close()})();

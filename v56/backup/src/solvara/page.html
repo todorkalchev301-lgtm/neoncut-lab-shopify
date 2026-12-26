@@ -1,0 +1,36 @@
+<header class="sv-top">
+  <a class="sv-logo" href="#/" aria-label="SOLVARA, [[home||начало]]">Solvara</a>
+  <button class="sv-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="sv-menu"><span>[[Menu||Меню]]</span></button>
+  <nav id="sv-menu" class="sv-nav" data-menu aria-label="[[Main||Основно]]">
+    <a href="#/rooms" data-nav="rooms">[[Rooms||Стаи]]</a>
+    <a href="#/hotel" data-nav="hotel">[[In the hotel||В хотела]]</a>
+    <a href="#/dinner" data-nav="dinner">[[Dinner||Вечеря]]</a>
+    <a href="#/around" data-nav="around">[[Around the bay||Около залива]]</a>
+    <a href="#/gallery" data-nav="gallery">[[Gallery||Галерия]]</a>
+    <a class="sv-btn" href="#/stay" data-nav="stay">[[Check dates||Проверете дати]]</a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="sv-hero" id="sv-hero" aria-labelledby="sv-h1">
+    <div class="sv-sky" aria-hidden="true">
+      <img data-h="6" src="%%sv-dawn%%" width="1800" height="1125" alt="" loading="lazy">
+      <img data-h="12" src="%%sv-noon%%" width="1800" height="1125" alt="" loading="lazy">
+      <img data-h="19" src="%%sv-dusk%%" width="1800" height="1125" alt="" fetchpriority="high">
+      <img data-h="23" src="%%sv-night%%" width="1600" height="1000" alt="" loading="lazy">
+    </div>
+    <div class="sv-hc"><h1 id="sv-h1">[[Dinner is when the sun says.||Вечерята е, когато каже слънцето.]]</h1><p id="sv-hp">[[Eleven rooms above a small bay. Drag the sun to see a day here.||Единадесет стаи над малък залив. Преместете слънцето и вижте един ден тук.]]</p></div>
+    <div class="sv-dial" id="sv-dial"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 146Q500 -128 1000 146" vector-effect="non-scaling-stroke"/></svg><i id="sv-sun" aria-hidden="true"></i><label class="nd-vh" for="sv-hour">[[Hour of the day||Час от деня]]</label><input id="sv-hour" type="range" min="6" max="23" step="0.25" value="19" data-input="hour"></div>
+    <div class="sv-now"><output id="sv-clock" for="sv-hour">19:00</output><span id="sv-prog"></span></div>
+  </section>
+  <section class="sv-ask" aria-label="[[Check dates||Проверете дати]]"><div id="sv-askbar"></div></section>
+  <section class="sv-rooms" aria-labelledby="sv-rh"><header><h2 id="sv-rh">[[Four kinds of quiet||Четири вида тишина]]</h2><a class="sv-link" href="#/rooms">[[Compare the rooms||Сравнете стаите]]</a></header><div class="sv-panels" id="sv-panels"></div></section>
+  <section class="sv-place"><img src="%%sv-pool%%" width="1400" height="933" loading="lazy" alt="[[Infinity pool with trees and the sea behind||Преливащ басейн с дървета и море отзад]]"><div><h2>[[The pool ends where the sea begins||Басейнът свършва, където започва морето]]</h2><p>[[Breakfast until eleven, a path to the beach, a room for massage and no music by the water.||Закуска до единадесет, пътека до плажа, стая за масаж и никаква музика край водата.]]</p><a class="sv-link" href="#/hotel">[[What is in the hotel||Какво има в хотела]]</a></div></section>
+  <section class="sv-supper" aria-labelledby="sv-sh"><figure><img src="%%sv-table%%" width="1600" height="900" loading="lazy" alt="[[Tables set for dinner||Маси, подредени за вечеря]]"></figure><div><h2 id="sv-sh">[[Supper is slow here||Тук вечерята не бърза]]</h2><p>[[The fish comes up from the harbour in the afternoon and the menu is written after that. Sit down when you like between seven and ten.||Рибата идва от пристанището следобед и менюто се пише чак след това. Сядате, когато пожелаете между седем и десет.]]</p><dl><div><dt>[[To begin||За начало]]</dt><dd>[[Tomatoes, white cheese, oil from the hill||Домати, бяло сирене и зехтин от хълма]]</dd></div><div><dt>[[Then||След това]]</dt><dd>[[The catch of the day from the coals||Дневният улов на жар]]</dd></div><div><dt>[[To finish||За край]]</dt><dd>[[Figs, honey and yoghurt||Смокини, мед и кисело мляко]]</dd></div></dl><p class="sv-note">[[A sample menu. Dinner is €34 a person and is ordered at breakfast.||Примерно меню. Вечерята е 34 € на човек и се заявява на закуска.]]</p></div></section>
+  <section class="sv-days" aria-labelledby="sv-dh"><h2 id="sv-dh">[[What the days are for||За какво са дните]]</h2><div><a href="#/around"><img src="%%sv-cliff%%" width="1400" height="875" loading="lazy" alt=""><h3>[[Walk the cliff path||Разходка по скалната пътека]]</h3><p>[[An hour there and back, with the sea on your left.||Час отиване и връщане, с морето отляво.]]</p></a><a href="#/around"><img src="%%sv-town%%" width="1400" height="933" loading="lazy" alt=""><h3>[[Lunch in the old town||Обяд в стария град]]</h3><p>[[White walls, bougainvillea and one very good bakery.||Бели стени, бугенвилия и една много добра пекарна.]]</p></a><a href="#/around"><img src="%%sv-beach%%" width="1400" height="933" loading="lazy" alt=""><h3>[[Do nothing on the sand||Нищо на плажа]]</h3><p>[[Towels and a basket are waiting by the back door.||Кърпите и кошницата ви чакат до задната врата.]]</p></a></div></section>
+  <section class="sv-wake" aria-labelledby="sv-wh"><img src="%%sv-dawn%%" width="1800" height="1125" loading="lazy" alt=""><div><h2 id="sv-wh">[[When would you like to wake up here?||Кога искате да се събудите тук?]]</h2><a class="sv-btn" href="#/stay">[[Check dates||Проверете дати]]</a></div></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="sv-foot"><p class="sv-logo">Solvara</p><nav aria-label="[[Footer||Долно меню]]"><a href="#/rooms">[[Rooms||Стаи]]</a><a href="#/stay">[[Dates and prices||Дати и цени]]</a><a href="#/hotel">[[In the hotel||В хотела]]</a><a href="#/dinner">[[Dinner||Вечеря]]</a><a href="#/around">[[Around the bay||Около залива]]</a><a href="#/gallery">[[Gallery||Галерия]]</a></nav><p>[[This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.||Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.]] [[Neither the hotel nor the bay exists, so there is no address.||Нито хотелът, нито заливът съществуват, затова няма адрес.]]</p></footer>
+<dialog id="sv-lbox" class="sv-lbox" aria-label="[[Picture||Снимка]]"><div></div></dialog>

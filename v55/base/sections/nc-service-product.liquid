@@ -1,0 +1,232 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign back = section.settings.back_collection
+  assign price_target = '#NcPrice-' | append: section.id
+  assign was_target = '#NcWas-' | append: section.id
+  assign save_target = '#NcSave-' | append: section.id
+  assign label_target = '#NcPlan-' | append: section.id
+  assign is_web = false
+  if product.tags contains 'web'
+    assign is_web = true
+  endif
+-%}
+<section class="nc nc-pdp color-{{ section.settings.color_scheme }}" aria-labelledby="NcPdpTitle-{{ section.id }}">
+  <div class="nc-wrap nc-pdp__grid">
+    <div class="nc-pdp__visual">
+      {%- if product.tags contains '3d' -%}
+        {% render 'nc-3d-stage' %}
+        <p class="nc-pdp__media-note">{{ 'nc.preview_note_3d' | t }}</p>
+      {%- else -%}
+      {%- assign fm = product.featured_media -%}
+      {%- if fm.media_type == 'video' -%}
+        <figure class="nc nc-pdp__card nc-pdp__card--video color-{{ section.settings.card_color_scheme }}" data-nc-loop>
+          {% render 'nc-video', video: fm, label: fm.alt, lazy: true, poster_img: true, priority: true, sizes: '(min-width: 990px) 40vw, 60vw' %}
+        </figure>
+        <p class="nc-pdp__media-note">{% if is_web %}{{ 'nc.preview_note_web' | t }}{% else %}{{ 'nc.preview_note' | t }}{% endif %}</p>
+        <script>
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('[data-nc-loop] video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+          }
+        </script>
+      {%- elsif fm != blank -%}
+        <figure class="nc nc-pdp__card color-{{ section.settings.card_color_scheme }}">
+          {{ product.featured_media.preview_image | image_url: width: 1300 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1300', sizes: '(min-width: 990px) 45vw, 100vw', alt: product.featured_media.alt }}
+        </figure>
+      {%- else -%}
+        <div class="nc nc-pdp__card color-{{ section.settings.card_color_scheme }}" aria-hidden="true">
+          {%- if section.settings.card_label != blank -%}<span class="nc-pdp__card-top"><span class="nc-rec"></span>{{ section.settings.card_label | escape }}</span>{%- endif -%}
+          <p class="nc-pdp__card-title">{{ product.title | escape }}</p>
+          {%- liquid
+            assign card_note = section.settings.card_note
+            if is_web and section.settings.web_card_note != blank
+              assign card_note = section.settings.web_card_note
+            endif
+          -%}
+          {%- if card_note != blank -%}<span class="nc-pdp__card-foot">{{ card_note | escape }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- endif -%}
+    </div>
+    <div class="nc-pdp__info">
+      <a class="nc-pdp__crumb" href="{% if back != blank %}{{ back.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">← {{ 'nc.all_services' | t }}</a>
+      <h1 id="NcPdpTitle-{{ section.id }}">{{ product.title | escape }}</h1>
+        {%- liquid
+          assign cur_save = 0
+          if current_variant.compare_at_price > current_variant.price
+            assign cur_save = current_variant.compare_at_price | minus: current_variant.price
+          endif
+          capture sp_pct
+            render 'nc-sale', mode: 'pct', h: product.handle
+          endcapture
+          assign sp_pct = sp_pct | strip | plus: 0
+          assign sp_keep = 100 | minus: sp_pct
+          assign cur_keep = sp_keep
+          assign cur_pct = sp_pct
+          if current_variant.metafields.nc_sale.skip.value == true
+            assign cur_keep = 100
+            assign cur_pct = 0
+          endif
+          assign cur_pay = current_variant.price | times: cur_keep | divided_by: 100
+          assign cur_was = current_variant.compare_at_price
+          if cur_pct > 0 and current_variant.price > 0
+            assign cur_was = current_variant.price
+            assign cur_save = current_variant.price | minus: cur_pay
+          endif
+        -%}
+      <div class="nc-pdp__price">
+        <span class="nc-pdp__was"{% if cur_save == 0 %} hidden{% endif %}><span class="nc-visually-hidden">{% if sp_pct > 0 %}{{ 'nc.sale.was' | t }}{% else %}{{ 'nc.separately' | t }}{% endif %} </span><span id="NcWas-{{ section.id }}">{% if cur_save > 0 %}{% render 'nc-money', amount: cur_was %}{% endif %}</span></span>
+        <span class="nc-pdp__amount{% if sp_pct > 0 %} nc-sp__now{% endif %}" id="NcPrice-{{ section.id }}">{% render 'nc-money', amount: cur_pay %}</span>
+        {%- unless product.has_only_default_variant -%}<span class="nc-label" id="NcPlan-{{ section.id }}">{{ current_variant.title | escape }}</span>{%- endunless -%}
+      </div>
+      {%- capture cur_save_m -%}{% render 'nc-money', amount: cur_save %}{%- endcapture -%}
+      <p class="nc-pdp__save" id="NcSave-{{ section.id }}"{% if cur_save == 0 %} hidden{% endif %}>{% if cur_save > 0 %}{% if sp_pct > 0 %}{{ 'nc.sale.save' | t: pct: sp_pct, amount: cur_save_m }}{% else %}{{ 'nc.save' | t: amount: cur_save_m }}{% endif %}{% endif %}</p>
+      {%- if product.price_max > 0 -%}{% render 'nc-currency-toggle', modifier: 'inline' %}{%- endif -%}
+      {%- liquid
+        assign bo_h = ''
+        assign bo_d = 0
+        assign bo_fixed = false
+        assign bo_mode = 'upsell'
+        case product.handle
+          when 'landing-page'
+            assign bo_h = 'bundle-online-start'
+          when 'business-website'
+            assign bo_h = 'bundle-business-launch'
+          when 'online-store'
+            assign bo_h = 'bundle-store-launch'
+          when 'website-redesign'
+            assign bo_h = 'bundle-redesign'
+          when '3d-website'
+            assign bo_h = 'bundle-business-launch'
+            assign bo_d = 1
+            assign bo_fixed = true
+          when 'bundle-online-start', 'bundle-business-launch', 'bundle-store-launch', 'bundle-redesign'
+            assign bo_h = product.handle
+            assign bo_mode = 'inside'
+        endcase
+        assign bo_mi = 0
+        unless bo_fixed
+          for v in product.variants
+            if v.id == current_variant.id
+              assign bo_mi = forloop.index0
+            endif
+          endfor
+        endunless
+      -%}
+      {%- if bo_h != blank -%}
+        {%- assign bo_p = all_products[bo_h] -%}
+        {%- if bo_p != blank -%}
+          {%- if bo_mode == 'inside' -%}
+            {% render 'nc-bundle-offer', bundle: bo_p, mode: 'inside', uid: section.id, cur_variant: current_variant %}
+          {%- else -%}
+            {% render 'nc-bundle-offer', bundle: bo_p, mode: 'upsell', uid: section.id, cur_mi: bo_mi, cur_d: bo_d, fixed_mi: bo_fixed %}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      <div class="nc-rte">{{ product.description }}</div>
+      {%- if product.handle == 'xmas-bundle-extras' -%}{% render 'nc-xmas', mode: 'only' %}{%- elsif product.handle == 'free-with-service' -%}<p class="nc-ao__note">{{ 'nc.ao.free_page' | t }}</p>{%- else -%}
+      {%- form 'product', product, class: 'nc-buy', data-nc-buy: 'true', data-price-target: price_target, data-was-target: was_target, data-save-target: save_target, data-label-target: label_target -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <fieldset class="nc-variants">
+            <legend class="nc-field-label">{% if product.options.size > 1 %}{{ 'nc.choose_option' | t }}{% elsif product.tags contains 'option-label' or product.tags contains 'free-first' %}{{ product.options_with_values.first.name }}{% else %}{{ 'nc.plan' | t }}{% endif %}</legend>
+            {%- for v in product.variants -%}
+              {%- liquid
+                assign v_was = ''
+                assign v_save = ''
+                if v.compare_at_price > v.price
+                  capture v_was
+                    render 'nc-money', amount: v.compare_at_price
+                  endcapture
+                  assign vs = v.compare_at_price | minus: v.price
+                  capture vsm
+                    render 'nc-money', amount: vs
+                  endcapture
+                  assign v_save = 'nc.save' | t: amount: vsm
+                endif
+                assign v_keep = sp_keep
+                if v.metafields.nc_sale.skip.value == true
+                  assign v_keep = 100
+                endif
+                assign v_pay = v.price | times: v_keep | divided_by: 100
+                if v_keep < 100 and v.price > 0
+                  capture v_was
+                    render 'nc-money', amount: v.price
+                  endcapture
+                  assign vs = v.price | minus: v_pay
+                  capture vsm
+                    render 'nc-money', amount: vs
+                  endcapture
+                  assign v_save = 'nc.sale.save' | t: pct: sp_pct, amount: vsm
+                endif
+              -%}
+              <label class="nc-variant">
+                <input type="radio" name="nc-variant" value="{{ v.id }}" data-cents="{{ v_pay }}" data-price="{% render 'nc-money', amount: v_pay %}" data-title="{{ v.title | escape }}" data-was="{{ v_was | strip | escape }}" data-save="{{ v_save | escape }}" {% if v.id == current_variant.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}>
+                <span>{{ v.title | escape }}{% if v.price > 0 %}<small>{% render 'nc-money', amount: v_pay %}</small>{% endif %}</span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endunless -%}
+        {%- if bo_mode == 'inside' -%}{% render 'nc-xmas', mode: 'form', bundle: product %}{%- endif -%}
+        {% render 'nc-addons', product: product, variant: current_variant, uid: section.id %}
+        <div>
+          {%- if product.tags contains 'free-first' -%}<label class="nc-field-label" for="NcBiz-{{ section.id }}">{{ 'nc.business_label' | t }}</label><input class="nc-field" id="NcBiz-{{ section.id }}" type="text" name="properties[Business]" required autocomplete="organization" placeholder="{{ 'nc.business_placeholder' | t | escape }}"></div><div>{%- endif -%}<label class="nc-field-label" for="NcBrief-{{ section.id }}">{{ 'nc.brief_label' | t }}</label>
+          <textarea class="nc-field" id="NcBrief-{{ section.id }}" name="properties[Brief]" rows="5" placeholder="{% if is_web %}{{ 'nc.brief_placeholder_web' | t | escape }}{% else %}{{ 'nc.brief_placeholder' | t | escape }}{% endif %}"></textarea>
+        </div>
+        <div>
+          <label class="nc-field-label" for="NcFiles-{{ section.id }}">{{ 'nc.files_label' | t }}</label>
+          <input class="nc-field" id="NcFiles-{{ section.id }}" type="text" inputmode="url" name="properties[Files link]" placeholder="{{ 'nc.files_placeholder' | t | escape }}">
+        </div>
+        {%- if is_web -%}{% render 'nc-promise', mode: 'due', product: product %}{%- endif -%}
+        <button type="submit" name="add" class="nc-btn nc-btn--primary nc-btn--block" {% unless current_variant.available %}disabled{% endunless %}>{% if current_variant.available %}{{ 'nc.add_to_cart' | t }} <span aria-hidden="true">→</span>{% else %}{{ 'nc.sold_out' | t }}{% endif %}</button>
+        {%- if section.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+      {%- endform -%}
+      {%- endif -%}
+      {% render 'nc-trust', product: product, uid: section.id %}
+      <div class="nc-box">
+        <div><strong>{{ section.settings.guarantee_title | escape }}</strong><p>{{ section.settings.guarantee_text | escape }}</p></div>
+      </div>
+      {%- if is_web -%}{% render 'nc-promise', mode: 'pdp', product: product %}{% render 'nc-promise', mode: 'js' %}{%- endif -%}
+      {%- if section.settings.next_heading != blank -%}<h2 class="nc-next-title">{{ section.settings.next_heading | escape }}</h2>{%- endif -%}
+      <ol class="nc-next" role="list">
+        {%- if section.settings.step_1 != blank -%}<li><span aria-hidden="true">1</span><span>{{ section.settings.step_1 | escape }}</span></li>{%- endif -%}
+        {%- if section.settings.step_2 != blank -%}<li><span aria-hidden="true">2</span><span>{{ section.settings.step_2 | escape }}</span></li>{%- endif -%}
+        {%- liquid
+          assign step_3 = section.settings.step_3
+          if is_web and section.settings.web_step_3 != blank
+            assign step_3 = section.settings.web_step_3
+          endif
+        -%}
+        {%- if step_3 != blank -%}<li><span aria-hidden="true">3</span><span>{{ step_3 | escape }}</span></li>{%- endif -%}
+      </ol>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "NC · Service product",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "collection", "id": "back_collection", "label": "Back link collection" },
+    { "type": "header", "content": "Title card" },
+    { "type": "paragraph", "content": "Shown when the product has no image. Add a still from one of your videos to the product to replace it." },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Card color scheme", "default": "scheme-4" },
+    { "type": "text", "id": "card_label", "label": "Small label at the top", "default": "NEONCUT LAB" },
+    { "type": "text", "id": "card_note", "label": "Note at the bottom", "default": "Landing pages, websites and Shopify stores." },
+    { "type": "header", "content": "Order" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
+    { "type": "text", "id": "guarantee_title", "label": "Guarantee title", "default": "Our commitments" },
+    { "type": "textarea", "id": "guarantee_text", "label": "Guarantee text", "default": "A defined scope and a written quotation before work starts." },
+    { "type": "text", "id": "next_heading", "label": "Next steps heading", "default": "What happens next" },
+    { "type": "text", "id": "step_1", "label": "Step 1", "default": "Pay securely. You get an order confirmation by email." },
+    { "type": "text", "id": "step_2", "label": "Step 2", "default": "We read your brief and ask if anything is missing." },
+    { "type": "text", "id": "step_3", "label": "Step 3", "default": "We confirm the scope and the schedule, then send you a preview link." },
+    { "type": "header", "content": "Website services" },
+    { "type": "paragraph", "content": "Used instead of the texts above on products tagged web." },
+    { "type": "text", "id": "web_card_note", "label": "Note at the bottom of the card" },
+    { "type": "text", "id": "web_step_3", "label": "Step 3" }
+  ]
+}
+{% endschema %}

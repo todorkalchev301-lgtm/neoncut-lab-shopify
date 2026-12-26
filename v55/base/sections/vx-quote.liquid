@@ -1,0 +1,89 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-wrap">
+<p class="vx-mono vx-eyebrow">{% if bg %}Поискайте оферта{% else %}Request a quote{% endif %}</p>
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}Да поговорим за{% else %}Let&rsquo;s talk about{% endif %}</span></span><span class="l"><span>{% if bg %}вашия проект.{% else %}your project.{% endif %}</span></span></h1>
+<p class="vx-lead" style="color:#c9cdd1">{% if bg %}Четири кратки стъпки, около две минути. Ръководител проект преглежда лично всяко запитване.{% else %}Four short steps, about two minutes. A project lead reviews every request personally.{% endif %}</p>
+</div>
+</section>
+<section class="vx-sec"><div class="vx-wrap">
+<div class="vx-steps" data-steps>
+<aside class="vx-steps__side"><ol class="vx-steps__nav" aria-label="{% if bg %}Напредък във формуляра{% else %}Form progress{% endif %}">
+<li aria-current="step">{% if bg %}Проект{% else %}Project{% endif %}</li><li>{% if bg %}Обхват{% else %}Scope{% endif %}</li><li>{% if bg %}Контакти{% else %}Contact{% endif %}</li><li>{% if bg %}Преглед{% else %}Review{% endif %}</li></ol>
+<p class="vx-note vx-mono" style="margin-top:28px">{% if bg %}Демо формуляр. Нищо от въведеното не се изпраща и не се съхранява.{% else %}Demo form. Nothing you enter is sent or stored.{% endif %}</p></aside>
+<div class="vx-steps__main">
+<div class="vx-progress" aria-hidden="true"><i style="--p:.25"></i></div>
+<form novalidate data-steps-form>
+<fieldset class="vx-step" data-step="0"><legend class="vx-h3" style="margin-bottom:24px" tabindex="-1">{% if bg %}Какво планирате?{% else %}What are you planning?{% endif %}</legend>
+<div class="vx-fs"><p style="margin:0 0 14px;font-weight:600" id="q-type">{% if bg %}Вид проект{% else %}Project type{% endif %}</p><div class="vx-opts" role="radiogroup" aria-labelledby="q-type"><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Жилищни{% else %}Residential{% endif %}" required><span>{% if bg %}Жилищни{% else %}Residential{% endif %}</span></label><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Търговски{% else %}Commercial{% endif %}" required><span>{% if bg %}Търговски{% else %}Commercial{% endif %}</span></label><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Индустриални{% else %}Industrial{% endif %}" required><span>{% if bg %}Индустриални{% else %}Industrial{% endif %}</span></label><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Реновация{% else %}Renovation{% endif %}" required><span>{% if bg %}Реновация{% else %}Renovation{% endif %}</span></label><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}" required><span>{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span></label><label class="vx-opt"><input type="radio" name="type" value="{% if bg %}Нещо друго{% else %}Something else{% endif %}" required><span>{% if bg %}Нещо друго{% else %}Something else{% endif %}</span></label>
+</div><span class="vx-err" data-err="type"></span></div>
+<div class="vx-fs"><p style="margin:0 0 14px;font-weight:600" id="q-stage">{% if bg %}Докъде сте стигнали?{% else %}Where are you now?{% endif %}</p><div class="vx-opts" role="radiogroup" aria-labelledby="q-stage"><label class="vx-opt"><input type="radio" name="stage" value="{% if bg %}Само идея{% else %}Just an idea{% endif %}" required><span>{% if bg %}Само идея{% else %}Just an idea{% endif %}</span></label><label class="vx-opt"><input type="radio" name="stage" value="{% if bg %}Проектирането е в ход{% else %}Design in progress{% endif %}" required><span>{% if bg %}Проектирането е в ход{% else %}Design in progress{% endif %}</span></label><label class="vx-opt"><input type="radio" name="stage" value="{% if bg %}Има разрешение за строеж{% else %}Permit approved{% endif %}" required><span>{% if bg %}Има разрешение за строеж{% else %}Permit approved{% endif %}</span></label><label class="vx-opt"><input type="radio" name="stage" value="{% if bg %}Готов за търг{% else %}Ready to tender{% endif %}" required><span>{% if bg %}Готов за търг{% else %}Ready to tender{% endif %}</span></label>
+</div><span class="vx-err" data-err="stage"></span></div>
+</fieldset>
+<fieldset class="vx-step" data-step="1" hidden><legend class="vx-h3" style="margin-bottom:24px" tabindex="-1">{% if bg %}Разкажете ни за обхвата{% else %}Tell us about the scope{% endif %}</legend>
+<div class="vx-grid2">
+<label class="vx-field"><span>{% if bg %}Местоположение на обекта{% else %}Site location{% endif %}</span><input name="location" autocomplete="address-level2" required placeholder="{% if bg %}Град или квартал{% else %}City or district{% endif %}"><span class="vx-err" data-err="location"></span></label>
+<label class="vx-field"><span>{% if bg %}Приблизителна площ, m²{% else %}Approximate floor area, m²{% endif %}</span><input name="area" inputmode="numeric" pattern="[0-9 ,.]*" required placeholder="{% if bg %}напр. 4000{% else %}e.g. 4,000{% endif %}"><span class="vx-err" data-err="area"></span></label>
+<label class="vx-field"><span>{% if bg %}Бюджет{% else %}Budget range{% endif %}</span><select name="budget" required><option value="">{% if bg %}Изберете диапазон{% else %}Choose a range{% endif %}</option><option>{% if bg %}Под 1 млн. €{% else %}Under &euro;1M{% endif %}</option><option>{% if bg %}1 до 5 млн. €{% else %}&euro;1M to &euro;5M{% endif %}</option><option>{% if bg %}5 до 20 млн. €{% else %}&euro;5M to &euro;20M{% endif %}</option><option>{% if bg %}Над 20 млн. €{% else %}Over &euro;20M{% endif %}</option><option>{% if bg %}Още не знам{% else %}Not sure yet{% endif %}</option></select><span class="vx-err" data-err="budget"></span></label>
+<label class="vx-field"><span>{% if bg %}Желано начало{% else %}Ideal start{% endif %}</span><select name="start" required><option value="">{% if bg %}Изберете срок{% else %}Choose a timeframe{% endif %}</option><option>{% if bg %}До 3 месеца{% else %}Within 3 months{% endif %}</option><option>{% if bg %}След 3 до 6 месеца{% else %}In 3 to 6 months{% endif %}</option><option>{% if bg %}След 6 до 12 месеца{% else %}In 6 to 12 months{% endif %}</option><option>{% if bg %}След повече от 12 месеца{% else %}Later than 12 months{% endif %}</option></select><span class="vx-err" data-err="start"></span></label>
+</div>
+</fieldset>
+<fieldset class="vx-step" data-step="2" hidden><legend class="vx-h3" style="margin-bottom:24px" tabindex="-1">{% if bg %}Как да се свържем с вас?{% else %}How can we reach you?{% endif %}</legend>
+<div class="vx-grid2">
+<label class="vx-field"><span>{% if bg %}Име и фамилия{% else %}Full name{% endif %}</span><input name="name" autocomplete="name" required><span class="vx-err" data-err="name"></span></label>
+<label class="vx-field"><span>{% if bg %}Фирма (по желание){% else %}Company (optional){% endif %}</span><input name="company" autocomplete="organization"></label>
+<label class="vx-field"><span>{% if bg %}Имейл{% else %}Email{% endif %}</span><input name="email" type="email" autocomplete="email" required><span class="vx-err" data-err="email"></span></label>
+<label class="vx-field"><span>{% if bg %}Телефон (по желание){% else %}Phone (optional){% endif %}</span><input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<label class="vx-field"><span>{% if bg %}Нещо друго, което трябва да знаем? (по желание){% else %}Anything else we should know? (optional){% endif %}</span><textarea name="notes"></textarea></label>
+</fieldset>
+<fieldset class="vx-step" data-step="3" hidden><legend class="vx-h3" style="margin-bottom:24px" tabindex="-1">{% if bg %}Проверете данните си{% else %}Check your details{% endif %}</legend>
+<dl class="vx-review" data-review></dl>
+<label class="vx-opt" style="max-width:560px"><input type="checkbox" name="ok" required><span>{% if bg %}Разбирам, че това е демо и данните ми няма да бъдат изпратени.{% else %}I understand this is a demo and my details will not be sent.{% endif %}</span></label><span class="vx-err" data-err="ok"></span>
+</fieldset>
+<div class="vx-step__ctl"><button class="vx-btn vx-btn--ghost" type="button" data-back hidden>{% if bg %}Назад{% else %}Back{% endif %}</button><button class="vx-btn" type="submit" data-next style="margin-left:auto">{% if bg %}Продължете{% else %}Continue{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+</form>
+<div class="vx-done" hidden data-done tabindex="-1"><p class="vx-mono" style="color:#ff6328;margin:0">{% if bg %}Запитването е получено (демо){% else %}Request received (demo){% endif %}</p><h2 class="vx-h2" style="margin:14px 0 12px" data-done-h>{% if bg %}Благодарим ви.{% else %}Thank you.{% endif %}</h2><p style="margin:0;color:#c9cdd1;max-width:52ch">{% if bg %}В реален сайт запитването ви вече щеше да е при екипа ни по оферти и щяхте да получите имейл с потвърждение и номер. В това демо нищо не беше изпратено.{% else %}On a live site your request would now be with our estimating team, and you would get a confirmation email with a reference number. On this demo nothing was sent.{% endif %}</p></div>
+</div>
+</div>
+</div></section>
+<section class="vx-sec vx-dark" aria-labelledby="est-h"><div class="vx-wrap">
+<header class="vx-sechead"><p class="vx-mono vx-eyebrow">{% if bg %}Преди да изпратите{% else %}Before you send{% endif %}</p><h2 class="vx-h2 vx-lines" id="est-h"><span class="l"><span>{% if bg %}Пробвайте калкулатора за бюджет.{% else %}Try the budget estimator.{% endif %}</span></span></h2></header>
+<div class="vx-light-est"><div class="vx-est" data-est>
+<form class="vx-est__form" onsubmit="return false" aria-describedby="est-note">
+<fieldset class="vx-fs"><legend>{% if bg %}Вид проект{% else %}Project type{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="radio" name="type" value="residential" data-lo="950" data-hi="1350" checked><span>{% if bg %}Жилищни{% else %}Residential{% endif %}<small>{% if bg %}от 950 до 1350 € на m²{% else %}&euro;950 to &euro;1,350 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="commercial" data-lo="1200" data-hi="1750"><span>{% if bg %}Търговски{% else %}Commercial{% endif %}<small>{% if bg %}от 1200 до 1750 € на m²{% else %}&euro;1,200 to &euro;1,750 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="industrial" data-lo="650" data-hi="950"><span>{% if bg %}Индустриални{% else %}Industrial{% endif %}<small>{% if bg %}от 650 до 950 € на m²{% else %}&euro;650 to &euro;950 per m²{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="type" value="renovation" data-lo="450" data-hi="900"><span>{% if bg %}Реновация{% else %}Renovation{% endif %}<small>{% if bg %}от 450 до 900 € на m²{% else %}&euro;450 to &euro;900 per m²{% endif %}</small></span></label>
+</div></fieldset>
+<fieldset class="vx-fs"><legend><span class="vx-range-row"><label for="est-area">{% if bg %}Разгъната застроена площ{% else %}Gross floor area{% endif %}</label><output for="est-area" data-area-out>{% if bg %}2500 m²{% else %}2,500 m²{% endif %}</output></span></legend>
+<input class="vx-range" id="est-area" type="range" min="200" max="30000" step="100" value="2500" data-area aria-valuetext="{% if bg %}2500 квадратни метра{% else %}2,500 square metres{% endif %}"></fieldset>
+<fieldset class="vx-fs"><legend>{% if bg %}Ниво на изпълнение{% else %}Specification{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="radio" name="spec" value="1"><span>{% if bg %}Стандарт{% else %}Standard{% endif %}<small>{% if bg %}Издръжливо и ефективно{% else %}Durable, efficient{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="spec" value="1.25" checked><span>{% if bg %}Премиум{% else %}Premium{% endif %}<small>{% if bg %}По-качествени довършителни работи{% else %}Higher finishes{% endif %}</small></span></label>
+<label class="vx-opt"><input type="radio" name="spec" value="1.55"><span>{% if bg %}Знакова сграда{% else %}Landmark{% endif %}<small>{% if bg %}Индивидуален дизайн{% else %}Bespoke design{% endif %}</small></span></label>
+</div></fieldset>
+<fieldset class="vx-fs"><legend>{% if bg %}Добавете към обхвата{% else %}Add to scope{% endif %}</legend><div class="vx-opts">
+<label class="vx-opt"><input type="checkbox" name="add" value="0.08"><span>{% if bg %}Проектантски услуги{% else %}Design services{% endif %}<small>+8%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.04"><span>{% if bg %}Събаряне{% else %}Demolition{% endif %}<small>+4%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.03"><span>{% if bg %}Озеленяване{% else %}Landscaping{% endif %}<small>+3%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.02"><span>{% if bg %}BIM координация{% else %}BIM coordination{% endif %}<small>+2%</small></span></label>
+<label class="vx-opt"><input type="checkbox" name="add" value="0.05"><span>{% if bg %}Пакет за устойчивост{% else %}Sustainability package{% endif %}<small>+5%</small></span></label>
+</div></fieldset>
+</form>
+<aside class="vx-est__out" aria-live="polite" aria-atomic="true">
+<p class="vx-mono" style="margin:0;color:#a3a9ae">{% if bg %}Ориентировъчен бюджет{% else %}Indicative budget{% endif %}</p>
+<p class="big" data-out-range>{% if bg %}от 2,97 млн. € до 4,22 млн. €{% else %}&euro;2.97M to &euro;4.22M{% endif %}</p>
+<p class="vx-muted" style="margin:0" data-out-per>{% if bg %}от 1188 до 1688 € на m²{% else %}&euro;1,188 to &euro;1,688 per m²{% endif %}</p>
+<dl><dt>{% if bg %}График{% else %}Programme{% endif %}</dt><dd data-out-time>{% if bg %}от 11 до 14 месеца{% else %}11 to 14 months{% endif %}</dd><dt>{% if bg %}Типичен екип на обекта{% else %}Typical team on site{% endif %}</dt><dd data-out-team>{% if bg %}от 25 до 40 души{% else %}25 to 40 people{% endif %}</dd><dt>{% if bg %}Допълнения към обхвата{% else %}Scope additions{% endif %}</dt><dd data-out-add>{% if bg %}Няма{% else %}None{% endif %}</dd></dl>
+<a class="vx-btn" href="{{ r }}/pages/construction-demo-quote" style="width:100%;justify-content:space-between">{% if bg %}Поискайте подробна оферта{% else %}Request a detailed quote{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+<small id="est-note" style="margin-top:16px">{% if bg %}Демо калкулатор с примерни цени. Това не е оферта и нищо от въведеното не се изпраща.{% else %}Demo calculator with illustrative rates. It is not a quote and nothing you enter is sent anywhere.{% endif %}</small>
+</aside>
+</div></div>
+</div></section>
+
+{% schema %}
+{"name": "VX quote", "settings": []}
+{% endschema %}

@@ -1,0 +1,40 @@
+// VERTEX functional test. BASE (default local render server), Q = extra query for a staging theme, W = widths. node tools/test-vertex.js [en|bg]
+const {chromium}=require('playwright');
+const BASE=process.env.BASE||'http://localhost:8155',Q=process.env.Q||'';let n=0,bad=[];
+const ok=(c,m)=>{n++;if(!c)bad.push(m)};
+(async()=>{const langs=process.argv[2]?[process.argv[2]]:['en','bg'];
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const U=(l,h)=>BASE+(l=='bg'?'/bg':'')+'/pages/construction-demo'+(h?'-'+h:'')+(Q?'?'+Q:'');
+const open=async(l,w,h)=>{const c=await b.newContext({viewport:{width:w,height:w<700?844:860},isMobile:w<700,hasTouch:w<700});const p=await c.newPage();p.setDefaultTimeout(20000);if(Q)await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#PBarNextFrameWrapper,#preview-bar-iframe,#shopify-pc__banner{display:none!important}';document.head.append(s)}));p.tag=`${l} ${w} ${h||'home'}`;
+ p.on('pageerror',e=>bad.push(p.tag+' error '+e.message));p.on('response',r=>{if(r.status()>=400&&/vx-|construction/.test(r.url()))bad.push(p.tag+' '+r.status()+' '+r.url())});await p.goto(U(l,h),{waitUntil:'load'});return p};
+const pages=['','services','projects','process','about','contact','quote','meridian','linden','northgate','kestrel','foundry','aster'];
+const widths=(process.env.W||'360,390,768,1024,1440,1920').split(',').map(Number);
+const jobs=[];
+for(const l of langs){
+ for(const w of widths)jobs.push(async()=>{for(const h of (process.env.SWEEP==='0'?[]:pages)){const p=await open(l,w,h);await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=700){scrollTo(0,y);await new Promise(r=>setTimeout(r,40))}});await p.waitForTimeout(250);
+  const r=await p.evaluate(()=>{const W=innerWidth,o=[];if(document.documentElement.scrollWidth>W+1)o.push('overflow '+document.documentElement.scrollWidth);
+   if(document.querySelectorAll('h1').length!=1)o.push('h1');if(!/fictional|измислена/.test(document.body.innerText))o.push('no demo label');
+   document.querySelectorAll('main img').forEach(i=>{if(i.getClientRects().length&&i.complete&&!i.naturalWidth)o.push('img '+i.src);if(!i.hasAttribute('alt'))o.push('alt')});
+   document.querySelectorAll('a,button,h1,h2,h3,label span').forEach(e=>{const q=e.getBoundingClientRect(),s=getComputedStyle(e);if(!q.width||s.visibility=='hidden')return;if(q.right>W+1&&s.position!='fixed'&&!e.closest('.vx-sr,.vx-nav,.vx-skip'))o.push('off '+e.textContent.trim().slice(0,30));if(e.scrollWidth>e.clientWidth+2&&/BUTTON|A/.test(e.tagName)&&s.display!='inline'&&!e.closest('.vx-ba'))o.push('clip '+e.textContent.trim().slice(0,30))});
+   document.querySelectorAll('a[href]').forEach(a=>{if(/website-preview/.test(a.href)||a.getAttribute('href')=='#')o.push('link '+a.href)});return o});
+  ok(!r.length,p.tag+': '+r.slice(0,4).join(' | '));await p.context().close()}});
+ for(const w of [390,1440])jobs.push(async()=>{let p=await open(l,w,'');const T=async f=>{try{await f()}catch(e){bad.push(p.tag+' '+e.message.split('\n')[0])}};
+  await T(async()=>{const a=p.locator('[data-autoplay]');await a.scrollIntoViewIfNeeded();await a.click();await p.waitForTimeout(150);ok(await a.getAttribute('aria-pressed')=='true',p.tag+' play first click');
+   ok(await p.locator('[data-stage="0"]').getAttribute('aria-pressed')=='false',p.tag+' tour moves on');await p.waitForSelector('.vx-stages.has-3d',{timeout:40000});ok(true);await a.click();ok(await a.getAttribute('aria-pressed')=='false',p.tag+' pause');
+   for(const i of [3,0,2]){await p.locator(`[data-stage="${i}"]`).click();ok(await p.locator(`[data-stage="${i}"]`).getAttribute('aria-pressed')=='true',p.tag+' stage '+i)}
+   const d=p.locator('[data-dusk]');await d.click();ok(await d.getAttribute('aria-pressed')=='true',p.tag+' dusk');await d.click();await p.locator('[data-reset]').click();
+   if(w>700){await p.locator('.vx-stages__view').scrollIntoViewIfNeeded();const q=await p.locator('.vx-stages__view canvas').boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/3);await p.mouse.down();await p.mouse.move(q.x+q.width/2+160,q.y+q.height/3,{steps:4});await p.mouse.up();ok(true)}});
+  await T(async()=>{const r=p.locator('[data-ba] input');await r.focus();await p.keyboard.press('ArrowRight');ok(+(await r.inputValue())==51,p.tag+' slider');});
+  await T(async()=>{const o=()=>p.locator('[data-out-range]').innerText();const x=await o();await p.locator('input[name=type][value=commercial]').check({force:true});const y=await o();ok(x!=y,p.tag+' est type');await p.locator('input[name=add]').first().check({force:true});const z=await o();ok(z!=y,p.tag+' est add');await p.locator('[data-area]').focus();await p.keyboard.press('PageUp');ok(await o()!=z,p.tag+' est area')});
+  if(w<700)await T(async()=>{await p.evaluate(()=>scrollTo(0,0));const m=p.locator('[data-menu]');await m.click();await p.waitForTimeout(500);ok(await p.locator('#vx-nav a').first().isVisible(),p.tag+' menu');await p.keyboard.press('Escape');ok(await m.getAttribute('aria-expanded')=='false',p.tag+' menu esc')});
+  await p.context().close();
+  p=await open(l,w,'projects');await T(async()=>{for(const f of ['residential','commercial','renovation','all']){await p.locator(`[data-f="${f}"]`).click();const v=await p.locator('.vx-card:visible').count();const t=+(await p.locator('[data-count-out]').innerText()).match(/\d+/)[0];ok(v==t&&v>0,p.tag+` filter ${f} ${v}/${t}`)}});await p.context().close();
+  p=await open(l,w,'quote');await T(async()=>{const next=p.locator('[data-next]');await next.click();ok((await p.locator('[data-err="type"]').innerText()).length>3,p.tag+' quote error');
+   for(let i=0;i<3;i++){const st=p.locator(`[data-step="${i}"]`);const names=await st.locator('input[type=radio]').evaluateAll(e=>[...new Set(e.map(x=>x.name))]);for(const x of names)await st.locator(`input[name="${x}"]`).first().check({force:true});
+    for(const e of await st.locator('input:not([type=radio]):not([type=checkbox]),textarea').all()){const t=await e.getAttribute('type');await e.fill(t=='email'?'test@example.com':t=='number'?'1200':t=='date'?'2027-03-01':'Test')}
+    for(const e of await st.locator('select').all())await e.selectOption({index:1});for(const e of await st.locator('input[type=checkbox]').all())await e.check({force:true});await next.click();await p.waitForTimeout(150);ok(await p.locator(`[data-step="${i+1}"]`).isVisible(),p.tag+' quote step '+(i+1))}
+   ok(await p.locator('[data-review] dd').count()>5,p.tag+' review');await p.locator('[data-back]').click();ok(await p.locator('[data-step="2"]').isVisible(),p.tag+' back');await next.click();for(const e of await p.locator('[data-step="3"] input[type=checkbox]').all())await e.check({force:true});await next.click();ok(await p.locator('[data-steps] [data-done]').isVisible(),p.tag+' quote done')});await p.context().close();
+  p=await open(l,w,'contact');await T(async()=>{const f=p.locator('[data-demo-form]');const s=f.locator('[type=submit]');await s.click();ok(await f.locator('[aria-invalid=true]').count()>0,p.tag+' contact error');for(const e of await f.locator('input:not([type=checkbox]),textarea').all())await e.fill(await e.getAttribute('type')=='email'?'test@example.com':'Test');await s.click();ok(await f.locator('[data-done]').isVisible(),p.tag+' contact done')});await p.context().close();
+  p=await open(l,w,'foundry');await T(async()=>{const z=p.locator('[data-zoom]');await z.first().click();ok(await p.locator('dialog.vx-lb[open]').count()==1,p.tag+' zoom');await p.keyboard.press('ArrowRight');ok(/2 \/ 2/.test(await p.locator('.vx-lb__n').innerText()),p.tag+' zoom next');await p.keyboard.press('Escape');ok(await p.locator('dialog.vx-lb[open]').count()==0,p.tag+' zoom close')});await p.context().close();
+ });}
+let i=0;await Promise.all([...Array(+process.env.J||5)].map(async()=>{while(i<jobs.length)await jobs[i++]()}));await b.close();console.log(n+' checks, '+bad.length+' problems');console.log([...new Set(bad)].slice(0,40).join('\n'))})();

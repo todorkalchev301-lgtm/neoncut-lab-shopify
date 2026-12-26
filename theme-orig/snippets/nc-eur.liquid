@@ -1,0 +1,20 @@
+{%- comment -%} Euro amount: EN "€1,449", BG "1 449 €" (no-break spaces). @param n number, @param bg boolean {%- endcomment -%}
+{%- liquid
+  assign th = n | divided_by: 1000
+  assign rs = n | modulo: 1000
+  if th > 0
+    assign rs = rs | prepend: '00' | slice: -3, 3
+    if bg
+      assign s = th | append: '&nbsp;' | append: rs
+    else
+      assign s = th | append: ',' | append: rs
+    endif
+  else
+    assign s = n | append: ''
+  endif
+  if bg
+    echo s | append: '&nbsp;€'
+  else
+    echo '€' | append: s
+  endif
+-%}

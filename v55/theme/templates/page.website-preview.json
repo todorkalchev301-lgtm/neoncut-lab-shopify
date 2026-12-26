@@ -1,0 +1,14 @@
+{
+ "sections": {
+  "main": {
+   "type": "nc-blueprint",
+   "settings": {
+    "sample_url": "https://cdn.shopify.com/s/files/1/1041/9503/1389/files/NEONCUT-LAB-sample-blueprint-ORIGIN-en.pdf",
+    "sample_url_bg": "https://cdn.shopify.com/s/files/1/1041/9503/1389/files/NEONCUT-LAB-sample-blueprint-ORIGIN-bg.pdf"
+   }
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

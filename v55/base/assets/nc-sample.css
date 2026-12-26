@@ -1,0 +1,37 @@
+.nc-sample__grid { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; }
+@media (min-width: 990px) {
+  .nc-sample__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .nc-sample__grid--tall { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+}
+.nc-sample__copy { display: grid; gap: 16px; align-content: start; max-width: 36rem; }
+.nc-sample__copy > * { margin: 0; }
+.nc-sample__label { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 12px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.nc-sample__dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.nc-sample__specs { display: flex; flex-wrap: wrap; row-gap: 6px; padding: 0; list-style: none; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; }
+.nc-sample__specs li { padding: 1px 12px; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.nc-sample__specs li:first-child { padding-left: 0; border-left: 0; }
+.nc-sample__note { font-size: 0.8125rem; color: color-mix(in srgb, currentColor 68%, transparent); max-width: 30rem; }
+.nc-sample__media { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.nc-sample__grid--tall .nc-sample__media { width: min(100%, 400px); justify-self: center; }
+.nc-sample__frame { position: relative; aspect-ratio: var(--nc-ar, 16 / 9); border-radius: 20px; overflow: hidden; background: #0e0e10; box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.45); }
+.nc-sample__frame video, .nc-sample__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nc-sample__toggle { position: absolute; left: 14px; bottom: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 14px; border: 0; border-radius: 999px; background: rgb(12 12 14 / 0.66); color: #fff; font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.nc-sample__toggle[hidden] { display: none; }
+.nc-sample__toggle:hover { background: rgb(12 12 14 / 0.84); }
+.nc-sample__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nc-sample__icon { width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.nc-sample__media.is-playing .nc-sample__icon { background: none; clip-path: none; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.nc-sample__caption { font-size: 0.8125rem; color: color-mix(in srgb, currentColor 72%, transparent); }
+.nc-sample__sound { position: absolute; right: 14px; bottom: 14px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: #c4341b; color: #fff; font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6); transition: background-color 0.2s ease; }
+.nc-sample__sound[hidden] { display: none; }
+.nc-sample__sound:hover { background: #a92b15; }
+.nc-sample__sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nc-sample__sound-icon { flex: none; }
+.nc-sample__wave { display: none; }
+.nc-sample__media.is-audible .nc-sample__wave { display: inline; }
+.nc-sample__media.is-audible .nc-sample__x { display: none; }
+.nc-sample__media.is-audible .nc-sample__sound { background: rgb(12 12 14 / 0.66); box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.nc-sample__media.is-audible .nc-sample__sound:hover { background: rgb(12 12 14 / 0.84); }
+/* No buttons on the picture (Dec 2026): the video itself takes the tap. */
+.nc-sample__frame { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nc-sample__hint { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.4; color: color-mix(in srgb, currentColor 72%, transparent); }

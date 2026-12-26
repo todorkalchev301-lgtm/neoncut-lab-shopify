@@ -1,0 +1,180 @@
+<!doctype html>
+<html
+  {% if request.design_mode %}
+    class="shopify-design-mode"
+  {% endif %}
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    {%- render 'nc-geo-lang' -%}
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
+    {% if settings.transition_to_main_product or settings.page_transition_enabled %}
+      <link
+        rel="expect"
+        href="#MainContent"
+        blocking="render"
+        id="view-transition-render-blocker"
+      >
+    {% endif %}
+
+    {%- render 'meta-tags' -%}
+    {%- render 'nc-schema' -%}
+    {% render 'nc-breadcrumb-schema' %}
+    {%- render 'stylesheets' -%}
+    {%- render 'nc-lcp-preload', html: content_for_layout -%}
+    {%- comment -%}
+      Only shop pages (products, collections, cart, search) use nc-quiz and nc-xmas when they first paint, so only they wait for them.
+      nc-pages and nc-menu are not needed for the first paint on any page, so they load without blocking it.
+      The one nc-menu rule that applies at load (desktop menu spacing) is copied inline.
+    {%- endcomment -%}
+    {%- liquid
+      assign nc_shop_tpl = false
+      if template.name == 'product' or template.name == 'collection' or template.name == 'cart' or template.name == 'search' or template.name == 'list-collections'
+        assign nc_shop_tpl = true
+      endif
+    -%}
+    {{ 'nc-studio.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="{{ 'nc-pages.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'nc-pages.css' | asset_url | stylesheet_tag }}</noscript>
+    {{ 'nc-motion.css' | asset_url | stylesheet_tag }}
+    {{ 'nc-brand.css' | asset_url | stylesheet_tag }}
+    {%- if nc_shop_tpl -%}
+      {{ 'nc-quiz.css' | asset_url | stylesheet_tag }}
+      {{ 'nc-xmas.css' | asset_url | stylesheet_tag }}
+    {%- else -%}
+      <link rel="stylesheet" href="{{ 'nc-quiz.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'nc-quiz.css' | asset_url | stylesheet_tag }}</noscript>
+      <link rel="stylesheet" href="{{ 'nc-xmas.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'nc-xmas.css' | asset_url | stylesheet_tag }}</noscript>
+    {%- endif -%}
+    <style>@media (min-width:990px) and (max-width:1599px){#header-component .menu-list__link-title{padding-inline:5px}}</style>
+    <link rel="stylesheet" href="{{ 'nc-menu.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'nc-menu.css' | asset_url | stylesheet_tag }}</noscript>
+    {{ 'st.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'nc-studio.js' | asset_url }}" defer></script>
+    <script src="{{ 'nc-motion.js' | asset_url }}" defer></script>
+    <script src="{{ 'nc-menu.js' | asset_url }}" defer></script>
+    <script src="{{ 'nc-quiz.js' | asset_url }}" defer></script>
+    <script src="{{ 'nc-xmas.js' | asset_url }}" defer></script>
+    <script src="{{ 'st.js' | asset_url }}" defer></script>
+    {%- render 'nc-motion-head' -%}
+
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-schemes' -%}
+    {%- render 'nc-fonts' -%}
+    {%- render 'nc-speculation' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+  {%- if template.name == 'index' -%}<style>main > .shopify-section:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:auto 700px}</style>{%- endif -%}
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+    <div id="header-group">
+      {% sections 'header-group' %}
+      
+    </div>
+
+    <script>
+      // Inline header height and menu style calculations to prevent layout shift
+      // Note: Updates in calculateHeaderGroupHeight(), updateTransparentHeaderOffset() and setHeaderMenuStyle() utilities.js should be kept in sync with this function
+      (function setHeaderHeighCustomProperties() {
+        /*
+         * Header calculation functions for maintaining CSS variables
+         * Mimic calculateHeaderGroupHeight() in utilities.js
+         */
+        const header = document.querySelector('header-component');
+        const headerGroup = document.querySelector('#header-group');
+        const hasHeaderSection = headerGroup?.querySelector('.header-section');
+
+        if (!header || !headerGroup) return;
+
+        const headerHeight = header.offsetHeight;
+
+        // Calculate the total height of the header group
+        let headerGroupHeight = 0;
+        const children = headerGroup.children;
+        for (let i = 0; i < children.length; i++) {
+          const element = children[i];
+          if (element === header || !(element instanceof HTMLElement)) continue;
+          headerGroupHeight += element.offsetHeight;
+        }
+
+        // Check for transparent header special case
+        if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
+          headerGroupHeight += headerHeight;
+        }
+
+        // Set CSS variables
+        document.body.style.setProperty('--header-height', `${headerHeight}px`);
+        document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
+
+        /**
+         * Updates CSS custom properties for transparent header offset calculation
+         * Mimic updateTransparentHeaderOffset() in utilities.js
+         */
+
+        if (!hasHeaderSection || !header?.hasAttribute('transparent')) {
+          document.body.style.setProperty('--transparent-header-offset-boolean', '0');
+          return;
+        }
+
+        const hasImmediateSection = hasHeaderSection.nextElementSibling?.classList.contains('shopify-section');
+
+        const shouldApplyOffset = !hasImmediateSection ? '1' : '0';
+        document.body.style.setProperty('--transparent-header-offset-boolean', shouldApplyOffset);
+      })();
+
+      (function setHeaderMenuStyle() {
+        const headerComponent = document.querySelector('#header-component');
+        if (headerComponent) {
+          const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
+          const overflowList = headerComponent?.querySelector('overflow-list');
+          const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
+          headerComponent.dataset.menuStyle = isTouchDevice || hasReachedMinimum ? 'drawer' : 'menu';
+        }
+      })();
+    </script>
+
+    <main
+      id="MainContent"
+      class="content-for-layout"
+      role="main"
+      data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+      data-product-transition="{{ settings.transition_to_main_product }}"
+      data-template="{{ template }}"
+    >
+      {%- if request.page_type == 'policy' and request.locale.iso_code == 'bg' -%}{{ content_for_layout | replace: 'Правила за повелителност', 'Политика за поверителност' | replace: 'https://www.neoncutlab.com/pages/data-sharing-opt-out', '/bg/pages/data-sharing-opt-out' }}{%- else -%}{{ content_for_layout }}{%- endif -%}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- liquid
+      assign nc_shop_ui = false
+      if template.name == 'collection' or template.name == 'search' or template.name == 'cart' or template.name == 'list-collections' or request.design_mode
+        assign nc_shop_ui = true
+      endif
+      if template.name == 'product' and template.suffix == blank
+        assign nc_shop_ui = true
+      endif
+    -%}
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% if nc_shop_ui %}{% render 'quick-add-modal' %}{% endif %}
+    {% endif %}
+    
+    {%- render 'nc-xmas', mode: 'boot' -%}
+    {%- render 'nc-cookies' -%}
+    {%- render 'nc-chat' -%}
+  {% render 'nc-track' %}</body>
+</html>

@@ -1,0 +1,83 @@
+{%- doc -%}
+  Trust strip under the buy button.
+  Website builds get a two-part payment request (50% to start, 50% before launch). It is a Shopify contact form:
+  the owner gets the request by email and sends a Shopify payment link for each part.
+  Then: questions before ordering, the registered company with a link to the Commercial Register, and secure checkout.
+  @param {product} product
+  @param {string} uid
+{%- enddoc -%}
+{%- liquid
+  assign split_ok = false
+  assign sh = ',landing-page,business-website,online-store,website-redesign,3d-website,bundle-online-start,bundle-business-launch,bundle-store-launch,bundle-redesign,'
+  assign key = ',' | append: product.handle | append: ','
+  if sh contains key
+    assign split_ok = true
+  endif
+  assign reg_url = 'https://portal.registryagency.bg/CR/en/Reports/ActiveConditionTabResult?uic=209001319'
+  if request.locale.iso_code == 'bg'
+    assign reg_url = 'https://portal.registryagency.bg/CR/Reports/ActiveConditionTabResult?uic=209001319'
+  endif
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+  assign w_url = root | append: '/pages/contact'
+  assign c_url = root | append: '/pages/contact'
+  assign split_id = 'NcSplit-' | append: uid
+-%}
+{{ 'nc-trust.css' | asset_url | stylesheet_tag }}
+<div class="nc-trust">
+  {%- if split_ok -%}
+    {%- liquid
+      assign v0 = product.selected_or_first_available_variant
+      capture p0
+        render 'nc-sale', mode: 'money', h: product.handle, amount: v0.price
+      endcapture
+      assign p0 = p0 | strip_html | strip
+      assign svc = product.title
+      unless product.has_only_default_variant
+        assign svc = svc | append: ', ' | append: v0.title
+      endunless
+      assign svc = svc | append: ', ' | append: p0
+    -%}
+    {%- form 'contact', id: split_id, class: 'nc-split' -%}
+      <details class="nc-split__d"{% if form.posted_successfully? or form.errors %} open{% endif %}>
+        <summary>{{ 'nc.trust.split_q' | t }}</summary>
+        <div class="nc-split__in">
+          {%- if form.posted_successfully? -%}
+            <p class="nc-split__ok" role="status">{{ 'nc.trust.ok' | t }}</p>
+          {%- else -%}
+            <p>{{ 'nc.trust.split_p' | t }}</p>
+            {%- if form.errors -%}<p class="nc-split__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+            <input type="hidden" name="contact[Request]" value="{{ 'nc.trust.req' | t | escape }}">
+            <input type="hidden" name="contact[Service]" value="{{ svc | escape }}" data-split-svc data-base="{{ product.title | escape }}">
+            <label class="nc-split__f"><span>{{ 'nc.trust.email' | t }}</span><input type="email" name="contact[email]" required autocomplete="email" spellcheck="false" autocapitalize="off" inputmode="email"></label>
+            <label class="nc-split__f"><span>{{ 'nc.trust.phone' | t }}</span><input type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel"></label>
+            <button type="submit" class="nc-btn nc-btn--ghost nc-btn--block">{{ 'nc.trust.send' | t }}</button>
+            <p class="nc-split__small">{{ 'nc.trust.privacy' | t }}</p>
+          {%- endif -%}
+        </div>
+      </details>
+    {%- endform -%}
+  {%- endif -%}
+  <ul class="nc-trust__list" role="list">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span>{{ 'nc.trust.ask_html' | t: write: w_url, call: c_url }}</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M3 21h18"/></svg><span>{{ 'nc.trust.co_html' | t: url: reg_url }}</span></li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>{{ 'nc.trust.pay' | t }}</span></li>
+  </ul>
+</div>
+<script>
+(function () {
+  if (window.ncSplit) return;
+  window.ncSplit = 1;
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f.classList || !f.classList.contains('nc-split')) return;
+    var s = f.querySelector('[data-split-svc]');
+    var r = document.querySelector('input[name="nc-variant"]:checked');
+    if (s && r && r.dataset.title && r.dataset.title !== 'Default Title') {
+      s.value = s.dataset.base + ', ' + r.dataset.title + (r.dataset.price ? ', ' + r.dataset.price.trim() : '');
+    }
+  }, true);
+})();
+</script>

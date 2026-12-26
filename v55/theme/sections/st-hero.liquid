@@ -1,0 +1,41 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-hero">
+  <div class="st-wrap st-hero__grid">
+    <div class="st-hero__copy">
+      <h1 class="st-eyebrow">{% if bg %}Студио за уеб дизайн и разработка: сайтове, редизайн, поддръжка{% else %}Web Design &amp; Development Studio: websites, redesign, maintenance{% endif %}</h1>
+      <p class="st-h1 st-h1--long">{% if bg %}Бизнесът ви заслужава да бъде забелязан. <span class="st-h1__b">Не просто да присъства онлайн.</span>{% else %}Your business deserves to stand out. <span class="st-h1__b">Not just exist online.</span>{% endif %}</p>
+      <p class="st-lead">{% if bg %}Създаваме уебсайтове, които вдъхват доверие, представят стойността на вашия бизнес и улесняват превръщането на посетителите в клиенти.{% else %}We build websites that inspire confidence, communicate the value of your business and make it easier for visitors to become customers.{% endif %}</p>
+      <div class="st-actions">
+        <a class="st-btn st-btn--red" href="{{ R }}/pages/website-blueprint">{% if bg %}Получете безплатен план за вашия сайт{% else %}Get Your Free Website Blueprint{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="st-btn st-btn--line" href="{{ R }}/pages/work">{% if bg %}Разгледайте нашите възможности{% else %}Explore What We Can Do{% endif %}</a>
+      </div>
+      <p class="st-hero__note">{% if bg %}Планът е безплатен и индивидуален: структура, страници и функционалности за вашия сайт. Дизайнът и разработката са платени услуги.{% else %}The blueprint is free and personal: structure, pages and features for your website. Design and development are paid services.{% endif %}</p>
+      {% render "nc-proof", bg: bg %}
+      <ul class="st-hero__facts" role="list"><li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Директен разговор с човек{% else %}You talk to a person{% endif %}</li><li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Фиксирана писмена оферта{% else %}Fixed written quote{% endif %}</li><li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Сайтът е на ваше име{% else %}Your site, in your name{% endif %}</li></ul><p class="st-hero__fd">{% if bg %}Говорете директно с основателя Тодор Калчев:{% else %}Talk directly to Todor Kalchev, the founder:{% endif %} <a href="tel:+359894200838" translate="no">+359 89 420 0838</a></p>
+    </div>
+    <div class="st-hero__visual">
+      {% render 'nc-hero-sites', bg: bg %}
+    </div>
+  </div>
+</div>
+
+<style>html .st-hero .st-h1.st-h1--long{font-size:clamp(26px,calc((100vw - 42px)/13.4),38px);line-height:1.16}@media(min-width:990px){html .st-hero .st-h1.st-h1--long{font-size:min(42px,3.05vw)}}.st-hero__note{margin:14px 0 0;max-width:52ch;font-size:14px;line-height:1.5;color:var(--st-mute)}</style>
+
+{% schema %}
+{
+  "name": "ST · Home hero",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

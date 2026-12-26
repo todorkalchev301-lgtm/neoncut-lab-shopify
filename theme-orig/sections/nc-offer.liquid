@@ -1,0 +1,27 @@
+{%- assign b = all_products[section.settings.bundle] -%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="offer" aria-labelledby="NcOfTitle-{{ section.id }}">
+  <div class="nc-wrap nc-of">
+    <div class="nc-of__copy">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.offer.kicker' | t }}</p>
+      <h2 class="nc-h2" id="NcOfTitle-{{ section.id }}">{{ 'nc.offer.heading_html' | t }}</h2>
+      <div class="nc-of__text">{{ 'nc.offer.text_html' | t }}</div>
+      <a class="nc-of__more" href="{% render 'nc-url', url: '/pages/pricing#bundles' %}">{{ 'nc.offer.more' | t }} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="nc-of__card">
+      {%- if b != blank -%}{% render 'nc-bundle-offer', bundle: b, mode: 'home', uid: section.id, cur_mi: 0, cur_d: 0, fixed_mi: true %}{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Main offer",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "bundle", "label": "Bundle handle", "default": "bundle-business-launch" },
+    { "type": "paragraph", "content": "The texts come from the language files (nc.offer)." }
+  ],
+  "presets": [ { "name": "NC · Main offer" } ]
+}
+{% endschema %}

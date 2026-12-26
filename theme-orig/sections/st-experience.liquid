@@ -1,0 +1,58 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-dark st-exp">
+  <div class="st-wrap">
+    <div class="st-head st-head--split" data-st-reveal>
+      <div>
+        <p class="st-eyebrow">{% if bg %}Жив сайт{% else %}Live website{% endif %}</p>
+        <h2 class="st-h2">{% if bg %}Не гледайте само какво правим. Разгледайте го сами.{% else %}Don’t just watch what we build. Experience it.{% endif %}</h2>
+      </div>
+      <p class="st-lead">{% if bg %}Това е работещ сайт, а не макет. Отворете го, разгледайте го и го пробвайте на телефона си.{% else %}This is a working website, not a mockup. Open it, click around and try it on your phone.{% endif %}</p>
+    </div>
+    <article class="st-card st-card--wide" data-st-reveal>
+      <a class="st-card__media" href="{{ R }}/pages/construction-demo" tabindex="-1" aria-hidden="true">
+        <span class="st-browser st-browser--dark"><span class="st-browser__bar"><i></i><i></i><i></i></span><span class="st-browser__view">{%- if images['st-vertex-desktop.jpg'] -%}{{ images['st-vertex-desktop.jpg'] | image_url: width: 2000 | image_tag: widths: '480, 720, 960, 1280, 1600, 2000', sizes: '(min-width: 990px) 56vw, 92vw', alt: 'Vertex Construction Group, concept website', loading: 'lazy' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span></span>
+        <span class="st-phone st-card__phone"><span class="st-phone__view">{%- if images['st-vertex-phone.jpg'] -%}{{ images['st-vertex-phone.jpg'] | image_url: width: 2000 | image_tag: widths: '240, 360, 480', sizes: '(min-width: 990px) 12vw, 28vw', alt: 'Vertex concept website on a phone', loading: 'lazy' }}{%- else -%}<span class="st-img-missing"></span>{%- endif -%}</span></span>
+      </a>
+      <div class="st-card__body">
+        <p class="st-tagline">{% if bg %}Концепция за строителна фирма{% else %}Construction company concept{% endif %}</p>
+        <h3 class="st-h3" translate="no">Vertex Construction Group</h3>
+        <p>{% if bg %}Цял сайт за строителна фирма, със страници за проектите, 3D сграда, която разглеждате сами, калкулатор на цена и форма за оферта.{% else %}A complete website for a general contractor, with project pages, a 3D building you can explore, a cost estimator and a quote form.{% endif %}</p>
+        <ul class="st-list st-list--dark" role="list">
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}3D сграда в четири етапа на строеж{% else %}3D building in four construction stages{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Проекти с филтри, галерии и слайдери „преди и след“{% else %}Projects with filters, galleries and before and after sliders{% endif %}</li>
+          <li><svg class="st-ico st-ico--ok" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{% if bg %}Калкулатор на цена и форма за оферта в няколко стъпки{% else %}Cost estimator and a multi-step quote form{% endif %}</li>
+        </ul>
+        <div class="st-actions"><a class="st-btn st-btn--ink" href="{{ R }}/pages/construction-demo">{% if bg %}Отворете сайта{% else %}Open the live site{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="st-btn st-btn--line st-btn--onDark" href="{{ R }}/pages/construction-demo-projects">{% if bg %}Вижте проектите{% else %}See the projects{% endif %}</a></div>
+      </div>
+    </article>
+    <div class="st-exp__next" data-st-reveal>
+      <p class="st-h3">{% if bg %}Следващият може да е вашият бизнес.{% else %}Your business could be next.{% endif %}</p>
+      <a class="st-btn st-btn--red" href="{{ R }}/pages/website-preview">{% if bg %}Заявете безплатна концепция{% else %}Get My Free Website Preview{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="st-fine">{% if bg %}Vertex е измислена фирма, създадена от нас, за да покажем работата си.{% else %}Vertex is a fictional company we created to show our work.{% endif %}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Live websites",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

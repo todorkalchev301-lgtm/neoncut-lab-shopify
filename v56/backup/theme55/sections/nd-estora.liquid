@@ -1,0 +1,39 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+-%}
+<a class="nd-skip" href="#nd-main">{% if bg %}Към съдържанието{% else %}Skip to content{% endif %}</a>
+<header class="es-top">
+  <a class="es-logo" href="#/" aria-label="ESTORA, {% if bg %}начало{% else %}home{% endif %}"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 27V13L15 3l12 10v14H18v-9h-6v9z"/></svg>Estora</a>
+  <button class="es-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="es-menu"><span class="nd-vh">{% if bg %}Меню{% else %}Menu{% endif %}</span><i></i><i></i></button>
+  <nav id="es-menu" class="es-nav" data-menu aria-label="{% if bg %}Основно{% else %}Main{% endif %}">
+    <a href="#/homes" data-nav="homes">{% if bg %}Имоти за продажба{% else %}Homes for sale{% endif %}</a>
+    <a href="#/mortgage" data-nav="mortgage">{% if bg %}Ипотека{% else %}Mortgage{% endif %}</a>
+    <a href="#/advice" data-nav="advice">{% if bg %}Преди да купите{% else %}Before you buy{% endif %}</a>
+    <a class="es-saved" href="#/saved" data-nav="saved">{% if bg %}Любими{% else %}Saved{% endif %} <b data-n>0</b></a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="es-hero">
+    <img src="{{ 'nd-es-h5.webp' | asset_url }}" srcset="{{ 'nd-es-h5-s.webp' | asset_url }} 640w, {{ 'nd-es-h5-m.webp' | asset_url }} 960w, {{ 'nd-es-h5.webp' | asset_url }} 1400w" sizes="(max-width:700px) 88vw, 100vw" width="1400" height="933" alt="{% if bg %}Каменна къща с балкон и сводести прозорци{% else %}A stone house with a balcony and arched windows{% endif %}" fetchpriority="high">
+    <div class="es-head"><h1>{% if bg %}Първо намерете улицата. После дома.{% else %}Find the street first. Then the home.{% endif %}</h1><p>{% if bg %}Дванадесет имота в пет квартала, всеки с план, цена и месечна вноска.{% else %}Twelve homes in five neighbourhoods, each with its plan, its price and what it would cost a month.{% endif %}</p></div>
+    <form class="es-find" data-submit="find" aria-label="{% if bg %}Търсене на имоти{% else %}Search homes{% endif %}"><div id="es-form"></div><button class="es-btn" type="submit" id="es-go"></button></form>
+  </section>
+  <section class="es-new" aria-labelledby="es-nh"><header><h2 id="es-nh">{% if bg %}Нови тази седмица{% else %}New this week{% endif %}</h2><a class="es-link" href="#/homes">{% if bg %}Всичките дванадесет имота{% else %}All twelve homes{% endif %}</a></header><div id="es-new"></div></section>
+  <section class="es-feat" aria-labelledby="es-fh"><a href="#/home/h4" tabindex="-1" aria-hidden="true"><img src="{{ 'nd-es-h4.webp' | asset_url }}" srcset="{{ 'nd-es-h4-s.webp' | asset_url }} 640w, {{ 'nd-es-h4-m.webp' | asset_url }} 960w, {{ 'nd-es-h4.webp' | asset_url }} 1400w" sizes="(max-width:700px) 88vw, 1200px" width="1400" height="933" loading="lazy" alt=""></a><div><h2 id="es-fh">{% if bg %}Закуска на собствен кей{% else %}Breakfast on your own jetty{% endif %}</h2><p>{% if bg %}Дървена къща в Старото пристанище с вода от три страни. Утрините започват на терасата и вечерите свършват там.{% else %}A timber house in the Old Harbour with water on three sides. Mornings start on the deck, evenings end there too.{% endif %}</p><dl><div><dt>{% if bg %}Цена{% else %}Price{% endif %}</dt><dd>{% if bg %}462 000 €{% else %}€462,000{% endif %}</dd></div><div><dt>{% if bg %}Жилищна площ{% else %}Living area{% endif %}</dt><dd>{% if bg %}198 м²{% else %}198 m²{% endif %}</dd></div><div><dt>{% if bg %}Спални{% else %}Bedrooms{% endif %}</dt><dd>4</dd></div><div><dt>{% if bg %}Енергиен клас{% else %}Energy class{% endif %}</dt><dd>B</dd></div></dl><a class="es-btn" href="#/home/h4">{% if bg %}Разгледайте къщата{% else %}See the house{% endif %}</a></div></section>
+  <section class="es-where" aria-labelledby="es-wh"><header><h2 id="es-wh">{% if bg %}Пет квартала, пет различни утрини{% else %}Five neighbourhoods, five kinds of morning{% endif %}</h2><p>{% if bg %}Изберете квартал на картата и търсенето горе се променя.{% else %}Choose a neighbourhood on the map and the search above follows.{% endif %}</p></header><div class="es-map" id="es-hmap"></div></section>
+  <section class="es-plan-s" aria-labelledby="es-ph"><div><h2 id="es-ph">{% if bg %}Вижте плана преди огледа{% else %}See the plan before the visit{% endif %}</h2><p>{% if bg %}Всеки имот има начертан план с размера на стаите. Докоснете стая, за да я измерите.{% else %}Every home has a drawn plan with the size of each room. Touch a room to measure it.{% endif %}</p><p class="es-read" id="es-hread" aria-live="polite"></p></div><div id="es-hplan"></div></section>
+  <section class="es-pay" aria-labelledby="es-mh"><div><h2 id="es-mh">{% if bg %}Колко ще струва на месец?{% else %}What would it cost a month?{% endif %}</h2><p>{% if bg %}Променете числата. Формулата и всяко допускане са на страницата.{% else %}Move the numbers. The formula and every assumption are on the page.{% endif %}</p></div><div id="es-hcalc"></div></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="es-foot"><div><p class="es-logo">Estora</p><nav aria-label="{% if bg %}Долно меню{% else %}Footer{% endif %}"><a href="#/homes">{% if bg %}Имоти{% else %}Homes{% endif %}</a><a href="#/saved">{% if bg %}Любими{% else %}Saved{% endif %}</a><a href="#/mortgage">{% if bg %}Ипотека{% else %}Mortgage{% endif %}</a><a href="#/advice">{% if bg %}Преди да купите{% else %}Before you buy{% endif %}</a></nav></div><p>{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %} {% if bg %}Градът, имотите и цените са измислени. Снимките са илюстративни и не показват имоти за продажба.{% else %}The city, the homes and the prices are invented. The photos are illustrative and do not show homes for sale.{% endif %}</p></footer>
+
+<div id="nd-live" role="status" aria-live="polite"></div>
+<aside class="nd-bar" aria-label="{% if bg %}Бележка за демото{% else %}Demo notice{% endif %}"><a href="{{ routes.root_url | append: '/pages/work' | replace: '//', '/' }}" data-return>{% if bg %}Всички проекти{% else %}All projects{% endif %}</a><p><span class="nd-full">{% if bg %}Това е измислен демонстрационен проект на NEONCUT LAB. Резервациите, поръчките и плащанията са симулирани.{% else %}This is a fictional demonstration project by NEONCUT LAB. Bookings, orders and payments are simulated.{% endif %}</span><span class="nd-short">{% if bg %}Измислено демо на NEONCUT LAB. Нищо тук не е реално.{% else %}Fictional demo by NEONCUT LAB. Nothing here is real.{% endif %}</span></p><a class="nd-like" href="{{ routes.root_url | append: '/pages/website-blueprint' | replace: '//', '/' }}?package=business&amp;industry=realestate&amp;demo=estora">{% if bg %}Заявете план за подобен сайт{% else %}Request a Blueprint for a Similar Website{% endif %}</a><a class="nd-lang" href="{% if bg %}/pages/{{ page.handle }}{% else %}/bg/pages/{{ page.handle }}{% endif %}" data-lang-link="{% if bg %}en{% else %}bg{% endif %}" hreflang="{% if bg %}en{% else %}bg{% endif %}" lang="{% if bg %}en{% else %}bg{% endif %}" aria-label="{% if bg %}EN, switch to English{% else %}BG, превключване на български{% endif %}">{% if bg %}EN{% else %}BG{% endif %}</a></aside>
+{% schema %}
+{"name":"Demo ESTORA"}
+{% endschema %}

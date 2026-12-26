@@ -1,0 +1,69 @@
+{%- assign bg = false -%}{%- if request.locale.iso_code == 'bg' -%}{%- assign bg = true -%}{%- endif -%}{%- assign r = routes.root_url -%}{%- if r == '/' -%}{%- assign r = '' -%}{%- endif -%}
+
+<section class="vx-phero" aria-labelledby="ph">
+<div class="vx-wrap" style="position:relative">
+<h1 class="vx-h1 vx-lines" id="ph"><span class="l"><span>{% if bg %}Работа, която издържа{% else %}Work that stands{% endif %}</span></span><span class="l"><span>{% if bg %}проверката на времето.{% else %}the test of time.{% endif %}</span></span></h1>
+<p class="vx-lead">{% if bg %}Шест скорошни проекта в пет сектора. Филтрирайте по вид и отворете проект, за да видите цялата история.{% else %}Six recent projects across five sectors. Filter by type, then open any project for the full story.{% endif %}</p>
+</div>
+</section>
+<section class="vx-sec--tight" aria-label="{% if bg %}Списък с проекти{% else %}Project list{% endif %}">
+<div class="vx-wrap">
+<div class="vx-filter" role="group" aria-label="{% if bg %}Филтрирайте проектите по сектор{% else %}Filter projects by sector{% endif %}" data-filter>
+<button class="vx-chip" type="button" aria-pressed="true" data-f="all">{% if bg %}Всички{% else %}All{% endif %}<sup>6</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="residential">{% if bg %}Жилищни{% else %}Residential{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="commercial">{% if bg %}Търговски{% else %}Commercial{% endif %}<sup>2</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="industrial">{% if bg %}Индустриални{% else %}Industrial{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="renovation">{% if bg %}Реновация{% else %}Renovation{% endif %}<sup>1</sup></button>
+<button class="vx-chip" type="button" aria-pressed="false" data-f="infrastructure">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}<sup>1</sup></button>
+</div>
+<p class="vx-count vx-mono" aria-live="polite" data-count-out>{% if bg %}Проекти: 6{% else %}Showing 6 projects{% endif %}</p>
+<div class="vx-pgrid" data-grid>
+<article class="vx-card is-wide" data-cat="commercial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-meridian">
+<div class="vx-card__img"><img src="{{ 'vx-meridian.webp' | asset_url }}" srcset="{{ 'vx-meridian-s.webp' | asset_url }} 640w, {{ 'vx-meridian-m.webp' | asset_url }} 960w, {{ 'vx-meridian.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw" width="2000" height="1125" alt="{% if bg %}Стъпаловидна сграда с теракотени тераси под вечерно небе{% else %}Stepped building with terracotta terraces under an evening sky{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Търговски{% else %}Commercial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Meridian Office Campus</h2><span class="vx-mono">2026</span></div>
+<p>{% if bg %}Три офис сгради около озеленен двор, построени на две фази, докато първите наематели се нанасят.{% else %}Three office buildings around a planted courtyard, built in two phases while the first tenants moved in.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="residential" data-reveal>
+<a href="{{ r }}/pages/construction-demo-linden">
+<div class="vx-card__img"><img src="{{ 'vx-linden.webp' | asset_url }}" srcset="{{ 'vx-linden-s.webp' | asset_url }} 640w, {{ 'vx-linden-m.webp' | asset_url }} 960w, {{ 'vx-linden.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="2000" height="1125" alt="{% if bg %}Бяла жилищна сграда с издадени балкони{% else %}White apartment building with box balconies{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Жилищни{% else %}Residential{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Linden Residences</h2><span class="vx-mono">2025</span></div>
+<p>{% if bg %}112 жилища над партер с магазини и просторни балкони към всеки апартамент.{% else %}112 homes over a ground floor of shops, with deep balconies on every apartment.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="industrial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-northgate">
+<div class="vx-card__img"><img src="{{ 'vx-northgate.webp' | asset_url }}" srcset="{{ 'vx-northgate-s.webp' | asset_url }} 640w, {{ 'vx-northgate-m.webp' | asset_url }} 960w, {{ 'vx-northgate.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="2000" height="1125" alt="{% if bg %}Складов коридор между високи стелажи{% else %}Warehouse aisle between high racks{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Индустриални{% else %}Industrial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Northgate Logistics Hub</h2><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Дистрибуторски център от 26 400 м² с 30 товарни рампи и изцяло соларен покрив.{% else %}A 26,400 м² distribution centre with 30 dock doors and a full solar roof.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card is-wide" data-cat="renovation" data-reveal>
+<a href="{{ r }}/pages/construction-demo-foundry">
+<div class="vx-card__img"><img src="{{ 'vx-foundry-after.webp' | asset_url }}" srcset="{{ 'vx-foundry-after-s.webp' | asset_url }} 640w, {{ 'vx-foundry-after-m.webp' | asset_url }} 960w, {{ 'vx-foundry-after.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="2000" height="1125" alt="{% if bg %}Тухлената леярна след реновацията, привечер, 3D визуализация{% else %}Brick foundry after the renovation at dusk, 3D visualisation{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Реновация{% else %}Renovation{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Foundry Lane Lofts</h2><span class="vx-mono">2025</span></div>
+<p>{% if bg %}Изоставена леярна от 20-те години на XX век, превърната в 64 лофта с нов стъклен покривен етаж.{% else %}A derelict 1920s foundry turned into 64 lofts with a new glass rooftop level.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card is-wide" data-cat="infrastructure" data-reveal>
+<a href="{{ r }}/pages/construction-demo-kestrel">
+<div class="vx-card__img"><img src="{{ 'vx-kestrel.webp' | asset_url }}" srcset="{{ 'vx-kestrel-s.webp' | asset_url }} 640w, {{ 'vx-kestrel-m.webp' | asset_url }} 960w, {{ 'vx-kestrel.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 60vw" width="2000" height="1125" alt="{% if bg %}Велосипедист пресича дъгов мост над водата{% else %}Cyclist crossing an arch bridge over the water{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Инфраструктура{% else %}Infrastructure{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Kestrel Footbridge</h2><span class="vx-mono">2024</span></div>
+<p>{% if bg %}Наклонен дъгов мост от 140 м за пешеходци и велосипедисти, монтиран за една нощ.{% else %}A 140 m inclined arch bridge for walking and cycling, lifted into place in one night.{% endif %}</p>
+</a>
+</article>
+<article class="vx-card" data-cat="commercial" data-reveal>
+<a href="{{ r }}/pages/construction-demo-aster">
+<div class="vx-card__img"><img src="{{ 'vx-aster.webp' | asset_url }}" srcset="{{ 'vx-aster-s.webp' | asset_url }} 640w, {{ 'vx-aster-m.webp' | asset_url }} 960w, {{ 'vx-aster.webp' | asset_url }} 2000w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="2000" height="1125" alt="{% if bg %}Вход с високи бели колони на слънце{% else %}Entrance with tall white columns in the sun{% endif %}" loading="lazy" decoding="async"><span class="vx-card__tag vx-mono">{% if bg %}Търговски{% else %}Commercial{% endif %}</span></div>
+<div class="vx-card__meta"><h2>Aster Medical Centre</h2><span class="vx-mono">2026</span></div>
+<p>{% if bg %}Четириетажен амбулаторен център с фасада от дървени ламели и изцяло остъклен обществен партер.{% else %}A four storey outpatient centre with a timber fin facade and a fully glazed public ground floor.{% endif %}</p>
+</a>
+</article>
+</div>
+</div>
+</section>
+
+{% schema %}
+{"name": "VX projects", "settings": []}
+{% endschema %}

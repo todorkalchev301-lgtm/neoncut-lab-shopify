@@ -1,0 +1,41 @@
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="about" aria-labelledby="NcAbTitle-{{ section.id }}">
+  <div class="nc-wrap nc-ab">
+    <div class="nc-ab__intro">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.about.kicker' | t }}</p>
+      <h2 class="nc-h2" id="NcAbTitle-{{ section.id }}">{{ 'nc.about.heading_html' | t }}</h2>
+      <div class="nc-ab__text">{{ 'nc.about.text_html' | t }}</div>
+    </div>
+    <div class="nc-ab__cards">
+      <article class="nc-ab__card">
+        <h3 class="nc-ab__label">{{ 'nc.about.mission_t' | t }}</h3>
+        <p class="nc-ab__big">{{ 'nc.about.mission' | t }}</p>
+      </article>
+      <article class="nc-ab__card">
+        <h3 class="nc-ab__label">{{ 'nc.about.vision_t' | t }}</h3>
+        <p class="nc-ab__big">{{ 'nc.about.vision' | t }}</p>
+      </article>
+      <article class="nc-ab__card nc-ab__card--goals">
+        <h3 class="nc-ab__label">{{ 'nc.about.goals_t' | t }}</h3>
+        <ol class="nc-ab__goals" role="list">
+          {%- for n in (1..4) -%}
+            {%- assign gk = 'nc.about.goal_' | append: n -%}
+            {%- assign gt = 'nc.about.goal_' | append: n | append: '_t' -%}
+            <li><span class="nc-ab__num" aria-hidden="true">0{{ n }}</span><span><strong>{{ gt | t }}</strong> {{ gk | t }}</span></li>
+          {%- endfor -%}
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · About the studio",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "paragraph", "content": "The texts come from the language files (nc.about)." }
+  ],
+  "presets": [ { "name": "NC · About the studio" } ]
+}
+{% endschema %}

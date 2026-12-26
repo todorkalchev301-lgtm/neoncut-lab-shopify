@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "st-hero",
+      "settings": {}
+    },
+    "experience": {
+      "type": "st-experience",
+      "settings": {}
+    },
+    "preview": {
+      "type": "st-preview",
+      "settings": {}
+    },
+    "packages": {
+      "type": "st-packages",
+      "settings": {
+        "mode": "teaser"
+      }
+    },
+    "process": {
+      "type": "st-process",
+      "settings": {
+        "mode": "teaser"
+      }
+    },
+    "principles": {
+      "type": "st-principles",
+      "settings": {}
+    },
+    "quick": {
+      "type": "nc-quick",
+      "settings": {}
+    },
+    "faq": {
+      "type": "st-faq",
+      "settings": {
+        "set": "home"
+      }
+    },
+    "cta": {
+      "type": "st-cta",
+      "settings": {}
+    },
+    "services": {
+      "type": "st-svc-home",
+      "settings": {}
+    },
+    "own": {
+      "type": "st-own",
+      "settings": {}
+    },
+    "bundles_band": {
+      "type": "nc-bundle-band",
+      "settings": {}
+    },
+    "founder": {
+      "type": "st-founder",
+      "settings": {
+        "mode": "home"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "experience",
+    "services",
+    "preview",
+    "packages",
+    "bundles_band",
+    "principles",
+    "process",
+    "own",
+    "founder",
+    "quick",
+    "faq",
+    "cta"
+  ]
+}

@@ -1,0 +1,178 @@
+{%- comment -%}
+  Business check: three questions (what kind of business, what is online today, the main goal), then a short
+  analysis and the website bundle we would pick, with the first-order code. Texts come from the language files
+  (nc.adv), prices from the four bundle products. assets/nc-advisor.js runs it. The question form at the end is the
+  shop's own contact form, so a question arrives as an email with the visitor's answers attached.
+{%- endcomment -%}
+{%- liquid
+  assign bh = 'bundle-online-start,bundle-business-launch,bundle-store-launch,bundle-redesign' | split: ','
+  assign code = section.settings.code | default: 'START20' | upcase | strip
+  assign types = 'cafe,beauty,hotel,shop,clinic,trades,office,realestate,fitness,other' | split: ','
+  assign nows = 'none,social,old,weak' | split: ','
+  assign goals = 'calls,sell,trust,google' | split: ','
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+  assign form_id = 'NcAdvAsk-' | append: section.id
+-%}
+{{ 'nc-convert.css' | asset_url | stylesheet_tag }}
+<section class="nc nc-section nc-adv color-{{ section.settings.color_scheme }}" id="advisor" aria-labelledby="NcAdvTitle-{{ section.id }}" data-nc-advisor>
+  <div class="nc-wrap nc-adv__wrap">
+    <div class="nc-adv__head">
+      <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.adv.kicker' | t }}</p>
+      <{{ hx }} class="nc-h2" id="NcAdvTitle-{{ section.id }}">{{ 'nc.adv.heading_html' | t }}</{{ hx }}>
+      <p class="nc-adv__intro">{{ 'nc.adv.intro' | t: code: code }}</p>
+      <ul class="nc-adv__perks" role="list">
+        <li>{{ 'nc.adv.perk_1' | t }}</li>
+        <li>{{ 'nc.adv.perk_2' | t }}</li>
+        <li>{{ 'nc.adv.perk_3' | t }}</li>
+      </ul>
+    </div>
+    <div class="nc-adv__card" data-nc-adv>
+      <div class="nc-adv__top">
+        <p class="nc-adv__step" data-adv-step aria-live="polite">{{ 'nc.adv.step' | t | replace: '[n]', '1' | replace: '[t]', '3' }}</p>
+        <span class="nc-adv__bar" aria-hidden="true"><i data-adv-bar></i></span>
+      </div>
+      <div class="nc-adv__stage" data-adv-stage tabindex="-1">
+        <div class="nc-adv__q nc-adv__pane" role="group" aria-labelledby="NcAdvQ-{{ section.id }}">
+          <h3 class="nc-adv__qt" id="NcAdvQ-{{ section.id }}" data-no-split>{{ 'nc.adv.q_type' | t }}</h3>
+          <div class="nc-adv__opts nc-adv__opts--grid">
+            {%- for k in types -%}
+              {%- assign lk = 'nc.adv.t_' | append: k -%}
+              <button type="button" class="nc-adv__opt" data-k="{{ k }}" aria-pressed="false"><span class="nc-adv__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="nc-adv__lbl">{{ lk | t }}</span></button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+      <div class="nc-adv__foot">
+        <button type="button" class="nc-adv__link" data-adv-back hidden><span aria-hidden="true">←</span> {{ 'nc.adv.back' | t }}</button>
+        <button type="button" class="nc-adv__link" data-adv-restart hidden>{{ 'nc.adv.restart' | t }}</button>
+      </div>
+    </div>
+    {%- form 'contact', id: form_id, class: 'nc-adv__ask' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="nc-adv__ask-in" data-adv-ask data-posted>
+          <p class="nc-adv__ok" role="status"><span class="nc-adv__ok-i" aria-hidden="true"></span>{{ 'nc.adv.ask_ok' | t }}</p>
+        </div>
+      {%- else -%}
+        <div class="nc-adv__ask-in" data-adv-ask hidden>
+          <h3 class="nc-adv__ask-t">{{ 'nc.adv.ask_title' | t }}</h3>
+          <p class="nc-adv__ask-p">{{ 'nc.adv.ask_text' | t }}</p>
+          {%- if form.errors -%}<p class="nc-adv__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <input type="hidden" name="contact[Source]" value="{{ 'nc.adv.kicker' | t | escape }}">
+          <input type="hidden" name="contact[Business]" value="" data-adv-f="type">
+          <input type="hidden" name="contact[Online today]" value="" data-adv-f="now">
+          <input type="hidden" name="contact[Main goal]" value="" data-adv-f="goal">
+          <input type="hidden" name="contact[Suggested plan]" value="" data-adv-f="plan">
+          <div class="nc-adv__fields">
+            <label class="nc-adv__field">
+              <span>{{ 'nc.adv.ask_email' | t }}</span>
+              <input type="email" name="contact[email]" required autocomplete="email" spellcheck="false" autocapitalize="off" inputmode="email">
+            </label>
+            <label class="nc-adv__field nc-adv__field--wide">
+              <span>{{ 'nc.adv.ask_msg' | t }}</span>
+              <textarea name="contact[body]" rows="3" placeholder="{{ 'nc.adv.ask_ph' | t | escape }}"></textarea>
+            </label>
+          </div>
+          <label class="nc-adv__chk"><input type="checkbox" name="contact[Two-part payment]" value="{{ 'nc.trust.yes' | t | escape }}"><span>{{ 'nc.adv.ask_split' | t }}</span></label>
+          <div class="nc-adv__ask-row">
+            <button type="submit" class="nc-btn nc-btn--primary">{{ 'nc.adv.ask_send' | t }}</button>
+            <p class="nc-adv__privacy">{{ 'nc.adv.ask_privacy' | t }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+  <script type="application/json" data-adv-data>
+  {
+    "code": {{ code | json }},
+    "t": {
+      "step": {{ 'nc.adv.step' | t | json }},
+      "result": {{ 'nc.adv.result_step' | t | json }},
+      "res_kicker": {{ 'nc.adv.res_kicker' | t | json }},
+      "see_title": {{ 'nc.adv.see_title' | t | json }},
+      "plan_kicker": {{ 'nc.adv.plan_kicker' | t | json }},
+      "inc_title": {{ 'nc.adv.inc_title' | t | json }},
+      "inc_all": {{ 'nc.adv.inc_all' | t | json }},
+      "sep_label": {{ 'nc.adv.sep_label' | t | json }},
+      "bundle_label": {{ 'nc.adv.bundle_label' | t | json }},
+      "code_label": {{ 'nc.adv.code_label' | t: code: code | json }},
+      "save_label": {{ 'nc.adv.save_label' | t | json }},
+      "code_note": {{ 'nc.adv.code_note' | t: code: code | json }},
+      "go": {{ 'nc.adv.go' | t | json }},
+      "details": {{ 'nc.adv.details' | t | json }},
+      "others": {{ 'nc.adv.others' | t | json }}
+    },
+    "all_url": {{ routes.root_url | append: '/pages/pricing' | replace: '//', '/' | json }},
+    "q": {
+      "type": {"title": {{ 'nc.adv.q_type' | t | json }}, "opts": [
+        {%- for k in types -%}{%- assign lk = 'nc.adv.t_' | append: k -%}{"k": {{ k | json }}, "l": {{ lk | t | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ]},
+      "now": {"title": {{ 'nc.adv.q_now' | t | json }}, "opts": [
+        {%- for k in nows -%}{%- assign lk = 'nc.adv.n_' | append: k -%}{"k": {{ k | json }}, "l": {{ lk | t | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ]},
+      "goal": {"title": {{ 'nc.adv.q_goal' | t | json }}, "opts": [
+        {%- for k in goals -%}{%- assign lk = 'nc.adv.g_' | append: k -%}{"k": {{ k | json }}, "l": {{ lk | t | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ]}
+    },
+    "insight": {
+      {%- for k in types -%}{%- assign lk = 'nc.adv.i_' | append: k -%}{{ k | json }}: {{ lk | t | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    },
+    "find": {
+      {%- for k in nows -%}{%- assign lk = 'nc.adv.f_' | append: k -%}{{ k | json }}: {{ lk | t | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    },
+    "focus": {
+      {%- for k in goals -%}{%- assign lk = 'nc.adv.a_' | append: k -%}{{ k | json }}: {{ lk | t | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    },
+    "b": {
+      {%- for h in bh -%}
+        {%- liquid
+          assign b = all_products[h]
+          assign hk = h | replace: '-', '_'
+          assign wk = 'nc.adv.why_' | append: hk
+          assign ik = 'nc.adv.inc_' | append: hk
+          assign inc = ik | t | split: '|'
+        -%}
+        {%- capture bu -%}{% render 'nc-url', url: b.url %}{%- endcapture -%}
+        {%- assign bu = bu | strip | replace: '&amp;', '&' -%}
+        {{ h | json }}: {"title": {{ b.title | json }}, "why": {{ wk | t | json }}, "inc": {{ inc | json }}, "v": [
+          {%- for v in b.variants -%}
+            {%- liquid
+              assign p20 = v.price | times: 80 | divided_by: 100
+              assign save = 0
+              if v.compare_at_price > v.price
+                assign save = v.compare_at_price | minus: p20
+              endif
+              if bu contains '?'
+                assign vu = bu | append: '&variant=' | append: v.id
+              else
+                assign vu = bu | append: '?variant=' | append: v.id
+              endif
+            -%}
+            {%- capture m_price -%}{% render 'nc-money', amount: v.price %}{%- endcapture -%}
+            {%- capture m_sep -%}{% if v.compare_at_price > v.price %}{% render 'nc-money', amount: v.compare_at_price %}{% endif %}{%- endcapture -%}
+            {%- capture m_p20 -%}{% render 'nc-money', amount: p20 %}{%- endcapture -%}
+            {%- capture m_save -%}{% if save > 0 %}{% render 'nc-money', amount: save %}{% endif %}{%- endcapture -%}
+            {"id": {{ v.id }}, "t": {{ v.title | json }}, "url": {{ vu | json }}, "price": {{ m_price | strip_html | strip | json }}, "sep": {{ m_sep | strip_html | strip | json }}, "p20": {{ m_p20 | strip_html | strip | json }}, "save": {{ m_save | strip_html | strip | json }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  }
+  </script>
+</section>
+<script src="{{ 'nc-advisor.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "NC · Business check",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "text", "id": "code", "label": "First-order discount code", "default": "START20", "info": "Must match an active discount code in Shopify admin." },
+    { "type": "paragraph", "content": "Questions, analysis and plan texts come from the language files (nc.adv)." }
+  ],
+  "presets": [ { "name": "NC · Business check" } ]
+}
+{% endschema %}

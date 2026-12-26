@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+{%- if request.locale.iso_code == 'bg' %}<title>OPTIMIZE | Демо на редакция на сайт от NEONCUT LAB</title><meta name="description" content="Поправете сами примерна страница: текст, снимки, изглед на телефон и технически подобрения, с преди и след.">{% else %}<title>OPTIMIZE | Website editing demo by NEONCUT LAB</title><meta name="description" content="Correct a sample page yourself: text, pictures, phone layout and technical improvements, with before and after.">{% endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="theme-color" content="#D11F2D">
+{%- if settings.favicon != blank %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{% endif %}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{% if request.locale.iso_code == 'bg' %}{{ 'nd-inter-tight-cyrillic-wght-normal.woff2' | asset_url }}{% else %}{{ 'nd-inter-tight-latin-wght-normal.woff2' | asset_url }}{% endif %}">
+<style>@font-face{font-family:'Inter Tight';src:url({{ 'nd-inter-tight-latin-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Tight';src:url({{ 'nd-inter-tight-cyrillic-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight F';src:local('Arial'),local('Liberation Sans'),local('Roboto');font-weight:100 550;size-adjust:96.6%;ascent-override:100.3%;descent-override:25.0%;line-gap-override:0.0%}
+@font-face{font-family:'Inter Tight F';src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold');font-weight:551 1000;size-adjust:96.2%;ascent-override:100.8%;descent-override:25.1%;line-gap-override:0.0%}
+</style>
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="{{ 'nd-op-lane-s.webp' | asset_url | split: '?' | first }} 640w, {{ 'nd-op-lane-m.webp' | asset_url | split: '?' | first }} 960w" imagesizes="(max-width:700px) 90vw, 50vw">
+{{ 'nd-optimize.css' | asset_url | stylesheet_tag }}
+
+{{ content_for_header }}
+</head>
+<body data-demo="optimize" data-brand="OPTIMIZE" data-assets="{{ 'nd-optimize.css' | asset_url | split: 'nd-optimize.css' | first }}">
+{{ content_for_layout }}
+<script src="{{ 'nd-optimize.js' | asset_url }}" defer></script>
+</body>
+</html>

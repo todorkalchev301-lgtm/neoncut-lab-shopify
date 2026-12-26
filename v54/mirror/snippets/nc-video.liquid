@@ -1,0 +1,55 @@
+{%- doc -%}
+  A muted, looping video with one small MP4 file per screen size, so phones never download the HD version.
+  @param {object} video - A video file or product video
+  @param {number} [height] - Preferred file height on larger screens (default 720)
+  @param {boolean} [desktop_only] - Load the video only on screens 750px and wider (for cards hidden on phones)
+  @param {boolean} [autoplay] - Start playing on load (default true)
+  @param {boolean} [controls] - Show the player controls (default false)
+  @param {string} [preload] - The preload attribute (default metadata)
+  @param {boolean} [lazy] - Download nothing until the page has loaded and the video is on screen (assets/nc-motion.js starts it)
+  @param {string} [label] - Accessible name (defaults to the video's alt text)
+  @param {boolean} [poster_img] - Draw the poster as a small responsive image under the video instead of the poster attribute (fast first paint on phones)
+  @param {boolean} [priority] - With poster_img: load that image first (the largest thing on the first screen)
+  @param {string} [sizes] - With poster_img: the image's sizes attribute
+{%- enddoc -%}
+{%- liquid
+  for s in video.sources
+    if s.format == 'mp4'
+      assign src = s
+      break
+    endif
+  endfor
+  assign u = src.url
+  assign u720 = u | replace: 'HD-1080p-2.5Mbps', 'HD-720p-1.6Mbps'
+  assign u480 = u720 | replace: 'HD-720p-1.6Mbps', 'SD-480p-0.9Mbps'
+  if height >= 1080
+    assign u720 = u
+  endif
+  assign name = label | default: video.alt
+-%}
+{%- if u != blank -%}
+{%- if poster_img and video.preview_image -%}
+  {%- liquid
+    assign pi_load = 'lazy'
+    assign pi_fp = 'auto'
+    if priority
+      assign pi_load = 'eager'
+      assign pi_fp = 'high'
+    elsif desktop_only != true
+      assign pi_load = 'eager'
+    endif
+    assign pi_sizes = sizes | default: '(min-width: 990px) 33vw, 50vw'
+  -%}
+  {{ video.preview_image | image_url: width: 900 | image_tag: class: 'nc-video__poster', widths: '360, 480, 640, 900', sizes: pi_sizes, loading: pi_load, fetchpriority: pi_fp, alt: '' }}
+{%- endif -%}
+<video playsinline muted loop{% if lazy %} data-nc-lazy{% else %}{% unless autoplay == false %} autoplay{% endunless %}{% endif %}{% if controls %} controls{% endif %} preload="{% if lazy %}none{% else %}{{ preload | default: 'metadata' }}{% endif %}"{% if video.preview_image and poster_img != true %} poster="{{ video.preview_image | image_url: width: 900 }}"{% endif %}{% if name != blank %} aria-label="{{ name | escape }}"{% endif %}>
+     {%- if desktop_only -%}
+     {%- if u720 != u -%}<source src="{{ u720 }}" type="video/mp4" media="(min-width: 750px)">{%- endif -%}
+     <source src="{{ u }}" type="video/mp4" media="(min-width: 750px)">
+     {%- else -%}
+  {%- if u480 != u -%}<source src="{{ u480 }}" type="video/mp4" media="(max-width: 749px)">{%- endif -%}
+  {%- if u720 != u -%}<source src="{{ u720 }}" type="video/mp4">{%- endif -%}
+  <source src="{{ u }}" type="video/mp4">
+     {%- endif -%}
+</video>
+{%- endif -%}

@@ -1,0 +1,90 @@
+<header class="tq-top">
+  <a class="tq-logo" href="#/" aria-label="TORQ, [[home||начало]]">TORQ</a>
+  <button class="tq-mbtn" type="button" data-menu-btn aria-expanded="false" aria-controls="tq-menu"><span class="nd-vh">[[Menu||Меню]]</span><i></i><i></i></button>
+  <nav id="tq-menu" class="tq-nav" data-menu aria-label="[[Main||Основно]]">
+    <a href="#/services" data-nav="services">[[Services and prices||Услуги и цени]]</a>
+    <a href="#/check" data-nav="check">[[Find the problem||Открийте проблема]]</a>
+    <a href="#/plan" data-nav="plan">[[What is due||Какво наближава]]</a>
+    <a href="#/workshop" data-nav="workshop">[[The workshop||Сервизът]]</a>
+    <a href="#/contact" data-nav="contact">[[Contact||Контакт]]</a>
+    <a class="tq-btn" href="#/book" data-nav="book">[[Book a service||Запазете час]]<b data-cartn hidden></b></a>
+  </nav>
+</header>
+<main id="nd-main">
+<div id="nd-home">
+  <section class="tq-hero" aria-labelledby="tq-h1">
+    <div class="tq-bench">
+      <picture><source media="(max-width:900px)" srcset="%%tq-bench-p%%" width="1080" height="1500"><img src="%%tq-bench%%" srcset="%%tq-bench-m%% 960w, %%tq-bench%% 2200w" sizes="100vw" width="2200" height="1240" alt="[[Car parts laid out on a painted workbench: brake disc, shock absorber, pads, spark plugs, gasket, pistons, valves, timing chain, spanner and oil filter||Автомобилни части, подредени на работен плот: спирачен диск, амортисьор, накладки, свещи, гарнитура, бутала, клапани, ангренажна верига, гаечен ключ и маслен филтър]]" fetchpriority="high"></picture>
+      <div id="tq-hot" role="group" aria-label="[[Parts on the bench||Части на плота]]"></div>
+    </div>
+    <div class="tq-hero-copy">
+      <h1 id="tq-h1">[[Touch a part. See the price.||Докоснете част. Вижте цената.]]</h1>
+      <p>[[Servicing and repairs for every make. Bring the car in at eight, drive home at six.||Поддръжка и ремонт на всички марки. Оставяте колата в осем и я вземате в шест.]]</p>
+    </div>
+    <form class="tq-quick" data-submit="quick" aria-label="[[Quick estimate||Бърза оценка]]">
+      <label>[[Your car||Вашата кола]]<select data-change="veh" data-k="q-veh" id="tq-q-veh"></select></label>
+      <label>[[What it needs||Какво ѝ трябва]]<select id="tq-q-job" data-change="qjob"></select></label>
+      <output id="tq-q-out"></output>
+      <button class="tq-btn" type="submit">[[Choose a day||Изберете ден]]</button>
+      <a class="tq-link" id="tq-q-more" href="#/services">[[About this job||Повече за тази работа]]</a>
+    </form>
+  </section>
+
+  <section class="tq-engine" id="engine" aria-labelledby="tq-eh">
+    <div class="tq-eng-head">
+      <h2 id="tq-eh">[[Start the engine and look inside||Запалете двигателя и погледнете вътре]]</h2>
+      <p>[[Six parts are behind most visits. Choose one to see the symptom, the job and the price.||Шест части стоят зад повечето посещения. Изберете една и вижте симптома, работата и цената.]]</p>
+    </div>
+    <div class="tq-stage" id="tq-stage">
+      <img id="tq-poster" src="%%tq-engine%%" width="1400" height="880" loading="lazy" alt="[[Cutaway of a four cylinder engine on a stand||Разрез на четирицилиндров двигател върху стойка]]">
+      <canvas id="tq-canvas" hidden aria-label="[[Running engine. Drag to turn it.||Работещ двигател. Завъртете го с влачене.]]" role="img"></canvas>
+      <div id="tq-flat" hidden></div>
+      <button class="tq-start" type="button" data-act="ignite" data-k="ignite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>[[Start the engine||Запалете двигателя]]</span></button>
+      <p class="tq-load" id="tq-load" hidden>[[Warming up||Загрява]]</p>
+      <div class="tq-ctl" id="tq-ctl" hidden>
+        <button type="button" data-act="runstop" id="tq-run">[[Stop||Спрете]]</button>
+        <label>[[Revs||Обороти]]<input type="range" min="700" max="4000" step="100" value="900" data-input="rpm"><output id="tq-rpm">900</output></label>
+        <button type="button" data-act="whole">[[Whole engine||Целият двигател]]</button>
+      </div>
+    </div>
+    <div class="tq-side">
+      <div class="tq-parts" role="group" aria-label="[[Engine parts||Части на двигателя]]" id="tq-parts"></div>
+      <div class="tq-partcard" id="tq-partcard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="tq-cats" aria-labelledby="tq-ch"><h2 id="tq-ch">[[What we work on||С какво се занимаваме]]</h2><div id="tq-cats"></div></section>
+
+  <section class="tq-sym" aria-labelledby="tq-sh">
+    <img src="%%tq-dash%%" width="1800" height="1200" loading="lazy" alt="[[Row of round dials on the dashboard of a classic car||Редица кръгли уреди на таблото на класически автомобил]]">
+    <div>
+      <h2 id="tq-sh">[[A light, a sound or a smell?||Лампа, звук или миризма?]]</h2>
+      <p>[[Tell us what you noticed. You get the likely cause, how urgent it is and what the repair costs.||Кажете ни какво забелязахте. Ще видите вероятната причина, колко е спешно и колко струва ремонтът.]]</p>
+      <ul id="tq-where"></ul>
+    </div>
+  </section>
+
+  <section class="tq-day" aria-labelledby="tq-dh">
+    <h2 id="tq-dh">[[One day in the workshop||Един ден в сервиза]]</h2>
+    <ol>
+      <li><time>08:00</time><p><b>[[You hand over the keys||Давате ключовете]]</b>[[We walk round the car together and write down what you noticed.||Обикаляме колата заедно и записваме какво сте забелязали.]]</p></li>
+      <li><time>09:30</time><p><b>[[You see what we found||Виждате какво открихме]]</b>[[Photos and a fixed price. Nothing starts without your yes.||Снимки и точна цена. Нищо не започва без вашето „да“.]]</p></li>
+      <li><time>10:00</time><p><b>[[We do the work||Вършим работата]]</b>[[Old parts go into a box, so you can look at them later.||Старите части остават в кутия, за да ги видите после.]]</p></li>
+      <li><time>18:00</time><p><b>[[You drive home||Прибирате се с колата]]</b>[[After a road test and with a printed job card.||След пробно каране и с разпечатан работен лист.]]</p></li>
+    </ol>
+  </section>
+
+  <section class="tq-board" aria-labelledby="tq-bh">
+    <div class="tq-board-head"><h2 id="tq-bh">[[Most booked||Най-търсени услуги]]</h2><p>[[Prices for a||Цени за]] <span id="tq-board-veh"></span>. <button type="button" class="tq-link" data-act="cycleveh">[[Change the car||Сменете колата]]</button></p><a class="tq-link" href="#/services">[[See all services||Вижте всички услуги]]</a></div>
+    <div id="tq-board"></div>
+  </section>
+
+  <section class="tq-home" aria-labelledby="tq-kh"><img src="%%tq-road%%" width="2200" height="1300" loading="lazy" alt="[[Silver classic coupe parked on a country road under dark trees||Сребристо класическо купе на селски път под тъмни дървета]]"><div><h2 id="tq-kh">[[Ready at six||Готова е в шест]]</h2><a class="tq-btn" href="#/book">[[Book a service||Запазете час]]</a></div></section>
+</div>
+<div id="nd-view" hidden></div>
+</main>
+<footer class="tq-foot">
+  <a class="tq-logo" href="#/" aria-label="TORQ, [[home||начало]]">TORQ</a>
+  <p>[[Hall 14, East Works<br>Monday to Friday, 08:00 to 18:00<br>Saturday, 09:00 to 14:00||Източна промишлена зона, хале 14<br>Понеделник до петък, от 08:00 до 18:00<br>Събота, от 09:00 до 14:00]]</p>
+  <nav aria-label="[[Footer||Долно меню]]"><a href="#/services">[[Services and prices||Услуги и цени]]</a><a href="#/check">[[Find the problem||Открийте проблема]]</a><a href="#/plan">[[What is due||Какво наближава]]</a><a href="#/book">[[Book a service||Запазете час]]</a><a href="#/workshop">[[The workshop||Сервизът]]</a><a href="#/faq">[[Questions||Въпроси]]</a><a href="#/contact">[[Contact||Контакт]]</a></nav>
+</footer>

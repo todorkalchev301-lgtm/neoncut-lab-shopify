@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# installed packages and caches
+node_modules/
+__pycache__/
+*.pyc
+*.whl
+# build output and test screenshots
+dist/
+shots/
+qa/
+*.zip
+*.log
+
+# internal documents, kept out of this public repository
+OTCHET_*.md
+progress/

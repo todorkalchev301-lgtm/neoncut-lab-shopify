@@ -1,0 +1,550 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nc_audience": {
+      "type": "nc-audience",
+      "blocks": {
+        "a_shop": {
+          "type": "persona",
+          "settings": {
+            "who": "Online shops",
+            "problem": "Your ads wear out after a few weeks, and every new creative means another shoot.",
+            "fix": "We make new short ads from your product photos, in batches, so there is always a fresh version to test.",
+            "page": "video-ads",
+            "link_label": ""
+          }
+        },
+        "a_local": {
+          "type": "persona",
+          "settings": {
+            "who": "Local businesses",
+            "problem": "Restaurants, salons, gyms and clinics know they should post, but nobody has time to film, edit and reply.",
+            "fix": "We run your accounts: a monthly plan you approve, posts and short videos, and replies to comments and messages.",
+            "page": "social-media",
+            "link_label": ""
+          }
+        },
+        "a_startup": {
+          "type": "persona",
+          "settings": {
+            "who": "Startups and apps",
+            "problem": "Your product is hard to explain in one sentence, and a proper demo video takes weeks.",
+            "fix": "A presenter video walks people through it in under a minute, in the languages you need.",
+            "page": "presenter-videos",
+            "link_label": ""
+          }
+        },
+        "a_launch": {
+          "type": "persona",
+          "settings": {
+            "who": "Brands planning a launch",
+            "problem": "A launch needs one strong film, and agency timelines run into months.",
+            "fix": "A 30 to 60 second commercial with a storyboard you approve first, plus four short cutdowns for social.",
+            "page": "commercials",
+            "link_label": ""
+          }
+        },
+        "a_abroad": {
+          "type": "persona",
+          "settings": {
+            "who": "Brands selling abroad",
+            "problem": "Your best video only works in one language.",
+            "fix": "We translate it, have a person check the script and give it a new voice, with lip-sync on talking-head footage.",
+            "page": "dubbing",
+            "link_label": ""
+          }
+        },
+        "a_creator": {
+          "type": "persona",
+          "settings": {
+            "who": "Creators and coaches",
+            "problem": "You film plenty on your phone, but the raw clips look homemade.",
+            "fix": "Send us the footage. We cut it, fix the sound and colour, add subtitles and reframe it for Reels and Shorts.",
+            "page": "editing",
+            "link_label": ""
+          }
+        },
+        "a_daily": {
+          "type": "persona",
+          "settings": {
+            "who": "Teams that post every day",
+            "problem": "You run out of content faster than you can make it.",
+            "fix": "12 or 30 videos a month on a plan we agree together, delivered every week.",
+            "page": "monthly-content",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "a_shop",
+        "a_local",
+        "a_startup",
+        "a_launch",
+        "a_abroad",
+        "a_creator",
+        "a_daily"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Who we make videos for",
+        "intro": "<p>Most of the people we work with sell something online or run a local business. They share one problem: they need more video than they have time to make. This is what it looks like in practice, and what we do about it.</p>",
+        "problem_label": "The problem",
+        "fix_label": "What we do"
+      }
+    },
+    "nc_finder": {
+      "type": "nc-finder",
+      "blocks": {
+        "o_ads": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "Ads for a product",
+            "products": [
+              "free-first-video",
+              "video-starter",
+              "video-growth"
+            ]
+          }
+        },
+        "o_launch": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "A launch or brand film",
+            "products": [
+              "cinematic-commercial"
+            ]
+          }
+        },
+        "o_flow": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "A steady flow of videos",
+            "products": [
+              "content-engine",
+              "scale-plan"
+            ]
+          }
+        },
+        "o_social": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "Someone to run our social media",
+            "products": [
+              "social-essentials",
+              "social-growth",
+              "social-full-service"
+            ]
+          }
+        },
+        "o_explain": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "A video that explains",
+            "products": [
+              "digital-presenter"
+            ]
+          }
+        },
+        "o_have": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "Help with videos we already have",
+            "products": [
+              "video-editing",
+              "dubbing-translation"
+            ]
+          }
+        },
+        "o_once": {
+          "type": "option",
+          "settings": {
+            "group": "2",
+            "label": "Once",
+            "products": [
+              "free-first-video",
+              "cinematic-commercial",
+              "digital-presenter",
+              "video-editing",
+              "dubbing-translation",
+              "landing-page",
+              "business-website",
+              "online-store",
+              "website-redesign"
+            ]
+          }
+        },
+        "o_batch": {
+          "type": "option",
+          "settings": {
+            "group": "2",
+            "label": "A batch for one campaign",
+            "products": [
+              "video-starter",
+              "video-growth"
+            ]
+          }
+        },
+        "o_monthly": {
+          "type": "option",
+          "settings": {
+            "group": "2",
+            "label": "Every month",
+            "products": [
+              "content-engine",
+              "scale-plan",
+              "social-essentials",
+              "social-growth",
+              "social-full-service",
+              "website-care"
+            ]
+          }
+        },
+        "o_cost": {
+          "type": "option",
+          "settings": {
+            "group": "3",
+            "label": "Keeping costs low",
+            "products": [
+              "free-first-video",
+              "video-starter",
+              "video-editing",
+              "dubbing-translation",
+              "social-essentials",
+              "landing-page",
+              "website-care"
+            ]
+          }
+        },
+        "o_premium": {
+          "type": "option",
+          "settings": {
+            "group": "3",
+            "label": "A premium look",
+            "products": [
+              "cinematic-commercial",
+              "video-growth"
+            ]
+          }
+        },
+        "o_handsoff": {
+          "type": "option",
+          "settings": {
+            "group": "3",
+            "label": "Not managing it ourselves",
+            "products": [
+              "content-engine",
+              "scale-plan",
+              "social-growth",
+              "social-full-service",
+              "website-care"
+            ]
+          }
+        },
+        "o_markets": {
+          "type": "option",
+          "settings": {
+            "group": "3",
+            "label": "Reaching new markets",
+            "products": [
+              "dubbing-translation",
+              "digital-presenter",
+              "business-website",
+              "online-store"
+            ]
+          }
+        },
+        "s_test": {
+          "type": "result",
+          "settings": {
+            "product": "free-first-video",
+            "line": "One short video to see how we work before you buy a package."
+          }
+        },
+        "s_starter": {
+          "type": "result",
+          "settings": {
+            "product": "video-starter",
+            "line": "Three ads to try different openings and find what sells."
+          }
+        },
+        "s_growth": {
+          "type": "result",
+          "settings": {
+            "product": "video-growth",
+            "line": "Eight videos in mixed styles for a full campaign."
+          }
+        },
+        "s_comm": {
+          "type": "result",
+          "settings": {
+            "product": "cinematic-commercial",
+            "line": "A 30 to 60 second film, plus four cutdowns for social ads."
+          }
+        },
+        "s_engine": {
+          "type": "result",
+          "settings": {
+            "product": "content-engine",
+            "line": "12 videos a month, delivered every week."
+          }
+        },
+        "s_scale": {
+          "type": "result",
+          "settings": {
+            "product": "scale-plan",
+            "line": "30 videos a month for brands that post and advertise daily."
+          }
+        },
+        "s_pres": {
+          "type": "result",
+          "settings": {
+            "product": "digital-presenter",
+            "line": "A digital presenter, or your digital twin, explains your product."
+          }
+        },
+        "s_edit": {
+          "type": "result",
+          "settings": {
+            "product": "video-editing",
+            "line": "Your own footage, cut, cleaned up and subtitled."
+          }
+        },
+        "s_dub": {
+          "type": "result",
+          "settings": {
+            "product": "dubbing-translation",
+            "line": "One video in a new language, with a new voice and subtitles."
+          }
+        },
+        "s_soc1": {
+          "type": "result",
+          "settings": {
+            "product": "social-essentials",
+            "line": "Two platforms, 12 posts a month and replies on weekdays."
+          }
+        },
+        "s_soc2": {
+          "type": "result",
+          "settings": {
+            "product": "social-growth",
+            "line": "Three platforms, daily replies and paid ads managed for you."
+          }
+        },
+        "s_soc3": {
+          "type": "result",
+          "settings": {
+            "product": "social-full-service",
+            "line": "Up to four platforms, looked after seven days a week."
+          }
+        },
+        "o_site": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "A new website or online store",
+            "products": [
+              "landing-page",
+              "business-website",
+              "online-store"
+            ]
+          }
+        },
+        "o_fix": {
+          "type": "option",
+          "settings": {
+            "group": "1",
+            "label": "A fresh look or care for our site",
+            "products": [
+              "website-redesign",
+              "website-care"
+            ]
+          }
+        },
+        "s_web1": {
+          "type": "result",
+          "settings": {
+            "product": "landing-page",
+            "line": "One page that turns visitors into enquiries, live within days."
+          }
+        },
+        "s_web2": {
+          "type": "result",
+          "settings": {
+            "product": "business-website",
+            "line": "Up to five pages that tell people who you are and how to reach you."
+          }
+        },
+        "s_web3": {
+          "type": "result",
+          "settings": {
+            "product": "online-store",
+            "line": "A Shopify store ready to take orders in Bulgaria and the EU."
+          }
+        },
+        "s_web4": {
+          "type": "result",
+          "settings": {
+            "product": "website-redesign",
+            "line": "A new look for your current site that keeps its Google rankings."
+          }
+        },
+        "s_web5": {
+          "type": "result",
+          "settings": {
+            "product": "website-care",
+            "line": "We keep your site updated and make small changes every month."
+          }
+        }
+      },
+      "block_order": [
+        "o_ads",
+        "o_launch",
+        "o_flow",
+        "o_social",
+        "o_explain",
+        "o_have",
+        "o_site",
+        "o_fix",
+        "o_once",
+        "o_batch",
+        "o_monthly",
+        "o_cost",
+        "o_premium",
+        "o_handsoff",
+        "o_markets",
+        "s_test",
+        "s_starter",
+        "s_growth",
+        "s_comm",
+        "s_engine",
+        "s_scale",
+        "s_pres",
+        "s_edit",
+        "s_dub",
+        "s_soc1",
+        "s_soc2",
+        "s_soc3",
+        "s_web1",
+        "s_web2",
+        "s_web3",
+        "s_web4",
+        "s_web5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Which service fits you?",
+        "intro": "<p>Answer three questions and the board ranks our services by how many of your answers each one matches. Your answers stay in your browser.</p>",
+        "q1": "What do you need right now?",
+        "q2": "How often?",
+        "q3": "What matters most to you?",
+        "board_title": "Your best match",
+        "empty_text": "Pick an answer and the board ranks our services for you.",
+        "match_text": "[n] of [total] answers match",
+        "best_label": "Best fit",
+        "view_label": "See the package",
+        "more_label": "Show the other matches",
+        "reset_label": "Start over"
+      }
+    },
+    "nc_cta": {
+      "type": "nc-cta",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Still not sure which one?",
+        "text": "<p>Tell us a little about your business and we'll suggest a package. We reply within one working day.</p>",
+        "product": "free-first-video",
+        "primary_label": "Get your free first video",
+        "secondary_label": "Plan your project",
+        "secondary_link": "/pages/start"
+      }
+    },
+    "nc_links": {
+      "type": "nc-links",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "anchor": "industries",
+        "label": "By industry",
+        "heading": "Pages for your industry",
+        "intro": "<p>Samples, packages and answers for your type of business.</p>"
+      },
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "page": "for-online-stores",
+            "title": "Online stores",
+            "text": "Video ads made from product photos, plus Shopify stores."
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "page": "for-hotels",
+            "title": "Hotels and guesthouses",
+            "text": "Films of the stay, booking websites and social media."
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "page": "for-real-estate",
+            "title": "Real estate",
+            "text": "Listing videos, intro videos and agency websites."
+          }
+        },
+        "l4": {
+          "type": "link",
+          "settings": {
+            "page": "for-beauty-salons",
+            "title": "Beauty salons",
+            "text": "Reels, before and after videos and monthly posting."
+          }
+        },
+        "l5": {
+          "type": "link",
+          "settings": {
+            "page": "agencies",
+            "title": "Marketing agencies",
+            "text": "White-label videos and websites under your brand."
+          }
+        },
+        "l6": {
+          "type": "link",
+          "settings": {
+            "page": "free-idea",
+            "title": "Not sure yet?",
+            "text": "Get a free video idea for your business first."
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "l6"
+      ]
+    }
+  },
+  "order": [
+    "nc_audience",
+    "nc_links",
+    "nc_finder",
+    "nc_cta"
+  ]
+}

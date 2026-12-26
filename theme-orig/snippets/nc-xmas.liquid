@@ -1,0 +1,134 @@
+{%- doc -%}
+  Christmas extras for the website bundles, until 31 December 2026 (Sofia time).
+  One paid extra unlocks one gift, both extras unlock three. Prices come from the products, in the visitor's currency.
+  @param {string} mode - form (bundle product form), pill (label on bundle offers), bar (announcement text), only (page of the extras product), boot (settings for nc-xmas.js)
+  @param {product} [bundle]
+{%- enddoc -%}
+{%- liquid
+  assign xm_end = 1766000000
+  assign xm_now = 'now' | date: '%s' | plus: 0
+  assign xm_live = false
+  if xm_now < xm_end
+    assign xm_live = true
+  endif
+  comment
+    all_products reads at most 20 handles a page, so only the form looks the extras product up.
+  endcomment
+  assign xm_on = false
+  if xm_live and mode == 'form'
+    assign xp = all_products['xmas-bundle-extras']
+    if xp != blank and xp.available
+      assign xm_on = true
+    endif
+  endif
+-%}
+{%- case mode -%}
+  {%- when 'boot' -%}
+    <div id="NcXmBoot" hidden data-end="{{ xm_end }}" data-handle="xmas-bundle-extras" data-removed="{{ 'nc.xmas.removed' | t | escape }}"></div>
+  {%- when 'pill' -%}
+    {%- if xm_live -%}<span class="nc-xm-pill" data-nc-xm-end><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>{{ 'nc.xmas.pill' | t }}</span>{%- endif -%}
+  {%- when 'bar' -%}
+    {%- if xm_live -%}{{ 'nc.xmas.bar' | t }}{%- endif -%}
+  {%- when 'only' -%}
+    <div class="nc-box nc-xm-only">
+      <p>{% if xm_live %}{{ 'nc.xmas.only' | t }}{% else %}{{ 'nc.xmas.ended' | t }}{% endif %}</p>
+      <a class="nc-btn nc-btn--primary nc-btn--block" href="{% render 'nc-url', url: '/pages/pricing#bundles' %}">{{ 'nc.xmas.see_bundles' | t }} <span aria-hidden="true">→</span></a>
+    </div>
+  {%- when 'form' -%}
+    {%- if xm_on -%}
+      {%- liquid
+        assign va = xp.variants[0]
+        assign vb = xp.variants[1]
+        assign vab = xp.variants[2]
+        capture g1
+          render 'nc-sale', mode: 'amt', h: 'digital-presenter', amount: all_products['digital-presenter'].price
+        endcapture
+        capture g2
+          render 'nc-sale', mode: 'amt', h: 'website-care', amount: all_products['website-care'].variants[1].price
+        endcapture
+        capture g3
+          render 'nc-sale', mode: 'amt', h: 'website-changes', amount: all_products['website-changes'].variants[2].price
+        endcapture
+        assign g1 = g1 | strip | plus: 0
+        assign g2 = g2 | strip | plus: 0
+        assign g3 = g3 | strip | plus: 0
+        assign g_all = g1 | plus: g2 | plus: g3
+        capture m_a
+          render 'nc-money', amount: va.price
+        endcapture
+        capture m_b
+          render 'nc-money', amount: vb.price
+        endcapture
+        capture m_sa
+          render 'nc-sale', mode: 'money', h: 'video-starter', amount: all_products['video-starter'].price
+        endcapture
+        capture m_sb
+          render 'nc-sale', mode: 'money', h: 'social-essentials', amount: all_products['social-essentials'].variants.first.price
+        endcapture
+        capture m_g1
+          render 'nc-money', amount: g1
+        endcapture
+        capture m_g2
+          render 'nc-money', amount: g2
+        endcapture
+        capture m_g3
+          render 'nc-money', amount: g3
+        endcapture
+        capture m_all
+          render 'nc-money', amount: g_all
+        endcapture
+        assign m_a = m_a | strip_html | strip
+        assign m_b = m_b | strip_html | strip
+        assign m_sa = m_sa | strip_html | strip
+        assign m_sb = m_sb | strip_html | strip
+        assign m_g1 = m_g1 | strip_html | strip
+        assign m_g2 = m_g2 | strip_html | strip
+        assign m_g3 = m_g3 | strip_html | strip
+        assign m_all = m_all | strip_html | strip
+        assign w1 = 'nc.xmas.worth' | t: price: m_g1
+        assign w2 = 'nc.xmas.worth' | t: price: m_g2
+        assign w3 = 'nc.xmas.worth' | t: price: m_g3
+        assign t1 = 'nc.xmas.g1' | t
+        assign t2 = 'nc.xmas.g2' | t
+        assign t3 = 'nc.xmas.g3' | t
+        assign gift1 = t1 | append: ' (' | append: w1 | append: ')'
+        assign gift3 = gift1 | append: ', ' | append: t2 | append: ' (' | append: w2 | append: '), ' | append: t3 | append: ' (' | append: w3 | append: ')'
+        assign alone_a = 'nc.xmas.alone' | t: price: m_sa
+        assign alone_b = 'nc.xmas.alone' | t: price: m_sb
+        assign msg2 = 'nc.xmas.msg2' | t: price: m_all
+      -%}
+      <fieldset class="nc-xm" data-nc-xm data-nc-xm-end data-n="0" data-a="{{ va.id }}" data-b="{{ vb.id }}" data-ab="{{ vab.id }}" data-bundle="{{ bundle.title | escape }}" data-p-for="{{ 'nc.xmas.p_for' | t | escape }}" data-p-gifts="{{ 'nc.xmas.p_gifts' | t | escape }}" data-gift1="{{ gift1 | escape }}" data-gift3="{{ gift3 | escape }}" data-btn="{{ 'nc.xmas.btn' | t | escape }}" data-err="{{ 'nc.xmas.error' | t | escape }}">
+        <legend class="nc-visually-hidden">{{ 'nc.xmas.kicker' | t }}</legend>
+        <details class="nc-xm__dt"><summary class="nc-xm__head">
+          <span class="nc-xm__kicker" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>{{ 'nc.xmas.kicker' | t }}</span>
+          <span class="nc-xm__title">{{ 'nc.xmas.title' | t }}</span><span class="nc-xm__more">{{ 'nc.xmas.see' | t }}</span>
+        </summary>
+        <div class="nc-xm__opts">
+          <label class="nc-xm__opt">
+            <input type="checkbox" value="a" data-xm-opt>
+            <span class="nc-xm__tick" aria-hidden="true"></span>
+            <span class="nc-xm__txt"><strong>{{ 'nc.xmas.a_title' | t }}</strong><small>{{ 'nc.xmas.a_text' | t }}</small></span>
+            <span class="nc-xm__pr"><b>{{ m_a }}</b><small>{{ 'nc.xmas.with_bundle' | t }}</small><small>{{ alone_a }}</small></span>
+          </label>
+          <label class="nc-xm__opt">
+            <input type="checkbox" value="b" data-xm-opt>
+            <span class="nc-xm__tick" aria-hidden="true"></span>
+            <span class="nc-xm__txt"><strong>{{ 'nc.xmas.b_title' | t }}</strong><small>{{ 'nc.xmas.b_text' | t }}</small></span>
+            <span class="nc-xm__pr"><b>{{ m_b }}</b><small>{{ 'nc.xmas.with_bundle' | t }}</small><small>{{ alone_b }}</small></span>
+          </label>
+        </div>
+        {%- capture gift_svg -%}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12.5h18M12 8v13M12 8C10.5 5 7 4 7 6.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg>{%- endcapture -%}
+        <div class="nc-xm__gifts">
+          <p class="nc-xm__gt">{{ 'nc.xmas.gifts_title' | t }}</p>
+          <ul class="nc-xm__gl" role="list">
+            <li data-g="1"><span class="nc-xm__gi">{{ gift_svg }}</span><span>{{ t1 }}</span><small>{{ w1 }}</small></li>
+            <li data-g="3"><span class="nc-xm__gi">{{ gift_svg }}</span><span>{{ t2 }}</span><small>{{ w2 }}</small></li>
+            <li data-g="3"><span class="nc-xm__gi">{{ gift_svg }}</span><span>{{ t3 }}</span><small>{{ w3 }}</small></li>
+          </ul>
+          <p class="nc-xm__msg" data-xm-msg aria-live="polite" data-m0="{{ 'nc.xmas.msg0' | t | escape }}" data-m1="{{ 'nc.xmas.msg1' | t | escape }}" data-m2="{{ msg2 | escape }}">{{ 'nc.xmas.msg0' | t }}</p>
+        </div>
+        <p class="nc-xm__fine">{{ 'nc.xmas.fine' | t }}</p></details>
+        <p class="nc-xm__err" data-xm-err role="alert" hidden></p>
+      </fieldset>
+    {%- endif -%}
+{%- endcase -%}

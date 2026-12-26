@@ -1,0 +1,14 @@
+{%- comment -%} Outputs a link with the current language prefix (/bg/...) added to relative URLs. Usage: render 'nc-url', url: setting, fallback: '/pages/pricing' {%- endcomment -%}
+{%- liquid
+  assign u = url | default: fallback | strip
+  assign first = u | slice: 0
+  assign root = routes.root_url
+  if first == '/' and root != '/'
+    assign root_slash = root | append: '/'
+    assign head = u | slice: 0, root_slash.size
+    if head != root_slash and u != root
+      assign u = root | append: u
+    endif
+  endif
+  echo u | escape
+-%}

@@ -1,0 +1,59 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign mode = section.settings.mode
+-%}
+<div class="st st-fd st-fd--{{ mode }}" id="founder">
+  <div class="st-wrap st-fd__grid">
+    <div class="st-fd__pic" data-st-reveal>
+      {%- if section.settings.photo != blank -%}
+        {{ section.settings.photo | image_url: width: 900 | image_tag: widths: '320, 480, 640, 900', sizes: '(min-width: 990px) 26vw, 60vw', alt: 'Todor Kalchev', loading: 'lazy', class: 'st-fd__img' }}
+      {%- else -%}
+        <span class="st-fd__mono" aria-hidden="true">TK</span>
+      {%- endif -%}
+    </div>
+    <div class="st-fd__copy" data-st-reveal style="--i:1">
+      <p class="st-eyebrow">{% if mode == 'about' %}{% if bg %}Историята зад NEONCUT LAB{% else %}The story behind NEONCUT LAB{% endif %}{% else %}{% if bg %}Човекът зад студиото{% else %}The person behind the studio{% endif %}{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Здравейте, аз съм Тодор Калчев, основател на NEONCUT LAB.{% else %}Hi, I'm Todor Kalchev, founder of NEONCUT LAB.{% endif %}</h2>
+      {%- if mode == 'about' -%}
+        {%- if bg -%}
+        <p class="st-lead">Идеята зад NEONCUT LAB се роди от убеждението ми, че професионалното онлайн присъствие не трябва да бъде привилегия единствено на големите компании.</p>
+        <p>За много малки и средни бизнеси създаването на качествен уебсайт изглежда като сложен, скъп и несигурен процес. Често се налага да инвестират значителна сума, без предварително да знаят как ще изглежда крайният резултат.</p>
+        <p>Искам да променя именно това.</p>
+        <p>Създадох NEONCUT LAB с ясна цел: да направя професионалната уеб разработка по-достъпна, по-прозрачна и по-разбираема.</p>
+        <p>Затова предлагаме персонализирана концепция преди заплащане, ясни цени и решения, съобразени с реалните потребности на всеки бизнес.</p>
+        <p>Вярвам, че добрият сайт не трябва просто да изглежда красиво. Той трябва да представя бизнеса професионално, да улеснява клиентите му и да създава възможности за развитие.</p>
+        <p>За мен всеки проект е възможност за изграждане на дългосрочно партньорство, основано на доверие, комуникация и отговорност.</p>
+        <p class="st-fd__sign">Тодор Калчев<br><span>Основател на NEONCUT LAB</span></p>
+        {%- else -%}
+        <p class="st-lead">NEONCUT LAB was created around a simple belief: a professional online presence should not be reserved for businesses with large budgets.</p>
+        <p>For many small and medium-sized businesses, getting a high-quality website can feel expensive, complicated and uncertain. Business owners are often asked to invest before knowing what the finished result will look like.</p>
+        <p>I wanted to change that.</p>
+        <p>I founded NEONCUT LAB to make professional web design and development more accessible, transparent and straightforward.</p>
+        <p>Our approach is built around personalised website concepts before payment, transparent pricing and solutions tailored to each business's actual needs.</p>
+        <p>I believe a great website should do more than look good. It should represent a business professionally, make life easier for its customers and create opportunities for growth.</p>
+        <p>Every project is an opportunity to build a lasting partnership based on trust, communication and accountability.</p>
+        <p class="st-fd__sign">Todor Kalchev<br><span>Founder of NEONCUT LAB</span></p>
+        {%- endif -%}
+      {%- else -%}
+        <p class="st-lead">{% if bg %}Идеята зад NEONCUT LAB се роди от убеждението ми, че професионалното онлайн присъствие не трябва да бъде привилегия единствено на големите компании.{% else %}NEONCUT LAB was created around a simple belief: a professional online presence should not be reserved for businesses with large budgets.{% endif %}</p>
+        <p>{% if bg %}Създадох NEONCUT LAB с ясна цел: да направя професионалната уеб разработка по-достъпна, по-прозрачна и по-разбираема. Можете да се свържете с мен директно по телефон или имейл.{% else %}I founded NEONCUT LAB to make professional web design and development more accessible, transparent and straightforward. You can reach me directly by phone or email.{% endif %}</p>
+      {%- endif -%}
+      <ul class="st-fd__ways" role="list">
+        <li><a class="st-btn st-btn--ink" href="tel:+359894200838">{% if bg %}Обадете се{% else %}Call{% endif %} <span translate="no">+359 89 420 0838</span></a></li>
+        <li><a class="st-btn st-btn--line" href="mailto:info@neoncutlab.com" translate="no">info@neoncutlab.com</a></li>
+        <li><a class="st-link" href="{{ R }}/pages/contact?topic=call#StContact">{% if bg %}Заявете безплатен разговор до 15 минути{% else %}Request a free call of up to 15 minutes{% endif %}</a></li>
+      </ul>
+      {%- if mode != 'about' -%}<p class="st-fd__more"><a class="st-link st-link--sm" href="{{ R }}/pages/about#founder">{% if bg %}Прочетете цялата история{% else %}Read the full story{% endif %}</a></p>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}
+{"name":"ST Founder","tag":"section","class":"st-sec","settings":[{"type":"select","id":"mode","label":"Layout","default":"home","options":[{"value":"home","label":"Short (home, contact)"},{"value":"about","label":"Full story (about)"}]},{"type":"image_picker","id":"photo","label":"Founder photo (real and approved only)"}]}
+{% endschema %}

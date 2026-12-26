@@ -1,0 +1,68 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  assign xmas = false
+  assign today = 'now' | date: '%Y%m%d' | plus: 0
+  if today <= 20251231
+    assign xmas = true
+  endif
+-%}
+
+<div class="st st-contact">
+  <div class="st-wrap st-contact__grid">
+    <div class="st-contact__info">
+      <p class="st-eyebrow">{% if bg %}Контакт{% else %}Contact{% endif %}</p>
+      <h1 class="st-h1 st-h1--page">{% if bg %}Говорете директно с екипа, който изработва сайтовете.{% else %}Talk to the people who build it.{% endif %}</h1>
+      <p class="st-lead">{% if bg %}Въпрос за проект, цена или безплатната концепция? Пишете ни. Получете незабавна помощ от AI асистента, 24/7. При по-сложни запитвания екипът ни ще се свърже с вас възможно най-скоро.{% else %}Questions about a project, a price or the free preview? Write to us. Get instant AI assistance, 24/7. For complex requests, our team will follow up as soon as possible.{% endif %}</p>
+      <ul class="st-ways" role="list">
+        <li><span class="st-ways__k">{% if bg %}Имейл{% else %}Email{% endif %}</span><a class="st-ways__v" href="mailto:info@neoncutlab.com">info@neoncutlab.com</a></li><li><span class="st-ways__k">{% if bg %}Телефон{% else %}Phone{% endif %}</span><a class="st-ways__v" href="tel:+359894200838" translate="no">+359 89 420 0838</a></li>
+        <li><span class="st-ways__k">{% if bg %}Чат{% else %}Chat{% endif %}</span><span class="st-ways__v">{% if bg %}Използвайте бутона за чат в ъгъла на страницата.{% else %}Use the chat button in the corner of the page.{% endif %}</span></li>
+        <li><span class="st-ways__k">{% if bg %}Безплатна концепция{% else %}Free preview{% endif %}</span><a class="st-ways__v" href="{{ R }}/pages/website-preview">{% if bg %}Кандидатствайте в четири кратки стъпки{% else %}Apply in four short steps{% endif %}</a></li>
+      </ul>
+      <p class="st-fine"><a href="{{ R }}/pages/contact-information">{% if bg %}Данни за фирмата{% else %}Company details{% endif %}</a></p>
+    </div>
+    <div class="st-contact__form">
+      {%- form 'contact', id: 'StContact', class: 'st-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="st-ok" role="status" tabindex="-1" data-st-ok><h2 class="st-h3">{% if bg %}Благодарим, съобщението ви е получено.{% else %}Thank you, your message is in.{% endif %}</h2><p>{% if bg %}Пишете ни на info@neoncutlab.com. Получете незабавна помощ от AI асистента, 24/7. При по-сложни запитвания екипът ни ще се свърже с вас възможно най-скоро.{% else %}Write to info@neoncutlab.com. Get instant AI assistance, 24/7. For complex requests, our team will follow up as soon as possible.{% endif %}</p></div>
+        {%- else -%}
+          {%- if form.errors -%}<div class="st-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[Form]" value="Contact page">{%- render 'nc-bundle-pick' -%}
+          <div class="st-hp" aria-hidden="true"><label for="StFax">Fax</label><input id="StFax" type="text" name="contact[Fax]" tabindex="-1" autocomplete="off"></div>
+          <div class="st-f2">
+            <div class="st-field"><label for="StName">{% if bg %}Име{% else %}Name{% endif %}</label><input id="StName" type="text" name="contact[name]" autocomplete="name" required></div>
+            <div class="st-field"><label for="StEmail">{% if bg %}Имейл{% else %}Email{% endif %}</label><input id="StEmail" type="email" name="contact[email]" autocomplete="email" required></div>
+          </div>
+          <div class="st-f2">
+            <div class="st-field"><label for="StSite">{% if bg %}Сайт на бизнеса (по желание){% else %}Business website (optional){% endif %}</label><input id="StSite" type="text" inputmode="url" name="contact[Website]" autocomplete="url" placeholder="www.example.com"></div><div class="st-field"><label for="StPhone">{% if bg %}Телефон (по желание){% else %}Phone (optional){% endif %}</label><input id="StPhone" type="tel" name="contact[Phone]" autocomplete="tel"></div>
+            <div class="st-field"><label for="StTopic">{% if bg %}Тема{% else %}Topic{% endif %}</label>
+              <select id="StTopic" name="contact[Topic]" data-st-topic>
+                <option value="General question">{% if bg %}Общ въпрос{% else %}General question{% endif %}</option><option value="Free 15-minute call">{% if bg %}Безплатен разговор до 15 минути{% else %}Free call of up to 15 minutes{% endif %}</option>
+                <option value="Launch">{% if bg %}Стартов сайт{% else %}Launch{% endif %}</option><option value="Business">{% if bg %}Фирмен сайт{% else %}Business{% endif %}</option><option value="Premium">{% if bg %}Премиум сайт{% else %}Premium{% endif %}</option>
+                <option value="E-commerce">{% if bg %}Онлайн магазин{% else %}E-commerce{% endif %}</option><option value="Signature 3D">{% if bg %}Интерактивен 3D сайт{% else %}Signature 3D{% endif %}</option>
+                <option value="Website redesign">{% if bg %}Редизайн{% else %}Website redesign{% endif %}</option><option value="Website care">{% if bg %}Поддръжка{% else %}Website care{% endif %}</option><option value="Website editing">{% if bg %}Редакция и оптимизация{% else %}Website editing and improvements{% endif %}</option><option value="Withdrawal from a contract">{% if bg %}Отказ от договор{% else %}Withdraw from a contract{% endif %}</option>
+              </select></div>
+          </div>
+          <div class="st-wd" data-st-wd hidden><p>{% if bg %}Отказ от договор: попълни името, имейла и номера на поръчката или офертата и натисни „Потвърдете отказа“. Ще потвърдим получаването по имейл.{% else %}Withdrawal from a contract: enter your name, email and the order or quotation number, then press Confirm withdrawal. We confirm receipt by email.{% endif %}</p><div class="st-field"><label for="StOrder">{% if bg %}Номер на поръчка или оферта{% else %}Order or quotation number{% endif %}</label><input id="StOrder" type="text" name="contact[Order or quotation number]"></div></div><div class="st-field"><label for="StMsg">{% if bg %}Съобщение{% else %}Message{% endif %}</label><textarea id="StMsg" name="contact[body]" rows="6"></textarea></div>
+          <label class="st-check"><input type="checkbox" name="contact[Privacy]" value="Agreed" required><span>{% if bg %}Съгласен(а) съм NEONCUT LAB да използва тези данни, за да ми отговори.{% else %}I agree that NEONCUT LAB may use these details to reply to me.{% endif %} <a href="{{ pages['privacy-policy'].url }}">{% if bg %}Политика за поверителност{% else %}Privacy policy{% endif %}</a></span></label>
+          <button class="st-btn st-btn--red" type="submit">{% if bg %}Изпратете{% else %}Send message{% endif %}<svg class="st-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Contact",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

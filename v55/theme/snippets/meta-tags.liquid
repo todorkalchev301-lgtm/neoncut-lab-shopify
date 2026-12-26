@@ -1,0 +1,197 @@
+<meta charset="utf-8">
+<meta
+  http-equiv="X-UA-Compatible"
+  content="IE=edge"
+>
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+>
+<meta
+  name="view-transition"
+  content="same-origin"
+>
+<meta
+  name="theme-color"
+  content=""
+>
+
+{%- liquid
+  assign nc_site_name = settings.nc_brand_name | default: shop.name | strip
+  assign nc_title = page_title
+  if request.page_type == 'policy' and request.locale.iso_code == 'bg'
+    assign nc_title = nc_title | replace: 'Правила за повелителност', 'Политика за поверителност'
+  endif
+  assign nc_desc = page_description
+  if request.page_type == 'index'
+    assign nc_title = settings.nc_seo_home_title
+    if nc_title == blank
+      assign nc_title = 'nc.seo.home_title' | t
+    endif
+    assign nc_desc = settings.nc_seo_home_description
+    if nc_desc == blank
+      assign nc_desc = 'nc.seo.home_description' | t
+    endif
+  endif
+  assign nc_lang = request.locale.iso_code | slice: 0, 2 | downcase
+  assign nc_sfx = ''
+  if nc_lang == 'bg'
+    assign nc_sfx = '-bg'
+  endif
+  assign nc_card = 'blueprint'
+  assign nc_card_file = 'nc-share-' | append: nc_card | append: nc_sfx | append: '.jpg'
+  assign nc_card_img = images[nc_card_file]
+  assign nc_page_img = false
+  if request.page_type == 'article' or request.page_type == 'blog' or request.page_type == 'collection'
+    if page_image
+      assign nc_page_img = true
+    endif
+  endif
+  assign og_title = nc_title | default: nc_site_name
+  assign og_url = canonical_url | default: request.origin
+  assign og_type = 'website'
+  assign og_description = nc_desc | default: shop.description | default: nc_site_name
+
+  if request.page_type == 'product'
+    assign og_type = 'product'
+  elsif request.page_type == 'article'
+    assign og_type = 'article'
+  elsif request.page_type == 'password'
+    assign og_url = request.origin
+  endif
+%}
+
+<meta
+  property="og:site_name"
+  content="{{ nc_site_name }}"
+>
+<meta
+  property="og:url"
+  content="{{ og_url }}"
+>
+<meta
+  property="og:title"
+  content="{{ og_title | escape }}"
+>
+<meta
+  property="og:type"
+  content="{{ og_type }}"
+>
+<meta
+  property="og:description"
+  content="{{ og_description | escape }}"
+>
+
+{%- if nc_page_img -%}
+  {%- assign nc_og_img = page_image | image_url: width: 1200 | prepend: 'https:' -%}
+  {%- assign nc_og_w = 1200 -%}
+  {%- assign nc_og_h = 1200 | divided_by: page_image.aspect_ratio | round -%}
+  {%- assign nc_og_alt = page_image.alt | default: og_title -%}
+{%- else -%}
+  {%- assign nc_og_img = nc_card_file | file_url | prepend: 'https:' -%}
+  {%- assign nc_og_w = 1200 -%}
+  {%- assign nc_og_h = 630 -%}
+  {%- assign nc_og_alt = nc_card_img.alt | default: og_title -%}
+{%- endif -%}
+<meta
+  property="og:image"
+  content="{{ nc_og_img }}"
+>
+<meta
+  property="og:image:secure_url"
+  content="{{ nc_og_img }}"
+>
+{%- unless nc_page_img -%}
+<meta
+  property="og:image:type"
+  content="image/jpeg"
+>
+{%- endunless -%}
+<meta
+  property="og:image:width"
+  content="{{ nc_og_w }}"
+>
+<meta
+  property="og:image:height"
+  content="{{ nc_og_h }}"
+>
+<meta
+  property="og:image:alt"
+  content="{{ nc_og_alt | escape }}"
+>
+<meta
+  name="twitter:image"
+  content="{{ nc_og_img }}"
+>
+<meta
+  name="twitter:image:alt"
+  content="{{ nc_og_alt | escape }}"
+>
+{%- if nc_lang == 'bg' -%}
+  <meta
+    property="og:locale"
+    content="bg_BG"
+  >
+  <meta
+    property="og:locale:alternate"
+    content="en_US"
+  >
+{%- else -%}
+  <meta
+    property="og:locale"
+    content="en_US"
+  >
+  <meta
+    property="og:locale:alternate"
+    content="bg_BG"
+  >
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  <meta
+    property="og:price:amount"
+    content="{{ product.price | money_without_currency | strip_html }}"
+  >
+  <meta
+    property="og:price:currency"
+    content="{{ cart.currency.iso_code }}"
+  >
+{%- endif -%}
+
+{%- if settings.social_twitter_link != blank -%}
+  <meta
+    name="twitter:site"
+    content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}"
+  >
+{%- endif -%}
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+>
+<meta
+  name="twitter:title"
+  content="{{ og_title | escape }}"
+>
+<meta
+  name="twitter:description"
+  content="{{ og_description | escape }}"
+>
+
+<title>
+  {{ nc_title }}
+  {%- if current_tags %} | tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} | Page {{ current_page }}{% endif -%}
+  {%- unless nc_title contains nc_site_name %} | {{ nc_site_name }}{% endunless -%}
+</title>
+
+<link
+  rel="canonical"
+  href="{{ canonical_url }}"
+>
+
+{% if nc_desc != blank %}
+  <meta
+    name="description"
+    content="{{ nc_desc | escape }}"
+  >
+{% endif %}

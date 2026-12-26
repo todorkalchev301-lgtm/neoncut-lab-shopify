@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "sections": {
+  "main": {
+   "type": "nc-blueprint",
+   "settings": {
+    "sample_url": "https://cdn.shopify.com/s/files/1/1041/9503/1389/files/NEONCUT-LAB-sample-blueprint-ORIGIN-en.pdf",
+    "sample_url_bg": "https://cdn.shopify.com/s/files/1/1041/9503/1389/files/NEONCUT-LAB-sample-blueprint-ORIGIN-bg.pdf"
+   }
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

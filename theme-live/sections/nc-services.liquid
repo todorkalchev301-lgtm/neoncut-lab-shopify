@@ -1,0 +1,52 @@
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="services" aria-labelledby="NcServicesTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <h2 class="nc-h2" id="NcServicesTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <ul class="nc-index" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="nc-index__row" href="{% if block.settings.link != blank %}{{ block.settings.link }}{% elsif p != blank %}{{ p.url }}{% else %}#pricing{% endif %}">
+            <span class="nc-index__name">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '84px', alt: '', class: 'nc-index__thumb nc-index__thumb--3d' }}
+              {%- endif -%}
+              <h3 class="nc-index__title">{{ block.settings.title | escape }}</h3>
+            </span>
+            <span class="nc-index__text">{{ block.settings.text | escape }}</span>
+            <span class="nc-index__meta">
+              <span class="nc-index__price">{% if p != blank %}{{ 'nc.from' | t }} {% render 'nc-sale', mode: 'price', h: p.handle, amount: p.price_min %}{% if p.tags contains 'monthly' %} {{ 'nc.per_month' | t }}{% endif %}{% else %}{{ 'nc.view' | t }}{% endif %}</span>
+              {%- if block.settings.tag != blank -%}<span class="nc-index__tag">{{ block.settings.tag | escape }}</span>{%- endif -%}
+            </span>
+            <span class="nc-index__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Services",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What we make" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>A person writes the idea, edits the video and checks it before you see it.</p>" }
+  ],
+  "blocks": [
+    { "type": "service", "name": "Service", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "AI ads & UGC-style videos" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Scroll-stopping product videos for TikTok, Reels and Meta ads. No filming, no actors." },
+      { "type": "text", "id": "tag", "label": "Small note under the price", "default": "9:16 ads" },
+      { "type": "product", "id": "product", "label": "Product (price and link)" },
+      { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the product page" },
+      { "type": "image_picker", "id": "image", "label": "Thumbnail (optional)" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Services", "blocks": [ { "type": "service" }, { "type": "service" }, { "type": "service" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{%- comment -%} One line on a service page pointing to its bundle (18.12.2026). @param h page handle {%- endcomment -%}
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+  capture bdata
+    render 'nc-bundle-data'
+  endcapture
+  assign rows = bdata | strip | split: '#'
+  if bg
+    assign NM = 'Дигитален старт|Бизнес развитие|Премиум бранд|Развитие на онлайн магазин|Интерактивно 3D изживяване|Обновяване и развитие' | split: '|'
+    assign CN = 'Основна поддръжка|Бизнес поддръжка|Премиум поддръжка и развитие' | split: '|'
+  else
+    assign NM = 'Digital Start Bundle|Business Growth Bundle|Premium Brand Bundle|E-commerce Growth Bundle|Signature Experience Bundle|Website Revival Bundle' | split: '|'
+    assign CN = 'Essential Care|Business Care|Premium Growth' | split: '|'
+  endif
+  assign hit = -1
+  for row in rows
+    assign f = row | split: '~'
+    if f[6] == h
+      assign hit = forloop.index0
+      assign g = f
+    endif
+  endfor
+-%}
+{%- if hit >= 0 -%}
+{%- assign ti = g[8] | minus: 1 -%}{%- assign bp = g[1] | plus: 0 -%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<p class="nc-bd-link">{% if bg %}Искате поддръжка от деня на пускането? Пакетното решение <a href="{{ R }}/pages/{{ g[0] }}-bundle">„{{ NM[hit] }}“</a> добавя три месеца {{ CN[ti] }}, общо {% if g[2] == '1' %}от {% endif %}{% render 'nc-eur', n: bp, bg: bg %}.{% else %}Want care from launch day? The <a href="{{ R }}/pages/{{ g[0] }}-bundle">{{ NM[hit] }}</a> adds three months of {{ CN[ti] }}, {% if g[2] == '1' %}from {% endif %}{% render 'nc-eur', n: bp, bg: bg %} in total.{% endif %}</p>
+{%- elsif h == 'website-maintenance' -%}
+{{ 'nc-bundles.css' | asset_url | stylesheet_tag }}
+<p class="nc-bd-link">{% if bg %}Правиш нов сайт или редизайн? <a href="{{ R }}/pages/bundles">Пакетните решения</a> го съчетават с три месеца поддръжка.{% else %}Building a new site or redesigning one? Our <a href="{{ R }}/pages/bundles">bundles</a> pair it with three months of care.{% endif %}</p>
+{%- endif -%}

@@ -1,0 +1,36 @@
+{%- liquid
+  assign bg = false
+  if request.locale.iso_code == 'bg'
+    assign bg = true
+  endif
+  assign R = routes.root_url
+  if R == '/'
+    assign R = ''
+  endif
+-%}
+
+<div class="st st-tint st-inc">
+  <div class="st-wrap">
+    <div class="st-head" data-st-reveal>
+      <p class="st-eyebrow">{% if bg %}Във всеки пакет{% else %}In every package{% endif %}</p>
+      <h2 class="st-h2">{% if bg %}Неща, които не се плащат допълнително.{% else %}The things that should never be extra.{% endif %}</h2>
+    </div>
+    <ul class="st-feat" role="list">
+      <li data-st-reveal><h3 class="st-h4">{% if bg %}Първо за телефон{% else %}Built for phones first{% endif %}</h3><p>{% if bg %}Много от посетителите идват от телефон. Там проектираме и тестваме първо.{% else %}Most visitors arrive on a phone. We design and test there first.{% endif %}</p></li>
+      <li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Бързо зареждане{% else %}Fast to load{% endif %}</h3><p>{% if bg %}Проверяваме всяка страница по Core Web Vitals на Google преди пускане.{% else %}We check every page against Google’s Core Web Vitals before launch.{% endif %}</p></li>
+      <li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Видим в Google{% else %}Found on Google{% endif %}</h3><p>{% if bg %}Заглавия, описания, карта на сайта и Search Console, настроени както трябва.{% else %}Titles, descriptions, sitemap and Search Console, set up properly.{% endif %}</p></li>
+      <li data-st-reveal><h3 class="st-h4">{% if bg %}Достъпен{% else %}Accessible{% endif %}</h3><p>{% if bg %}Достатъчен контраст, навигация с клавиатура и ясни етикети за всички потребители.{% else %}Readable contrast, keyboard navigation and clear labels for everyone.{% endif %}</p></li>
+      <li data-st-reveal style="--i:1"><h3 class="st-h4">{% if bg %}Готов за GDPR{% else %}Privacy-ready{% endif %}</h3><p>{% if bg %}Банер за бисквитки, политика за поверителност и форми, които искат съгласие, преди да събират данни.{% else %}Cookie consent, a linked privacy policy and forms that ask before they collect.{% endif %}</p></li>
+      <li data-st-reveal style="--i:2"><h3 class="st-h4">{% if bg %}Остава ваш{% else %}Yours to keep{% endif %}</h3><p>{% if bg %}Сайтът, домейнът и съдържанието остават на ваше име. Без обвързване.{% else %}The site, the domain and the content stay in your name. No lock-in.{% endif %}</p></li>
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ST · Included",
+  "tag": "section",
+  "class": "st-sec",
+  "settings": []
+}
+{% endschema %}

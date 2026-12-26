@@ -1,0 +1,116 @@
+{%- doc -%}
+  Services mega menu. Left: a short intro and the test video offer. Middle: the child links of a header menu item as
+  numbered service rows with the live "from" price. Right: a stage that plays the sample video of the row under the
+  pointer (the featured video of the page's from_product). Row content comes from the linked page's metafields
+  (custom.menu_line, custom.from_product, custom.menu_label), so the merchant edits it in Online Store > Pages.
+  Posters and videos load only once the menu opens; assets/nc-menu.js drives the stage.
+
+  @param {object} parent_link - Menu link whose child links are the service pages
+  @param {object} [feature_product] - Product for the test video offer
+  @param {object} [feature_image] - Not used any more, kept so older header settings still render
+{%- enddoc -%}
+{%- liquid
+  assign mm_media = false
+  for child in parent_link.links
+    if child.type == "page_link" and child.object.metafields.custom.from_product.value.featured_media != blank
+      assign mm_media = true
+    endif
+  endfor
+-%}
+<div class="nc nc-mm" data-nc-mm>
+  <div class="nc-wrap nc-mm__grid{% unless mm_media %} nc-mm__grid--plain{% endunless %}">
+    <div class="nc-mm__intro">
+      <p class="nc-mm__eyebrow" style="--i: 0"><b>{{ parent_link.links.size }}</b> {{ 'nc.menu.services' | t }}</p>
+      <p class="nc-mm__heading" style="--i: 1">{{ 'nc.menu.heading' | t }}</p>
+      <p class="nc-mm__hint" style="--i: 2">{{ 'nc.menu.hint' | t }}</p>
+      <a class="nc-mm__all" href="{{ parent_link.url }}" style="--i: 3">
+        {{- 'nc.menu.all' | t -}}
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+      </a>
+      {%- if feature_product != blank -%}
+        <div class="nc-mm__offer" style="--i: 5">
+          <p class="nc-mm__offer-title">{{ 'nc.menu.feature_title' | t }}</p>
+          <p class="nc-mm__offer-text">{{ 'nc.menu.feature_text' | t }}</p>
+          <a class="nc-mm__offer-btn" href="{{ feature_product.url }}">
+            <span>{{ 'nc.menu.feature_cta' | t }}</span>
+            {% if feature_product.price > 0 %}<span class="nc-mm__offer-price">{% render 'nc-money', amount: feature_product.price %}</span>{% endif %}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="nc-mm__rows">
+      <span class="nc-mm__bar" aria-hidden="true"></span>
+      <ol class="nc-mm__list" role="list">
+        {%- for child in parent_link.links -%}
+          {%- liquid
+            assign line = blank
+            assign from_p = blank
+            assign label = blank
+            if child.type == 'page_link'
+              assign mf = child.object.metafields.custom
+              assign line = mf.menu_line.value
+              assign from_p = mf.from_product.value
+              assign label = mf.menu_label.value
+            endif
+            assign num = forloop.index | prepend: '0' | slice: -2, 2
+          -%}
+          <li class="nc-mm__item" style="--i: {{ forloop.index0 }}">
+            <a class="nc-mm__link" href="{{ child.url }}" data-nc-mm-link{% if child.current %} aria-current="page"{% endif %}>
+              <span class="nc-mm__num" aria-hidden="true">{{ num }}</span>
+              <span class="nc-mm__text">
+                <span class="nc-mm__name">{{ child.title | escape }}{% if label != blank %} <span class="nc-mm__label">{{ label | escape }}</span>{% endif %}</span>
+                {%- if line != blank -%}
+                  <span class="nc-mm__line">{{ line | escape }}</span>
+                {%- endif -%}
+              </span>
+              {%- if from_p != blank -%}
+                <span class="nc-mm__price">{{ 'nc.from' | t }} {% render 'nc-sale', mode: 'price', h: from_p.handle, amount: from_p.price_min %}{% if from_p.tags contains 'monthly' %}<small> {{ 'nc.per_month' | t }}</small>{% endif %}</span>
+              {%- else -%}
+                <span></span>
+              {%- endif -%}
+              <svg class="nc-mm__arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+
+    <div class="nc-mm__stage" aria-hidden="true">
+      {%- for child in parent_link.links -%}
+        {%- liquid
+          assign media = blank
+          assign pick = blank
+          assign pick_w = 100000
+          if child.type == 'page_link'
+            assign media = child.object.metafields.custom.from_product.value.featured_media
+          endif
+          if media.media_type == 'video'
+            for s in media.sources
+              if s.mime_type == 'video/mp4' and s.width >= 560 and s.width < pick_w
+                assign pick = s
+                assign pick_w = s.width
+              endif
+            endfor
+          endif
+          assign poster = media.preview_image
+        -%}
+        <div class="nc-mm__slide{% if forloop.first %} is-active{% endif %}" data-nc-mm-slide>
+          {%- if poster != blank -%}
+            {%- assign poster_src = poster | image_url: width: 720 -%}
+            {%- if forloop.first -%}
+              <img class="nc-mm__poster" src="{{ poster_src }}" alt="" width="720" height="900" loading="lazy" fetchpriority="low">
+            {%- else -%}
+              <img class="nc-mm__poster" data-src="{{ poster_src }}" alt="" width="720" height="900">
+            {%- endif -%}
+          {%- endif -%}
+          {%- if pick_w < 100000 -%}
+            <video class="nc-mm__video" data-src="{{ pick.url | replace: 'HD-1080p-2.5Mbps', 'HD-720p-1.6Mbps' }}" data-fallback="{{ pick.url }}" muted playsinline loop preload="none" disablepictureinpicture></video>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <span class="nc-mm__tag"><span class="nc-mm__dot"></span>{{ 'nc.menu.sample' | t }}</span>
+      <span class="nc-mm__progress"></span>
+    </div>
+  </div>
+</div>

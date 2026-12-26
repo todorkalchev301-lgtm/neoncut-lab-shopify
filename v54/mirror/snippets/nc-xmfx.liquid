@@ -1,0 +1,16 @@
+{%- doc -%}
+  Christmas look while the sale runs (see nc-sale): neon string lights under the header and light snow over the top of the page.
+  The button stops both and the choice is kept. Nothing moves with reduced motion. Gone after the sale ends.
+{%- enddoc -%}
+{%- capture fx_live -%}{% render 'nc-sale', mode: 'live' %}{%- endcapture -%}
+{%- if fx_live != blank -%}
+<div class="nc-xmfx" data-nc-xmfx data-end="{{ shop.metafields.nc_sale.xmas.value['end'] }}">
+  <div class="nc-xmfx__lights" aria-hidden="true">{%- for i in (1..44) -%}<i></i>{%- endfor -%}</div>
+  <canvas class="nc-xmfx__snow" aria-hidden="true"></canvas>
+  <button type="button" class="nc-xmfx__btn" data-on="{{ 'nc.sale.fx_on' | t | escape }}" data-off="{{ 'nc.sale.fx_off' | t | escape }}" title="{{ 'nc.sale.fx_off' | t | escape }}" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>
+    <span class="nc-visually-hidden" data-label>{{ 'nc.sale.fx_off' | t }}</span>
+  </button>
+</div>
+<script src="{{ 'nc-xmfx.js' | asset_url }}" defer></script>
+{%- endif -%}

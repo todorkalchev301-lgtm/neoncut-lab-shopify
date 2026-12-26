@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "nc-service-product",
+      "settings": {
+        "back_collection": "website-services",
+        "show_dynamic_checkout": false,
+        "guarantee_title": "One free video per business",
+        "guarantee_text": "For new clients. Pick the type you want to try. You pay nothing at checkout.",
+        "next_heading": "What happens next",
+        "step_1": "Place your free order. You get a confirmation by email.",
+        "step_2": "We read your brief and ask if anything is missing.",
+        "step_3": "Your first draft arrives within 72 hours.",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-2",
+        "card_label": "NEONCUT LAB",
+        "card_note": "9:16, 1:1 and 16:9. First draft within 72 hours."
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "What do I need to send you?",
+            "answer": "<p>A short brief: what you sell, who it's for and where the video will run. Add product photos, a logo or links to videos you like if you have them.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How fast will I get my video?",
+            "answer": "<p>The first draft arrives within 72 hours after we receive your brief.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it really free?",
+            "answer": "<p>Yes. One free video per business, for new clients. You pay nothing at checkout and you do not have to order anything else.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Which types can I pick?",
+            "answer": "<p>A video ad, a short commercial, a presenter video, an edit of your clips, dubbing of your video or a social media reel. Each free video is up to 15 seconds.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use it in paid ads?",
+            "answer": "<p>Yes. Commercial usage rights are included, the same as for paid orders.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q3",
+        "q4",
+        "q1",
+        "q2",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Before you order",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a>.</p>",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

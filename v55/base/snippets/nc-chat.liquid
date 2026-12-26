@@ -1,0 +1,20 @@
+{%- comment -%}
+  NEONCUT AI Assistant: the site's only chat widget (text-only ElevenLabs agent).
+  Loads after the page: CSS without blocking render, JS deferred, WebSocket only when the visitor writes.
+  The agent id is public; the agent only accepts conversations from neoncutlab.com origins.
+{%- endcomment -%}
+{%- liquid
+  assign ncc_show = true
+  if request.design_mode or template.suffix == 'preview'
+    assign ncc_show = false
+  endif
+  assign ncc_r = routes.root_url
+  if ncc_r == '/'
+    assign ncc_r = ''
+  endif
+-%}
+{%- if ncc_show -%}
+  <script>window.NCChat={agent:"agent_7101m9rjce1cejgrf7gq111pm2bq",lang:{{ request.locale.iso_code | json }},root:{{ ncc_r | json }},privacy:{{ ncc_r | append: '/pages/privacy-policy' | json }},contact:{{ ncc_r | append: '/pages/contact' | json }},klaviyoCompany:"USggFc",klaviyoList:"RcMfiQ"};</script>
+  <link rel="stylesheet" href="{{ 'nc-chat.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script src="{{ 'nc-chat.js' | asset_url }}" defer></script>
+{%- endif -%}

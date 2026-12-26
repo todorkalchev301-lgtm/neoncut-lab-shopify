@@ -1,0 +1,28 @@
+{%- comment -%} Prints an amount that is already in the visitor's currency. EN "€1,449" / "≈ $1,550", BG "1 449 €" / "≈ 1 550 $" (no-break spaces). @param n number, @param bg boolean, @param ex true when the dollar price is fixed, not converted {%- endcomment -%}
+{%- liquid
+  assign th = n | divided_by: 1000
+  assign rs = n | modulo: 1000
+  assign sg = '€'
+  assign ap = ''
+  if cart.currency.iso_code == 'USD'
+    assign sg = '$'
+    unless ex
+      assign ap = '≈&nbsp;'
+    endunless
+  endif
+  if th > 0
+    assign rs = rs | prepend: '00' | slice: -3, 3
+    if bg
+      assign s = th | append: '&nbsp;' | append: rs
+    else
+      assign s = th | append: ',' | append: rs
+    endif
+  else
+    assign s = n | append: ''
+  endif
+  if bg
+    echo s | prepend: ap | append: '&nbsp;' | append: sg
+  else
+    echo s | prepend: sg | prepend: ap
+  endif
+-%}

@@ -1,0 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "packages": {
+      "type": "st-packages",
+      "settings": {
+        "mode": "full"
+      }
+    },
+    "included": {
+      "type": "st-included",
+      "settings": {}
+    },
+    "care": {
+      "type": "st-care",
+      "settings": {}
+    },
+    "faq": {
+      "type": "st-faq",
+      "settings": {
+        "set": "pricing"
+      }
+    },
+    "cta": {
+      "type": "st-cta",
+      "settings": {}
+    },
+    "bundles_band": {
+      "type": "nc-bundle-band",
+      "settings": {}
+    }
+  },
+  "order": [
+    "packages",
+    "bundles_band",
+    "included",
+    "care",
+    "faq",
+    "cta"
+  ]
+}

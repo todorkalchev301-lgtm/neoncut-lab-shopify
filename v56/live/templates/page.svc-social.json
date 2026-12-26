@@ -1,0 +1,292 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "nc-service-hero",
+      "blocks": {
+        "p0": {
+          "type": "point",
+          "settings": {
+            "text": "Content calendar you approve"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "text": "Posts, videos & stories"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "text": "Replies to comments & messages"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "text": "Monthly report"
+          }
+        }
+      },
+      "block_order": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "crumb": "Social media management",
+        "title_1": "Your social media,",
+        "title_2": "planned and posted.",
+        "text": "<p>We plan, create and post your content, answer your community and report what's working. You approve the plan; we do the daily work.</p>",
+        "from_product": "social-essentials",
+        "primary_label": "See plans",
+        "primary_link": "#packages",
+        "test_product": "",
+        "secondary_label": "",
+        "art_image": "shopify://shop_images/neoncut-service-social.png"
+      }
+    },
+    "included": {
+      "type": "nc-included",
+      "blocks": {
+        "i0": {
+          "type": "item",
+          "settings": {
+            "title": "Strategy & calendar",
+            "text": "We audit your profiles and plan each month's content around your goals."
+          }
+        },
+        "i1": {
+          "type": "item",
+          "settings": {
+            "title": "Posts & short videos",
+            "text": "Designed posts and short videos made in our studio, with captions and hashtags."
+          }
+        },
+        "i2": {
+          "type": "item",
+          "settings": {
+            "title": "Community management",
+            "text": "We answer comments and messages in your brand's voice."
+          }
+        },
+        "i3": {
+          "type": "item",
+          "settings": {
+            "title": "Paid ads",
+            "text": "On the 3 and 4 platform plans, we also set up and run your Meta or TikTok ads. Ad budget is paid separately."
+          }
+        },
+        "i4": {
+          "type": "item",
+          "settings": {
+            "title": "Reporting",
+            "text": "A clear report with what worked and what we'll change next."
+          }
+        },
+        "i5": {
+          "type": "item",
+          "settings": {
+            "title": "No lock-in",
+            "text": "Pay for 1 or 3 months. No automatic renewal."
+          }
+        }
+      },
+      "block_order": [
+        "i0",
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "What's <em>included</em>",
+        "intro": "<p>Everything below is part of the price. No hidden extras.</p>",
+        "note_label": "Tools vs. people",
+        "note": "<p>Scheduling and research tools help us work faster. Every post, reply and decision is made by a person who knows your brand.</p>"
+      }
+    },
+    "packages": {
+      "type": "nc-packages",
+      "blocks": {
+        "k0": {
+          "type": "package",
+          "settings": {
+            "product": "social-essentials",
+            "featured": false,
+            "badge": "Best value"
+          }
+        },
+        "k1": {
+          "type": "package",
+          "settings": {
+            "product": "social-growth",
+            "featured": true,
+            "badge": "Best value"
+          }
+        },
+        "k2": {
+          "type": "package",
+          "settings": {
+            "product": "social-full-service",
+            "featured": false,
+            "badge": "Best value"
+          }
+        }
+      },
+      "block_order": [
+        "k0",
+        "k1",
+        "k2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "anchor": "packages",
+        "heading": "Pick a <em>plan</em>",
+        "intro": "<p>Pay for 1 or 3 months (save 10%). No automatic renewal. Ad budgets are paid separately.</p>",
+        "footnote": ""
+      }
+    },
+    "process": {
+      "type": "nc-process",
+      "blocks": {
+        "s0": {
+          "type": "step",
+          "settings": {
+            "time": "Week 1",
+            "title": "Pick a plan",
+            "text": "Choose a plan and pay online. We send a short questionnaire about your brand, audience and goals."
+          }
+        },
+        "s1": {
+          "type": "step",
+          "settings": {
+            "time": "Week 1",
+            "title": "Strategy & calendar",
+            "text": "We audit your profiles and prepare next month's content calendar. Nothing goes live until you approve it."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "time": "Every week",
+            "title": "We post and reply",
+            "text": "Posts, videos and stories go out on schedule. We answer comments and messages in your brand's voice."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "time": "Every month",
+            "title": "Report & next plan",
+            "text": "A clear report: what worked, what didn't and what we'll change next month."
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "How it works",
+        "intro": "<p>No sales calls, no contracts. Order online and we take it from there.</p>"
+      }
+    },
+    "faq": {
+      "type": "nc-faq",
+      "blocks": {
+        "q0": {
+          "type": "faq",
+          "settings": {
+            "question": "Which platforms do you manage?",
+            "answer": "<p>Instagram, Facebook, TikTok, YouTube and LinkedIn. Each plan covers a set number of platforms: 2, 3 or up to 4.</p>"
+          }
+        },
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I approve posts before they go live?",
+            "answer": "<p>Yes. You approve the monthly calendar before anything is published.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Is the ad budget included?",
+            "answer": "<p>No. The ad budget is paid directly to Meta or TikTok. We manage it for you on the 3 and 4 platform plans.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "Questions",
+        "intro": "<p>Still not sure? <a href=\"/pages/contact\">Write to us</a> and we'll reply within one working day.</p>"
+      }
+    },
+    "more": {
+      "type": "nc-more-services",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "More from the <em>studio</em>",
+        "menu": "main-menu"
+      }
+    },
+    "cta": {
+      "type": "nc-cta",
+      "settings": {
+        "color_scheme": "scheme-5",
+        "heading": "Ready when you are.",
+        "text": "<p>Start with one month. If it's not working, you can stop. No contracts.</p>",
+        "product": "social-essentials",
+        "primary_label": "Start with 2 platforms",
+        "secondary_label": "All prices",
+        "secondary_link": "/pages/pricing"
+      }
+    },
+    "sample": {
+      "type": "nc-sample",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "label": "Sample edit",
+        "heading": "A reel for a gym's Instagram",
+        "text": "<p>Fast cuts, bold text and one clear reason to act: the first class is free. We plan it, post it and reply to the comments.</p>",
+        "specs": "15 seconds, 9:16, reel with text",
+        "video": "shopify://files/videos/nc-sample-social-en-v2.mp4",
+        "voice": true,
+        "caption": "FORMA Studio: sample reel",
+        "note": "Concept post for an invented gym, edited by our team. AI voiceover."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "sample",
+    "included",
+    "packages",
+    "process",
+    "faq",
+    "more",
+    "cta"
+  ]
+}

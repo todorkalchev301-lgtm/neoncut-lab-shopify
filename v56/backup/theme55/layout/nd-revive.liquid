@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+{%- if request.locale.iso_code == 'bg' %}<title>REVIVE | Демо на редизайн от NEONCUT LAB</title><meta name="description" content="Една измислена фирма за градини и два работещи сайта: старият и новият след редизайн, с измерени разлики.">{% else %}<title>REVIVE | Website redesign demo by NEONCUT LAB</title><meta name="description" content="One fictional garden company, two working websites: the old one and the redesign, with measured differences.">{% endif -%}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="theme-color" content="#17321F">
+{%- if settings.favicon != blank %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{% endif %}
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{% if request.locale.iso_code == 'bg' %}{{ 'nd-brygada-1918-cyrillic-wght-normal.woff2' | asset_url }}{% else %}{{ 'nd-brygada-1918-latin-wght-normal.woff2' | asset_url }}{% endif %}">
+<style>@font-face{font-family:'Brygada 1918';src:url({{ 'nd-brygada-1918-latin-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Brygada 1918';src:url({{ 'nd-brygada-1918-cyrillic-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';src:url({{ 'nd-commissioner-latin-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Commissioner';src:url({{ 'nd-commissioner-cyrillic-wght-normal.woff2' | asset_url }}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Brygada 1918 F';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');font-weight:100 550;size-adjust:113.2%;ascent-override:81.3%;descent-override:22.1%;line-gap-override:0.0%}
+@font-face{font-family:'Brygada 1918 F';src:local('Times New Roman Bold'),local('Liberation Serif Bold'),local('Noto Serif Bold');font-weight:551 1000;size-adjust:110.0%;ascent-override:83.6%;descent-override:22.7%;line-gap-override:0.0%}
+@font-face{font-family:'Commissioner F';src:local('Arial'),local('Liberation Sans'),local('Roboto');font-weight:100 550;size-adjust:98.8%;ascent-override:103.0%;descent-override:20.9%;line-gap-override:0.0%}
+@font-face{font-family:'Commissioner F';src:local('Arial Bold'),local('Liberation Sans Bold'),local('Roboto Bold');font-weight:551 1000;size-adjust:94.2%;ascent-override:107.9%;descent-override:21.9%;line-gap-override:0.0%}
+</style>
+{{ 'nd-revive.css' | asset_url | stylesheet_tag }}
+
+{{ content_for_header }}
+</head>
+<body data-demo="revive" data-brand="REVIVE" data-assets="{{ 'nd-revive.css' | asset_url | split: 'nd-revive.css' | first }}">
+{{ content_for_layout }}
+<script src="{{ 'nd-revive.js' | asset_url }}" defer></script>
+</body>
+</html>

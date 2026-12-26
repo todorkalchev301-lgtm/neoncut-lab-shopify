@@ -1,0 +1,170 @@
+{%- liquid
+  assign lv_p = all_products['3d-website']
+  capture lv_price
+    if lv_p != blank
+      render 'nc-sale', mode: 'money', h: '3d-website', amount: lv_p.variants.first.price
+    endif
+  endcapture
+  assign lv_price = lv_price | strip_html | strip
+  assign lv_url = routes.root_url | append: '/products/3d-website' | replace: '//', '/'
+  assign lv_more = routes.root_url | append: '/pages/websites#bundles' | replace: '//', '/'
+  assign lv_m = 'nc.live3d.d_money' | t
+  assign lv_m34 = lv_m | replace: '{n}', '34'
+  assign lv_m28 = lv_m | replace: '{n}', '28'
+  assign lv_m22 = lv_m | replace: '{n}', '22'
+-%}
+{{ 'nc-live3d.css' | asset_url | stylesheet_tag }}
+<section class="nc nc-lv color-{{ section.settings.color_scheme }}" id="live3d" data-nc-live3d data-lv-money="{{ lv_m | escape }}" data-page="0" aria-labelledby="NcLvTitle-{{ section.id }}" style="--lv-rgb: 230 158 148;">
+  <div class="nc-lv__track">
+    <div class="nc-wrap nc-lv__pin">
+      <div class="nc-lv__head">
+        <p class="nc-kick"><span class="nc-rec" aria-hidden="true"></span>{{ 'nc.live3d.kicker' | t }}</p>
+        <h2 class="nc-h2 nc-lv__title" id="NcLvTitle-{{ section.id }}">{{ 'nc.live3d.heading_html' | t }}</h2>
+      </div>
+
+      <div class="nc-lv__steps">
+        <div class="nc-lv__meta" aria-hidden="true"><span data-lv-count>01 / 05</span><span class="nc-lv__bar"><i data-lv-bar></i></span></div>
+        <div class="nc-lv__ctrl" hidden>
+          <button type="button" class="nc-lv__cb" data-lv-prev aria-label="{{ 'nc.live3d.c_prev' | t | escape }}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="nc-lv__cb" data-lv-play data-pause="{{ 'nc.live3d.c_pause' | t | escape }}" data-play="{{ 'nc.live3d.c_play' | t | escape }}" aria-label="{{ 'nc.live3d.c_pause' | t | escape }}"><svg class="nc-lv__i-pause" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z" fill="currentColor"/></svg><svg class="nc-lv__i-play" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></button>
+          <button type="button" class="nc-lv__cb" data-lv-next aria-label="{{ 'nc.live3d.c_next' | t | escape }}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <ol class="nc-lv__list" role="list">
+          {%- for n in (1..5) -%}
+            {%- assign tk = 'nc.live3d.s' | append: n | append: '_t' -%}
+            {%- assign dk = 'nc.live3d.s' | append: n | append: '_d' -%}
+            <li class="nc-lv__step{% if forloop.first %} is-on{% endif %}" data-lv-step>
+              <span class="nc-lv__num" aria-hidden="true">0{{ n }}</span>
+              <div class="nc-lv__stxt">
+                <h3 class="nc-lv__st">{{ tk | t }}</h3>
+                <div class="nc-lv__sdw"><p class="nc-lv__sd">{{ dk | t }}</p></div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+
+      <div class="nc-lv__foot">
+        <a class="nc-btn nc-btn--primary" href="{{ lv_url }}">{{ 'nc.live3d.cta' | t }}</a>
+        <p class="nc-lv__price">
+          {%- if lv_price != blank -%}{{ 'nc.live3d.price' | t: price: lv_price }}{%- endif -%}
+          <a href="{{ lv_more }}">{{ 'nc.live3d.more' | t }}</a>
+        </p>
+      </div>
+
+      <div class="nc-lv__browser">
+        <div class="nc-lv__chrome" aria-hidden="true">
+          <span class="nc-lv__dots"><i></i><i></i><i></i></span>
+          <span class="nc-lv__url" data-lv-url>mira.demo</span>
+          <span class="nc-lv__live"><span class="nc-rec"></span>{{ 'nc.live3d.live' | t }}</span>
+        </div>
+        <div class="nc-lv__site" data-lv-stage role="group" aria-label="{{ 'nc.live3d.label' | t | escape }}">
+          <canvas aria-hidden="true"></canvas>
+
+          <div class="nc-lv__nav">
+            <button type="button" class="nc-lv__logo" data-lv-go="0">MIRA</button>
+            <span class="nc-lv__links">
+              <button type="button" data-lv-go="2" data-lv-nav="2" data-lv-click="1">{{ 'nc.live3d.d_nav1' | t }}</button>
+              <button type="button" data-lv-go="1" data-lv-nav="1" data-lv-click="0">{{ 'nc.live3d.d_nav2' | t }}</button>
+            </span>
+            <button type="button" class="nc-lv__bagw" data-lv-go="4" data-lv-nav="4">{{ 'nc.live3d.d_bag' | t }} <b data-lv-bag>0</b></button>
+          </div>
+
+          <div class="nc-lv__pg nc-lv__pg--0" data-lv-page>
+            <div class="nc-lv__txt">
+              <p class="nc-lv__dh">{{ 'nc.live3d.d1_h' | t }}</p>
+              <p class="nc-lv__dp">{{ 'nc.live3d.d1_p' | t }}</p>
+              <button type="button" class="nc-lv__db" data-lv-go="2">{{ 'nc.live3d.d1_b' | t }}</button>
+            </div>
+            <i class="nc-lv__slot" data-lv-slot="serum"></i>
+            <i class="nc-lv__slot" data-lv-slot="cream"></i>
+            <i class="nc-lv__slot" data-lv-slot="pump"></i>
+          </div>
+
+          <div class="nc-lv__pg nc-lv__pg--1" data-lv-page>
+            <div class="nc-lv__txt">
+              <p class="nc-lv__dk">{{ 'nc.live3d.d2_k' | t }}</p>
+              <p class="nc-lv__dh">{{ 'nc.live3d.d2_h' | t }}</p>
+              <p class="nc-lv__dp">{{ 'nc.live3d.d2_p' | t }}</p>
+            </div>
+            <i class="nc-lv__slot" data-lv-slot="cream"></i>
+          </div>
+
+          <div class="nc-lv__pg nc-lv__pg--2" data-lv-page>
+            <div class="nc-lv__shead">
+              <p class="nc-lv__dk">{{ 'nc.live3d.d3_k' | t }}</p>
+              <p class="nc-lv__dh nc-lv__dh--s">{{ 'nc.live3d.d3_h' | t }}</p>
+            </div>
+            <div class="nc-lv__grid">
+              <button type="button" class="nc-lv__pc" data-lv-go="3" data-lv-click="2"><i class="nc-lv__slot" data-lv-slot="serum"></i><span class="nc-lv__pn">{{ 'nc.live3d.p1' | t }}</span><span class="nc-lv__pp">{{ lv_m34 }}</span></button>
+              <div class="nc-lv__pc"><i class="nc-lv__slot" data-lv-slot="cream"></i><span class="nc-lv__pn">{{ 'nc.live3d.p2' | t }}</span><span class="nc-lv__pp">{{ lv_m28 }}</span></div>
+              <div class="nc-lv__pc"><i class="nc-lv__slot" data-lv-slot="pump"></i><span class="nc-lv__pn">{{ 'nc.live3d.p3' | t }}</span><span class="nc-lv__pp">{{ lv_m22 }}</span></div>
+            </div>
+          </div>
+
+          <div class="nc-lv__pg nc-lv__pg--3" data-lv-page>
+            <div class="nc-lv__txt">
+              <p class="nc-lv__dk">{{ 'nc.live3d.d4_k_html' | t }}</p>
+              <p class="nc-lv__dh">{{ 'nc.live3d.d4_h_html' | t }}</p>
+              <div class="nc-lv__sw" role="group" aria-label="{{ 'nc.live3d.d4_sw' | t | escape }}">
+                <button type="button" data-lv-shade data-name="Calm" aria-pressed="true" style="--c: #e59e94">Calm</button>
+                <button type="button" data-lv-shade data-name="Clear" aria-pressed="false" style="--c: #8cb394">Clear</button>
+                <button type="button" data-lv-shade data-name="Glow" aria-pressed="false" style="--c: #e59a4d">Glow</button>
+              </div>
+              <div class="nc-lv__buy">
+                <span class="nc-lv__cp">{{ lv_m34 }}</span>
+                <button type="button" class="nc-lv__db nc-lv__db--fill" data-lv-add data-lv-click="3" data-msg="{{ 'nc.live3d.d4_toast' | t | escape }}">{{ 'nc.live3d.d4_add' | t }}</button>
+              </div>
+            </div>
+            <i class="nc-lv__slot" data-lv-slot="serum"></i>
+          </div>
+
+          <div class="nc-lv__pg nc-lv__pg--4" data-lv-page>
+            <div class="nc-lv__cart">
+              <p class="nc-lv__dh nc-lv__dh--s">{{ 'nc.live3d.d5_h' | t }}</p>
+              <div class="nc-lv__line">
+                <i class="nc-lv__thumb" data-lv-slot="serum"></i>
+                <span class="nc-lv__ln"><b>{{ 'nc.live3d.d5_item_html' | t }}</b><small>{{ 'nc.live3d.d5_qty' | t }} <span data-lv-qty>1</span></small></span>
+                <span class="nc-lv__lp">{{ lv_m34 }}</span>
+              </div>
+              <div class="nc-lv__line">
+                <i class="nc-lv__thumb" data-lv-slot="cream"></i>
+                <span class="nc-lv__ln"><small>{{ 'nc.live3d.d5_up' | t }}</small><b>{{ 'nc.live3d.p2' | t }}, {{ lv_m28 }}</b></span>
+                <button type="button" class="nc-lv__db nc-lv__db--sm" data-lv-up data-done="{{ 'nc.live3d.d5_added' | t | escape }}">{{ 'nc.live3d.d5_add' | t }}</button>
+              </div>
+            </div>
+            <div class="nc-lv__sum">
+              <p><span>{{ 'nc.live3d.d5_sub' | t }}</span><b data-lv-sub>{{ lv_m34 }}</b></p>
+              <button type="button" class="nc-lv__db nc-lv__db--fill" data-lv-checkout data-lv-click="4" data-msg="{{ 'nc.live3d.d5_toast' | t | escape }}">{{ 'nc.live3d.d5_pay' | t }}</button>
+              <small>{{ 'nc.live3d.d5_ship' | t }}</small>
+            </div>
+          </div>
+
+          <div class="nc-lv__calls" aria-hidden="true">
+            <span class="nc-lv__call" data-lv-call><i></i><b>{{ 'nc.live3d.c1' | t }}</b></span>
+            <span class="nc-lv__call" data-lv-call><i></i><b>{{ 'nc.live3d.c2' | t }}</b></span>
+            <span class="nc-lv__call" data-lv-call><i></i><b>{{ 'nc.live3d.c3' | t }}</b></span>
+          </div>
+          <span class="nc-lv__cur" data-lv-cur aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M3 2.5v17.2l4.7-4.4 3.3 7 2.9-1.3-3.2-6.9H17z" fill="#fff" stroke="#1d1b18" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <p class="nc-lv__hint" data-lv-hint aria-hidden="true">{{ 'nc.live3d.hint' | t }}</p>
+          <p class="nc-lv__toast" data-lv-toast role="status" hidden></p>
+          <p class="nc-lv__nogl">{{ 'nc.live3d.nogl' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nc-wrap"><p class="nc-lv__note">{{ 'nc.live3d.note' | t }}</p></div>
+</section>
+<script src="{{ 'nc-live3d.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "NC · Live 3D demo",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" },
+    { "type": "paragraph", "content": "A scroll-driven demo shop in 3D, shown page by page. The texts come from the language files (nc.live3d)." }
+  ],
+  "presets": [ { "name": "NC · Live 3D demo" } ]
+}
+{% endschema %}

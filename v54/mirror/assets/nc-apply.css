@@ -1,0 +1,83 @@
+/* NEONCUT LAB: website preview application */
+.nc-ap { --ap-err: color-mix(in srgb, var(--nc-rec) 86%, var(--nc-ink)); }
+.nc-ap__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.nc-ap__eyebrow { margin: 0 0 18px; font-family: var(--nc-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ap-err); }
+.nc-ap__title { margin: 0; font-family: var(--nc-serif); font-weight: var(--nc-serif-weight); font-size: clamp(36px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -0.02em; color: var(--nc-ink); text-wrap: balance; }
+.nc-ap__lead { margin: 22px 0 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--nc-mute); }
+.nc-ap__trust { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 8px 14px; border: 1px solid var(--nc-line); border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--nc-ink); }
+.nc-ap__trust span { width: 8px; height: 8px; border-radius: 50%; background: #2f9e62; box-shadow: 0 0 0 4px rgb(47 158 98 / .16); }
+.nc-ap__cards { margin-top: clamp(32px, 4vw, 56px); display: grid; gap: 28px; }
+.nc-ap__card { border-top: 1px solid var(--nc-line-strong); padding-top: 22px; }
+.nc-ap__card h2 { margin: 0 0 12px; font-family: var(--nc-sans); font-size: 17px; font-weight: 800; color: var(--nc-ink); }
+.nc-ap__card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.nc-ap__card li { position: relative; padding-left: 28px; line-height: 1.55; }
+.nc-ap__card li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--nc-rec); border-bottom: 2px solid var(--nc-rec); transform: rotate(-45deg); }
+.nc-ap__card p { margin: 0 0 12px; line-height: 1.6; color: var(--nc-mute); font-size: 15px; }
+.nc-ap__how { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.nc-ap__how li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--nc-text); }
+.nc-ap__how b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--nc-ink); color: var(--nc-bg); font-size: 13px; }
+.nc-ap__demo { margin: 0; font-size: 15px; color: var(--nc-mute); }
+.nc-ap__demo a { color: var(--nc-ink); font-weight: 700; text-underline-offset: 3px; }
+.nc-ap__panel { position: relative; background: var(--nc-bg); border: 1px solid var(--nc-line-strong); border-radius: var(--nc-radius-frame); padding: clamp(20px, 3vw, 40px); box-shadow: 0 30px 60px -40px rgb(0 0 0 / .35); }
+.nc-ap__dots { display: flex; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; font-weight: 700; color: var(--nc-mute); }
+.nc-ap__dots li { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.nc-ap__dots span { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--nc-line-strong); font-size: 12px; transition: background-color var(--nc-d-base) var(--nc-ease), color var(--nc-d-base) var(--nc-ease), border-color var(--nc-d-base) var(--nc-ease); }
+.nc-ap__dots .is-on { color: var(--nc-ink); }
+.nc-ap__dots .is-on span, .nc-ap__dots .is-done span { background: var(--nc-ink); border-color: var(--nc-ink); color: var(--nc-bg); }
+.nc-ap__bar { height: 3px; background: var(--nc-line); border-radius: 3px; overflow: hidden; margin-bottom: 26px; }
+.nc-ap__bar span { display: block; height: 100%; background: var(--nc-rec); transform: scaleX(.25); transform-origin: left; transition: transform var(--nc-d-slow) var(--nc-ease); }
+.nc-ap__steph { margin: 0 0 22px; font-family: var(--nc-serif); font-weight: var(--nc-serif-weight); font-size: clamp(22px, 2vw, 28px); line-height: 1.15; color: var(--nc-ink); outline: none; }
+.nc-ap__stepn { display: block; margin-bottom: 6px; font-family: var(--nc-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--nc-mute); font-weight: 400; }
+.nc-ap.is-js .nc-ap__step:not([hidden]) { animation: nc-ap-in var(--nc-d-base) var(--nc-ease); }
+@keyframes nc-ap-in { from { opacity: 0; transform: translateY(8px); } }
+.nc-ap__f { margin: 0 0 20px; }
+.nc-ap__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.nc-ap__help { margin: -2px 0 8px; font-size: 14px; line-height: 1.5; color: var(--nc-mute); }
+.nc-ap__group { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+.nc-ap__group legend { padding: 0; margin-bottom: 10px; }
+.nc-ap__note { margin-left: 8px; font-weight: 500; color: var(--nc-mute); font-size: 14px; }
+.nc-ap__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.nc-ap__chip { position: relative; display: inline-flex; }
+.nc-ap__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.nc-ap__chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--nc-line-strong); border-radius: 999px; font-size: 15px; line-height: 1.25; color: var(--nc-text); background: var(--nc-bg); transition: background-color var(--nc-d-quick) var(--nc-ease), color var(--nc-d-quick) var(--nc-ease), border-color var(--nc-d-quick) var(--nc-ease); }
+.nc-ap__chip:hover span { border-color: var(--nc-ink); }
+.nc-ap__chip input:checked + span { background: var(--nc-ink); border-color: var(--nc-ink); color: var(--nc-bg); }
+.nc-ap__chip input[type="checkbox"]:checked + span::before { content: ""; width: 9px; height: 5px; margin: -3px 9px 0 -2px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.nc-ap__chip input:focus-visible + span { outline: 2px solid var(--nc-rec); outline-offset: 2px; }
+.nc-ap__group[aria-invalid] .nc-ap__chip span { border-color: var(--ap-err); }
+.nc-ap .nc-field[aria-invalid] { border-color: var(--ap-err); box-shadow: 0 0 0 1px var(--ap-err); }
+.nc-ap__msg { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ap-err); }
+.nc-ap__small { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--nc-mute); }
+.nc-ap__check { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 14px; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.nc-ap__check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--nc-ink); }
+.nc-ap__check a { color: inherit; text-underline-offset: 3px; }
+.nc-ap__check + .nc-ap__msg { margin: -8px 0 12px 32px; }
+.nc-ap__nav { display: flex; gap: 12px; margin-top: 30px; }
+.nc-ap__nav [data-ap-next], .nc-ap__nav [data-ap-submit] { margin-left: auto; }
+.nc-ap__nav .is-busy { opacity: .6; pointer-events: none; }
+.nc-ap__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nc-ap__err { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--ap-err); border-radius: var(--nc-radius); color: var(--ap-err); font-weight: 600; }
+.nc-ap__done { text-align: center; padding: clamp(16px, 4vw, 40px) 0; outline: none; }
+.nc-ap__done h2 { margin: 18px 0 12px; font-family: var(--nc-serif); font-weight: var(--nc-serif-weight); font-size: clamp(26px, 2.6vw, 34px); color: var(--nc-ink); }
+.nc-ap__done p { margin: 0 auto 26px; max-width: 30em; line-height: 1.6; color: var(--nc-mute); }
+.nc-ap__tick { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--nc-ink); }
+.nc-ap__tick::after { content: ""; width: 22px; height: 11px; margin-top: -5px; border-left: 3px solid var(--nc-bg); border-bottom: 3px solid var(--nc-bg); transform: rotate(-45deg); }
+@media (max-width: 989px) {
+  .nc-ap__grid { grid-template-columns: minmax(0, 1fr); }
+  .nc-ap__intro { display: contents; }
+  .nc-ap__panel { order: 2; }
+  .nc-ap__cards { order: 3; margin-top: 8px; }
+}
+@media (max-width: 599px) {
+  .nc-ap__row { grid-template-columns: 1fr; }
+  .nc-ap__dots li { font-size: 0; gap: 0; }
+  .nc-ap__how { grid-template-columns: 1fr; }
+  .nc-ap__nav .nc-btn { flex: 1; padding: 0 14px; }
+  .nc-ap__chips { gap: 6px; }
+  .nc-ap__chip span { padding: 0 12px; font-size: 14px; min-height: 42px; }
+  .nc-ap__panel { padding: 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-ap.is-js .nc-ap__step:not([hidden]) { animation: none; }
+  .nc-ap__bar span, .nc-ap__dots span, .nc-ap__chip span { transition: none; }
+}

@@ -1,0 +1,84 @@
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="compare" aria-labelledby="NcCompareTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <{{ hx }} class="nc-h2" id="NcCompareTitle-{{ section.id }}">{{ section.settings.heading | escape }}</{{ hx }}>
+      {%- if section.settings.intro != blank -%}<div class="nc-lead">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="nc-table-wrap" tabindex="0" role="region" aria-labelledby="NcCompareTitle-{{ section.id }}">
+      <table class="nc-table{% if section.settings.col_4 != blank %} nc-table--wide{% endif %}">
+        <thead>
+          <tr>
+            <th scope="col"><span class="nc-visually-hidden">{{ section.settings.heading | escape }}</span></th>
+            <th scope="col" class="nc-us">{{ section.settings.col_us | escape }}</th>
+            <th scope="col">{{ section.settings.col_2 | escape }}</th>
+            {%- if section.settings.col_3 != blank -%}<th scope="col">{{ section.settings.col_3 | escape }}</th>{%- endif -%}
+            {%- if section.settings.col_4 != blank -%}<th scope="col">{{ section.settings.col_4 | escape }}</th>{%- endif -%}
+            {%- if section.settings.col_5 != blank -%}<th scope="col">{{ section.settings.col_5 | escape }}</th>{%- endif -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.label | escape }}</th>
+              <td class="nc-us" data-label="{{ section.settings.col_us | escape }}">{{ block.settings.us | escape }}</td>
+              <td data-label="{{ section.settings.col_2 | escape }}">{{ block.settings.col_2 | escape }}</td>
+              {%- if section.settings.col_3 != blank -%}<td data-label="{{ section.settings.col_3 | escape }}">{{ block.settings.col_3 | escape }}</td>{%- endif -%}
+              {%- if section.settings.col_4 != blank -%}<td data-label="{{ section.settings.col_4 | escape }}">{{ block.settings.col_4 | escape }}</td>{%- endif -%}
+              {%- if section.settings.col_5 != blank -%}<td data-label="{{ section.settings.col_5 | escape }}">{{ block.settings.col_5 | escape }}</td>{%- endif -%}
+            </tr>
+          {%- endfor -%}
+          {%- if section.settings.extra == 'web' -%}
+            {%- assign cr = 'costs,updates,late,fixes,leave' | split: ',' -%}
+            {%- for k in cr -%}
+              {%- assign kb = 'nc.cmp.' | append: k | append: '_' -%}
+              <tr>
+                <th scope="row">{{ kb | append: 'l' | t }}</th>
+                <td class="nc-us" data-label="{{ section.settings.col_us | escape }}">{{ kb | append: 'us' | t }}</td>
+                <td data-label="{{ section.settings.col_2 | escape }}">{{ kb | append: 'c2' | t }}</td>
+                {%- if section.settings.col_3 != blank -%}<td data-label="{{ section.settings.col_3 | escape }}">{{ kb | append: 'c3' | t }}</td>{%- endif -%}
+                {%- if section.settings.col_4 != blank -%}<td data-label="{{ section.settings.col_4 | escape }}">{{ kb | append: 'c4' | t }}</td>{%- endif -%}
+              </tr>
+            {%- endfor -%}
+          {%- endif -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if section.settings.footnote != blank -%}<p class="nc-note">{{ section.settings.footnote | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Comparison",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How we compare" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "col_us", "label": "Your column", "default": "NEONCUT LAB" },
+    { "type": "text", "id": "col_2", "label": "Column 2", "default": "Video agency" },
+    { "type": "text", "id": "col_3", "label": "Column 3", "default": "Freelance marketplace", "info": "Leave empty to hide the column" },
+    { "type": "text", "id": "col_4", "label": "Column 4", "info": "Leave empty to hide the column" },
+    { "type": "text", "id": "col_5", "label": "Column 5", "info": "Leave empty to hide the column" },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "select", "id": "extra", "label": "Extra rows", "options": [ { "value": "none", "label": "None" }, { "value": "web", "label": "Website promises" } ], "default": "none" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "First draft" },
+      { "type": "text", "id": "us", "label": "Your value", "default": "Within 72 hours" },
+      { "type": "text", "id": "col_2", "label": "Column 2 value", "default": "Often several weeks" },
+      { "type": "text", "id": "col_3", "label": "Column 3 value", "default": "Depends on the seller" },
+      { "type": "text", "id": "col_4", "label": "Column 4 value" },
+      { "type": "text", "id": "col_5", "label": "Column 5 value" }
+    ] }
+  ],
+  "presets": [ { "name": "NC · Comparison", "blocks": [ { "type": "row" } ] } ]
+}
+{% endschema %}

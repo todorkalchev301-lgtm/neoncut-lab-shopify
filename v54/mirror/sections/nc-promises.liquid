@@ -1,0 +1,59 @@
+{%- liquid
+  assign hx = 'h2'
+  if section.index == 1 and template.name != 'index'
+    assign hx = 'h1'
+  endif
+  assign pk = 'p1,p2,p3,p4,p5,p6' | split: ','
+  assign rk = 'com,bg,host,shop,apps,card' | split: ','
+-%}
+<section class="nc nc-section color-{{ section.settings.color_scheme }}" id="promises" aria-labelledby="NcPromTitle-{{ section.id }}">
+  <div class="nc-wrap">
+    <div class="nc-head">
+      <{{ hx }} class="nc-h2" id="NcPromTitle-{{ section.id }}">{{ 'nc.pr.heading' | t }}</{{ hx }}>
+      <div class="nc-lead"><p>{{ 'nc.pr.intro' | t }}</p></div>
+    </div>
+    <ol class="nc-prom-grid" role="list">
+      {%- for k in pk -%}
+        {%- assign kb = 'nc.pr.' | append: k -%}
+        <li class="nc-prom-card"><span class="nc-prom-card__n" aria-hidden="true">{{ forloop.index }}</span><h3>{{ kb | append: '_t' | t }}</h3><p>{{ kb | t }}</p></li>
+      {%- endfor -%}
+    </ol>
+    <p class="nc-prom-terms"><a href="{% render 'nc-url', url: '/pages/guarantee' %}">{{ 'nc.pr.terms_link' | t }} <span aria-hidden="true">→</span></a></p>
+    {%- if section.settings.show_costs -%}
+      <div class="nc-costs" id="costs">
+        <h3 class="nc-costs__h">{{ 'nc.pr.costs_h' | t }}</h3>
+        <p class="nc-costs__intro">{{ 'nc.pr.costs_intro' | t }}</p>
+        <div class="nc-table-wrap" tabindex="0" role="region" aria-label="{{ 'nc.pr.costs_h' | t | escape }}">
+          <table class="nc-table nc-costs__table">
+            <thead>
+              <tr><th scope="col">{{ 'nc.pr.col_item' | t }}</th><th scope="col">{{ 'nc.pr.col_cost' | t }}</th><th scope="col">{{ 'nc.pr.col_to' | t }}</th></tr>
+            </thead>
+            <tbody>
+              {%- for k in rk -%}
+                {%- assign kb = 'nc.pr.r_' | append: k -%}
+                <tr><th scope="row">{{ kb | t }}</th><td data-label="{{ 'nc.pr.col_cost' | t | escape }}">{{ kb | append: '_c' | t }}</td><td data-label="{{ 'nc.pr.col_to' | t | escape }}">{{ kb | append: '_t' | t }}</td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        <div class="nc-costs__grid">
+          <div><h4>{{ 'nc.pr.ex_h' | t }}</h4><ul><li>{{ 'nc.pr.ex_1' | t }}</li><li>{{ 'nc.pr.ex_2' | t }}</li></ul></div>
+          <div><h4>{{ 'nc.pr.not_h' | t }}</h4><p>{{ 'nc.pr.not_t' | t }}</p></div>
+        </div>
+        <p class="nc-note">{{ 'nc.pr.costs_note' | t }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NC · Promises",
+  "tag": "div",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "checkbox", "id": "show_costs", "label": "Show running costs table", "default": false }
+  ],
+  "presets": [ { "name": "NC · Promises" } ]
+}
+{% endschema %}

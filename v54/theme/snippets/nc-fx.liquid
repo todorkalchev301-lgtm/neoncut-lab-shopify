@@ -1,0 +1,29 @@
+{%- comment -%}
+  Single source for dollar amounts (V5.4). Package prices are set in euro. Returns the whole-dollar figure for a euro amount.
+  Products with an approved fixed dollar price (care plans, changes, setups) use that price, the same one Shopify charges.
+  Everything else uses the ECB reference rate below and is always shown as approximate.
+  @param conv true for a quoted item that only happens to share a number with a fixed product (always converted)
+  @param n euro amount, or mode: 'rate' / 'date' / 'exact' (prints 1 when n has a fixed dollar price)
+  To update: change the two values in the liquid block. Source: European Central Bank euro reference rate.
+{%- endcomment -%}
+{%- liquid
+  assign rate = 1.0695
+  assign rate_date = '2026-12-24'
+  assign fixed = '|49:56|99:114|199:229|18:23|54:66|119:139|47:54|59:71|94:109|'
+  assign key = n | prepend: '|' | append: ':'
+  if mode == 'rate'
+    echo rate
+  elsif mode == 'date'
+    echo rate_date
+  elsif mode == 'fixed'
+    echo fixed
+  elsif mode == 'exact'
+    if fixed contains key
+      echo '1'
+    endif
+  elsif fixed contains key and conv != true
+    echo fixed | split: key | last | split: '|' | first
+  else
+    echo n | plus: 0 | times: rate | round
+  endif
+-%}

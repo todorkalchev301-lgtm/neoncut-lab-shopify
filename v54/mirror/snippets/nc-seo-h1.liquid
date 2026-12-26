@@ -1,0 +1,12 @@
+{%- comment -%} Keyword H1 for service pages, shown in the eyebrow style. {%- endcomment -%}
+{%- case page.handle -%}
+{%- when 'launch-website' -%}{%- if bg -%}Изработка на сайт за малък бизнес{%- else -%}Affordable small business website design{%- endif -%}
+{%- when 'business-website' -%}{%- if bg -%}Изработка на фирмен сайт{%- else -%}Business website design and development{%- endif -%}
+{%- when 'premium-website' -%}{%- if bg -%}Премиум уеб дизайн по поръчка{%- else -%}Premium bespoke website design{%- endif -%}
+{%- when 'ecommerce-website' -%}{%- if bg -%}Изработка на онлайн магазин в Shopify{%- else -%}Shopify e-commerce website development{%- endif -%}
+{%- when 'signature-3d-website' -%}{%- if bg -%}Изработка на интерактивен 3D сайт{%- else -%}Interactive 3D website development{%- endif -%}
+{%- when 'website-redesign' -%}{%- if bg -%}Редизайн на сайт{%- else -%}Website redesign services{%- endif -%}
+{%- when 'website-maintenance' -%}{%- if bg -%}Месечна поддръжка на сайт{%- else -%}Monthly website maintenance{%- endif -%}
+{%- when 'website-editing' -%}{%- if bg -%}Редакция и оптимизация на сайт{%- else -%}Website editing and optimisation{%- endif -%}
+{%- else -%}{{ fb }}
+{%- endcase -%}

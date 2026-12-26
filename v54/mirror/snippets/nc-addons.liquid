@@ -1,0 +1,54 @@
+{%- doc -%}
+  Optional extras on a service or bundle page. The visitor orders only the service, or ticks extras.
+  One extra costs less with the service and one is free with it: automatic discounts in Shopify take 30% and 100%
+  off one unit of that extra while the service is in the cart, so the cart and checkout always show the real price.
+  The extras come from the product's nc_addons metafields (cut, free, more) and must match those discounts.
+  @param {product} product
+  @param {variant} variant - the variant selected when the page loads
+  @param {string} uid
+{%- enddoc -%}
+{%- liquid
+  assign a_cut = product.metafields.nc_addons.cut.value
+  assign a_free = product.metafields.nc_addons.free.value
+  assign a_more = product.metafields.nc_addons.more.value
+  assign deal = false
+  if a_cut != blank or a_free != blank
+    assign deal = true
+  endif
+  assign only_key = 'nc.ao.only'
+  if product.handle contains 'bundle-'
+    assign only_key = 'nc.ao.only_bundle'
+  endif
+  capture sp_pct
+    render 'nc-sale', mode: 'pct', h: product.handle
+  endcapture
+  assign sp_pct = sp_pct | strip | plus: 0
+  assign sp_keep = 100 | minus: sp_pct
+  assign main_pay = variant.price | times: sp_keep | divided_by: 100
+  capture sp_live
+    render 'nc-sale', mode: 'live'
+  endcapture
+  assign sp_live = sp_live | strip
+  capture m_sample
+    echo 123456789 | money
+  endcapture
+-%}
+{%- if a_cut != blank or a_more != blank -%}
+<fieldset class="nc-ao" data-nc-ao data-pid="{{ product.id }}" data-cents="{{ main_pay }}" data-m="{{ m_sample | strip_html | strip | escape }}" data-sum="{{ 'nc.ao.sum' | t | escape }}" data-sum-n="{{ 'nc.ao.sum_n' | t | escape }}" data-p-for="{{ 'nc.ao.p_for' | t | escape }}" data-for="{{ product.title | escape }}" data-err="{{ 'nc.ao.err' | t | escape }}">
+  <legend class="nc-field-label">{{ 'nc.ao.legend' | t }}</legend>
+  <div class="nc-ao__modes">
+    <label class="nc-ao__mode"><input type="radio" name="nc-ao-mode-{{ uid }}" value="only" data-ao-only checked><span>{{ only_key | t }}</span></label>
+    <label class="nc-ao__mode"><input type="radio" name="nc-ao-mode-{{ uid }}" value="add" data-ao-add><span>{{ 'nc.ao.add' | t }}</span></label>
+  </div>
+  <ul class="nc-ao__list" role="list">
+    
+    {%- if a_cut != blank -%}{% render 'nc-ao-row', v: a_cut, kind: 'more', live: sp_live %}{%- endif -%}
+    {%- for v in a_more -%}{% render 'nc-ao-row', v: v, kind: 'more', live: sp_live %}{%- endfor -%}
+  </ul>
+  {%- if sp_live != blank -%}<p class="nc-ao__note">{{ 'nc.ao.note_sale' | t }}</p>{%- endif -%}
+  {%- capture t0 -%}{% render 'nc-money', amount: main_pay %}{%- endcapture -%}
+  <p class="nc-ao__sum" data-ao-sum aria-live="polite">{{ 'nc.ao.sum' | t | replace: '[total]', t0 }}</p>
+  <p class="nc-ao__err" data-ao-err role="alert" hidden></p>
+</fieldset>
+<script src="{{ 'nc-addons.js' | asset_url }}" defer></script>
+{%- endif -%}

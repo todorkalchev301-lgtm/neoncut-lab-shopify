@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "st-hero",
+      "settings": {}
+    },
+    "experience": {
+      "type": "st-experience",
+      "settings": {}
+    },
+    "packages": {
+      "type": "st-packages",
+      "settings": {
+        "mode": "teaser"
+      }
+    },
+    "process": {
+      "type": "st-process",
+      "settings": {
+        "mode": "teaser"
+      }
+    },
+    "principles": {
+      "type": "st-principles",
+      "settings": {}
+    },
+    "quick": {
+      "type": "nc-quick",
+      "settings": {}
+    },
+    "faq": {
+      "type": "st-faq",
+      "settings": {
+        "set": "home"
+      }
+    },
+    "services": {
+      "type": "st-svc-home",
+      "settings": {}
+    },
+    "founder": {
+      "type": "st-founder",
+      "settings": {
+        "mode": "home"
+      }
+    },
+    "problems": {
+      "type": "st-problems",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "problems",
+    "services",
+    "experience",
+    "principles",
+    "packages",
+    "process",
+    "founder",
+    "faq",
+    "quick"
+  ]
+}
