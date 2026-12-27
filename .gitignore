@@ -18,3 +18,6 @@ qa/
 # internal documents, kept out of this public repository
 OTCHET_*.md
 progress/
+
+# Playwright MCP output
+.playwright-mcp/
